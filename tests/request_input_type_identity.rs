@@ -75,7 +75,17 @@ fn git_dependencies(filament_mltl: &Path) -> String {
         .join("\n")
 }
 
-fn consumer_manifest(filament_mltl: &Path) -> String {
+/// Whether a dependency line names a tag or a full 40-hex commit `rev`, so that
+/// a consumer can name the same source.
+fn names_tag_or_full_rev(line: &str) -> bool {
+    let full_rev = line
+        .split_once("rev = \"")
+        .and_then(|(_, rest)| rest.split_once('"'))
+        .is_some_and(|(rev, _)| rev.len() == 40 && rev.bytes().all(|b| b.is_ascii_hexdigit()));
+    full_rev || line.contains("tag = \"")
+}
+
+fn consumer_manifest(filament_mltl: &Path, git_dependencies: &str) -> String {
     format!(
         r#"[package]
 name = "outside-consumer"
@@ -93,20 +103,30 @@ filament-mltl = {{ path = {path:?} }}
 {git_dependencies}
 "#,
         path = filament_mltl.display().to_string(),
-        git_dependencies = git_dependencies(filament_mltl)
     )
 }
 
 #[trace("FR-001-AC-10")]
 #[test]
-fn outside_consumer_passes_main_cohort_types_into_request_input() {
+fn outside_consumer_passes_declared_revision_types_into_request_input() {
     let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let dependencies = git_dependencies(&root);
+    for line in dependencies.lines() {
+        assert!(
+            names_tag_or_full_rev(line),
+            "owner dependency is not declared by a tag or full commit rev: {line}"
+        );
+    }
     let target_dir = std::env::var_os("CARGO_TARGET_DIR")
         .map(PathBuf::from)
         .unwrap_or_else(|| root.join("target"));
     let consumer = target_dir.join("outside-consumer");
     fs::create_dir_all(consumer.join("src")).expect("create consumer src dir");
-    fs::write(consumer.join("Cargo.toml"), consumer_manifest(&root)).expect("write manifest");
+    fs::write(
+        consumer.join("Cargo.toml"),
+        consumer_manifest(&root, &dependencies),
+    )
+    .expect("write manifest");
     fs::write(consumer.join("src/lib.rs"), CONSUMER_MAIN).expect("write consumer source");
     // Resolve the consumer's git dependencies to the commits filament-mltl locked,
     // replacing any lock left by an earlier run.

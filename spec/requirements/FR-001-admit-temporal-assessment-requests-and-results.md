@@ -47,9 +47,9 @@ evaluation semantic they already carry.
   explicit `ResultRelationInput` (`Original`, or the exact predecessor result
   being `Superseding`/`Invalidating`).
 - The public `RequestInput` and `ObservationInputs` use the same `tl-mltl`,
-  `tl-syntax`, and `filament-observation` type identities as the integration
-  cohort's branch-main dependencies, so a consumer can supply those types
-  directly without conversion.
+  `tl-syntax`, and `filament-observation` type identities as the revisions
+  `filament-mltl` declares for those dependencies, so a consumer that declares
+  the same revisions can supply those types directly without conversion.
 
 ## Outputs
 
@@ -185,7 +185,7 @@ evaluation semantic they already carry.
 | FR-001-AC-7 | A structurally valid request or result document whose bytes do not equal the canonical re-serialization of their own decoded value is refused with `OwnerReadErrorCode::NonCanonical`, even when every field value is otherwise valid. | Test |
 | FR-001-AC-8 | A formula referencing a `Proposition` node id absent from the supplied proposition map is refused with `ExpectedMismatch("propositionMap")` before evaluation begins; the same formula against a proposition map that includes every referenced id is admitted. | Test |
 | FR-001-AC-9 | For the past lane, a clock/history-binding pairing other than `EventPosition`/`EventPosition` or an exactly-agreeing `FixedSample`/`FixedSample` pair (nanosecond unit, denominator 1 on both epoch and period, numerators equal to the clock's `epochNanos`/`periodNanos`) is refused with `ExpectedMismatch("clockBinding")`. | Test |
-| FR-001-AC-10 | A consumer can construct `RequestInput` and `ObservationInputs` directly from the public `tl-mltl`, `tl-syntax`, and `filament-observation` branch-main cohort types; each field has one compile-time type identity with its owner crate, with no conversion or duplicate rev-pinned identity. | Compile test |
+| FR-001-AC-10 | A consumer can construct `RequestInput` and `ObservationInputs` directly from the public `tl-mltl`, `tl-syntax`, and `filament-observation` types at the revisions `filament-mltl` declares, each declared by a tag or full commit `rev` so that a consumer can name the same source; each field has one compile-time type identity with its owner crate, with no conversion or second copy of an owner crate. | Compile test |
 | FR-001-AC-11 | A validated superseding or invalidating result publicly exposes all canonical bytes of its admitted direct predecessor; an original exposes none. The retained direct predecessor remains complete and unchanged after its source value is dropped, without recursively retaining earlier lineage. Retention is admitted at the current input-byte ceiling and refuses one byte over before copying, even when the predecessor was admitted under a larger earlier ceiling. | Test |
 | FR-001-AC-12 | Non-evaluating supplied-predecessor validation accepts exactly the retained complete canonical bytes (or absence for an original), distinguishes missing, unexpected, and unequal bytes with typed errors, and rejects same-identity/different-value, truncated, extended, or identity-only offers without changing result bytes, usage, or predecessor bytes. | Test |
 | FR-001-AC-13 | `report::read` of a produced result is non-evaluating: under every owner ceiling (input bytes, JSON depth, string bytes, visited fields, formula nodes, positions, propositions, support, evaluation steps and recursion depth), measuring bytes, depth, string bytes and visited fields from the read bytes and requiring the recorded semantic usage to agree with the request, it decodes the typed wire, requires canonical bytes, content identity and internal state consistency, and binds the document to the supplied request and relation (request identity and digest, echoed request fields, lineage revision and predecessor digest, and, for a final result, the exact available decision-support identities) without invoking any evaluator. It carries the recorded execution, truth and settlement and never re-derives them, and refuses with a distinct typed `OwnerReadErrorCode` (`ResourceIncomplete`, `InvalidUtf8`, `InvalidJson`, `NonCanonical`, `ContractMismatch`, `IdentityMismatch`, `InvalidCombination`, `ExpectedMismatch`). | Test |
