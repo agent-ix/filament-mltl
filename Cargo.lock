@@ -67,7 +67,7 @@ dependencies = [
 [[package]]
 name = "filament-exact"
 version = "0.3.0"
-source = "git+https://github.com/agent-ix/filament-exact?rev=beecf0359b2d6c0d3abf2e3f9a50d711b5ab3f19#beecf0359b2d6c0d3abf2e3f9a50d711b5ab3f19"
+source = "git+https://github.com/agent-ix/filament-exact?rev=cef7f7ba6064067474b9f286a5ec2d3c4f1a933f#cef7f7ba6064067474b9f286a5ec2d3c4f1a933f"
 dependencies = [
  "allocator-api2",
  "arrayvec",
@@ -80,6 +80,7 @@ dependencies = [
  "spin",
  "thiserror",
  "triomphe",
+ "trybox",
  "unicode-normalization",
 ]
 
@@ -100,7 +101,7 @@ dependencies = [
 [[package]]
 name = "filament-observation"
 version = "0.1.1"
-source = "git+https://github.com/agent-ix/filament-observation?rev=04af8d9b9e62adebc28ec16e5f92fa39aec45e0c#04af8d9b9e62adebc28ec16e5f92fa39aec45e0c"
+source = "git+https://github.com/agent-ix/filament-observation?rev=04d118076cd5c46d45efe720f325bec23883a4fc#04d118076cd5c46d45efe720f325bec23883a4fc"
 dependencies = [
  "filament-exact",
  "quire-canonical",
@@ -363,6 +364,12 @@ name = "triomphe"
 version = "0.1.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0d15f4f5898bcfc5d8a8e45ed30b2f108d710c1a2e5489dbf80e078f707181bc"
+
+[[package]]
+name = "trybox"
+version = "0.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ff79c0d8cb778aeae16f06b64e7f7844c6fe653e61a912563e56276729ba1af0"
 
 [[package]]
 name = "typenum"
