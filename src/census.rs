@@ -26,7 +26,7 @@ pub struct CounterpartContract {
 /// FR-026 "joins a `TlMappedResultView`" — the exact document this crate's
 /// `contract_ir` module supplies — so the exchanged document here is that
 /// mapping.
-pub const QUIRE_CONTRACT_IR_FR_026: CounterpartContract = CounterpartContract {
+pub const FILAMENT_CONTRACT_IR_FR_026: CounterpartContract = CounterpartContract {
     label: "filament-contract-ir.FR-026",
     exchanged_contract: crate::contract_ir::CONTRACT,
 };
@@ -121,7 +121,7 @@ pub const REGISTRY: &[RegistryEntry] = &[
         dimensions: "availability=available (part of the baseline fixture)",
         state: ClassState::Applicable(ApplicableClass {
             fixture_id: "tc_087_baseline_future_closed_trace_satisfied",
-            counterpart: Some(QUIRE_CONTRACT_IR_FR_026),
+            counterpart: Some(FILAMENT_CONTRACT_IR_FR_026),
         }),
     },
     RegistryEntry {
@@ -129,7 +129,7 @@ pub const REGISTRY: &[RegistryEntry] = &[
         dimensions: "availability=contract-unavailable -> NonValueKind::Unavailable",
         state: ClassState::Applicable(ApplicableClass {
             fixture_id: "tc_087_availability_contract_unavailable",
-            counterpart: Some(QUIRE_CONTRACT_IR_FR_026),
+            counterpart: Some(FILAMENT_CONTRACT_IR_FR_026),
         }),
     },
     RegistryEntry {
@@ -137,7 +137,7 @@ pub const REGISTRY: &[RegistryEntry] = &[
         dimensions: "availability=not-yet-observed -> NonValueKind::Unavailable",
         state: ClassState::Applicable(ApplicableClass {
             fixture_id: "tc_087_availability_not_yet",
-            counterpart: Some(QUIRE_CONTRACT_IR_FR_026),
+            counterpart: Some(FILAMENT_CONTRACT_IR_FR_026),
         }),
     },
     RegistryEntry {
@@ -145,7 +145,7 @@ pub const REGISTRY: &[RegistryEntry] = &[
         dimensions: "availability=producer-unavailable -> NonValueKind::Unavailable",
         state: ClassState::Applicable(ApplicableClass {
             fixture_id: "tc_087_availability_producer_unavailable",
-            counterpart: Some(QUIRE_CONTRACT_IR_FR_026),
+            counterpart: Some(FILAMENT_CONTRACT_IR_FR_026),
         }),
     },
     RegistryEntry {
@@ -153,7 +153,7 @@ pub const REGISTRY: &[RegistryEntry] = &[
         dimensions: "clock family=event-position (part of the baseline fixture)",
         state: ClassState::Applicable(ApplicableClass {
             fixture_id: "tc_087_baseline_future_closed_trace_satisfied",
-            counterpart: Some(QUIRE_CONTRACT_IR_FR_026),
+            counterpart: Some(FILAMENT_CONTRACT_IR_FR_026),
         }),
     },
     RegistryEntry {
@@ -161,7 +161,7 @@ pub const REGISTRY: &[RegistryEntry] = &[
         dimensions: "clock family=fixed-sample, past lane",
         state: ClassState::Applicable(ApplicableClass {
             fixture_id: "tc_087_past_fixed_sample_agreeing_binding",
-            counterpart: Some(QUIRE_CONTRACT_IR_FR_026),
+            counterpart: Some(FILAMENT_CONTRACT_IR_FR_026),
         }),
     },
     RegistryEntry {
@@ -193,7 +193,7 @@ pub const REGISTRY: &[RegistryEntry] = &[
         dimensions: "clock/history binding: agreeing EventPosition pair (part of the past baseline)",
         state: ClassState::Applicable(ApplicableClass {
             fixture_id: "tc_087_past_baseline_satisfied",
-            counterpart: Some(QUIRE_CONTRACT_IR_FR_026),
+            counterpart: Some(FILAMENT_CONTRACT_IR_FR_026),
         }),
     },
     RegistryEntry {
@@ -201,7 +201,7 @@ pub const REGISTRY: &[RegistryEntry] = &[
         dimensions: "clock/history binding: agreeing FixedSample pair",
         state: ClassState::Applicable(ApplicableClass {
             fixture_id: "tc_087_past_fixed_sample_agreeing_binding",
-            counterpart: Some(QUIRE_CONTRACT_IR_FR_026),
+            counterpart: Some(FILAMENT_CONTRACT_IR_FR_026),
         }),
     },
     RegistryEntry {
@@ -218,7 +218,7 @@ pub const REGISTRY: &[RegistryEntry] = &[
         dimensions: "completeness=complete (part of the baseline fixture)",
         state: ClassState::Applicable(ApplicableClass {
             fixture_id: "tc_087_baseline_future_closed_trace_satisfied",
-            counterpart: Some(QUIRE_CONTRACT_IR_FR_026),
+            counterpart: Some(FILAMENT_CONTRACT_IR_FR_026),
         }),
     },
     RegistryEntry {
@@ -226,7 +226,7 @@ pub const REGISTRY: &[RegistryEntry] = &[
         dimensions: "completeness=contradicted -> NonValueKind::Contradicted",
         state: ClassState::Applicable(ApplicableClass {
             fixture_id: "tc_087_completeness_contradicted",
-            counterpart: Some(QUIRE_CONTRACT_IR_FR_026),
+            counterpart: Some(FILAMENT_CONTRACT_IR_FR_026),
         }),
     },
     RegistryEntry {
@@ -234,7 +234,7 @@ pub const REGISTRY: &[RegistryEntry] = &[
         dimensions: "completeness=incomplete -> NonValueKind::Incomplete",
         state: ClassState::Applicable(ApplicableClass {
             fixture_id: "tc_087_completeness_incomplete",
-            counterpart: Some(QUIRE_CONTRACT_IR_FR_026),
+            counterpart: Some(FILAMENT_CONTRACT_IR_FR_026),
         }),
     },
     RegistryEntry {
@@ -242,7 +242,7 @@ pub const REGISTRY: &[RegistryEntry] = &[
         dimensions: "execution=Completed, truth=Pending (open-prefix future lane)",
         state: ClassState::Applicable(ApplicableClass {
             fixture_id: "tc_087_execution_truth_pending",
-            counterpart: Some(QUIRE_CONTRACT_IR_FR_026),
+            counterpart: Some(FILAMENT_CONTRACT_IR_FR_026),
         }),
     },
     RegistryEntry {
@@ -250,7 +250,7 @@ pub const REGISTRY: &[RegistryEntry] = &[
         dimensions: "execution=Completed, truth=Satisfied (part of the baseline fixture)",
         state: ClassState::Applicable(ApplicableClass {
             fixture_id: "tc_087_baseline_future_closed_trace_satisfied",
-            counterpart: Some(QUIRE_CONTRACT_IR_FR_026),
+            counterpart: Some(FILAMENT_CONTRACT_IR_FR_026),
         }),
     },
     RegistryEntry {
@@ -258,7 +258,7 @@ pub const REGISTRY: &[RegistryEntry] = &[
         dimensions: "execution=Completed, truth=Violated",
         state: ClassState::Applicable(ApplicableClass {
             fixture_id: "tc_087_execution_truth_violated",
-            counterpart: Some(QUIRE_CONTRACT_IR_FR_026),
+            counterpart: Some(FILAMENT_CONTRACT_IR_FR_026),
         }),
     },
     RegistryEntry {
@@ -293,7 +293,7 @@ pub const REGISTRY: &[RegistryEntry] = &[
         dimensions: "execution=ResourceIncomplete (also the resource-boundary one-over-ceiling class)",
         state: ClassState::Applicable(ApplicableClass {
             fixture_id: "tc_087_resource_boundary_one_over_ceiling",
-            counterpart: Some(QUIRE_CONTRACT_IR_FR_026),
+            counterpart: Some(FILAMENT_CONTRACT_IR_FR_026),
         }),
     },
     RegistryEntry {
@@ -315,7 +315,7 @@ pub const REGISTRY: &[RegistryEntry] = &[
         dimensions: "lane=future, semantic profile=ClosedTraceV1 (part of the baseline fixture)",
         state: ClassState::Applicable(ApplicableClass {
             fixture_id: "tc_087_baseline_future_closed_trace_satisfied",
-            counterpart: Some(QUIRE_CONTRACT_IR_FR_026),
+            counterpart: Some(FILAMENT_CONTRACT_IR_FR_026),
         }),
     },
     RegistryEntry {
@@ -323,7 +323,7 @@ pub const REGISTRY: &[RegistryEntry] = &[
         dimensions: "lane=future, semantic profile=OnlinePrefixV1",
         state: ClassState::Applicable(ApplicableClass {
             fixture_id: "tc_087_execution_truth_pending",
-            counterpart: Some(QUIRE_CONTRACT_IR_FR_026),
+            counterpart: Some(FILAMENT_CONTRACT_IR_FR_026),
         }),
     },
     RegistryEntry {
@@ -331,7 +331,7 @@ pub const REGISTRY: &[RegistryEntry] = &[
         dimensions: "lane=past, semantic profile=OriginCompleteHistoryV1",
         state: ClassState::Applicable(ApplicableClass {
             fixture_id: "tc_087_past_baseline_satisfied",
-            counterpart: Some(QUIRE_CONTRACT_IR_FR_026),
+            counterpart: Some(FILAMENT_CONTRACT_IR_FR_026),
         }),
     },
     RegistryEntry {
@@ -339,7 +339,7 @@ pub const REGISTRY: &[RegistryEntry] = &[
         dimensions: "mapped outcome=NonValue(Contradicted)",
         state: ClassState::Applicable(ApplicableClass {
             fixture_id: "tc_087_completeness_contradicted",
-            counterpart: Some(QUIRE_CONTRACT_IR_FR_026),
+            counterpart: Some(FILAMENT_CONTRACT_IR_FR_026),
         }),
     },
     RegistryEntry {
@@ -357,7 +357,7 @@ pub const REGISTRY: &[RegistryEntry] = &[
         dimensions: "mapped outcome=NonValue(Incomplete)",
         state: ClassState::Applicable(ApplicableClass {
             fixture_id: "tc_087_completeness_incomplete",
-            counterpart: Some(QUIRE_CONTRACT_IR_FR_026),
+            counterpart: Some(FILAMENT_CONTRACT_IR_FR_026),
         }),
     },
     RegistryEntry {
@@ -365,7 +365,7 @@ pub const REGISTRY: &[RegistryEntry] = &[
         dimensions: "mapped outcome=NonValue(Pending)",
         state: ClassState::Applicable(ApplicableClass {
             fixture_id: "tc_087_execution_truth_pending",
-            counterpart: Some(QUIRE_CONTRACT_IR_FR_026),
+            counterpart: Some(FILAMENT_CONTRACT_IR_FR_026),
         }),
     },
     RegistryEntry {
@@ -383,7 +383,7 @@ pub const REGISTRY: &[RegistryEntry] = &[
         dimensions: "mapped outcome=NonValue(ResourceIncomplete)",
         state: ClassState::Applicable(ApplicableClass {
             fixture_id: "tc_087_resource_boundary_one_over_ceiling",
-            counterpart: Some(QUIRE_CONTRACT_IR_FR_026),
+            counterpart: Some(FILAMENT_CONTRACT_IR_FR_026),
         }),
     },
     RegistryEntry {
@@ -391,7 +391,7 @@ pub const REGISTRY: &[RegistryEntry] = &[
         dimensions: "mapped outcome=NonValue(Unavailable)",
         state: ClassState::Applicable(ApplicableClass {
             fixture_id: "tc_087_availability_not_yet",
-            counterpart: Some(QUIRE_CONTRACT_IR_FR_026),
+            counterpart: Some(FILAMENT_CONTRACT_IR_FR_026),
         }),
     },
     RegistryEntry {
@@ -409,7 +409,7 @@ pub const REGISTRY: &[RegistryEntry] = &[
         dimensions: "mapped outcome=Value(false)",
         state: ClassState::Applicable(ApplicableClass {
             fixture_id: "tc_087_execution_truth_violated",
-            counterpart: Some(QUIRE_CONTRACT_IR_FR_026),
+            counterpart: Some(FILAMENT_CONTRACT_IR_FR_026),
         }),
     },
     RegistryEntry {
@@ -417,7 +417,7 @@ pub const REGISTRY: &[RegistryEntry] = &[
         dimensions: "mapped outcome=Value(true) (part of the baseline fixture)",
         state: ClassState::Applicable(ApplicableClass {
             fixture_id: "tc_087_baseline_future_closed_trace_satisfied",
-            counterpart: Some(QUIRE_CONTRACT_IR_FR_026),
+            counterpart: Some(FILAMENT_CONTRACT_IR_FR_026),
         }),
     },
     RegistryEntry {
@@ -425,7 +425,7 @@ pub const REGISTRY: &[RegistryEntry] = &[
         dimensions: "every referenced proposition present (part of the baseline fixture)",
         state: ClassState::Applicable(ApplicableClass {
             fixture_id: "tc_087_baseline_future_closed_trace_satisfied",
-            counterpart: Some(QUIRE_CONTRACT_IR_FR_026),
+            counterpart: Some(FILAMENT_CONTRACT_IR_FR_026),
         }),
     },
     RegistryEntry {
@@ -441,7 +441,7 @@ pub const REGISTRY: &[RegistryEntry] = &[
         dimensions: "resource boundary: exactly at a declared ceiling (max_formula_nodes=2 admits)",
         state: ClassState::Applicable(ApplicableClass {
             fixture_id: "tc_087_resource_boundary_at_ceiling",
-            counterpart: Some(QUIRE_CONTRACT_IR_FR_026),
+            counterpart: Some(FILAMENT_CONTRACT_IR_FR_026),
         }),
     },
     RegistryEntry {
@@ -449,7 +449,7 @@ pub const REGISTRY: &[RegistryEntry] = &[
         dimensions: "resource boundary: one over a declared ceiling -> ResourceIncomplete",
         state: ClassState::Applicable(ApplicableClass {
             fixture_id: "tc_087_resource_boundary_one_over_ceiling",
-            counterpart: Some(QUIRE_CONTRACT_IR_FR_026),
+            counterpart: Some(FILAMENT_CONTRACT_IR_FR_026),
         }),
     },
     RegistryEntry {
@@ -457,7 +457,7 @@ pub const REGISTRY: &[RegistryEntry] = &[
         dimensions: "result relation=invalidating",
         state: ClassState::Applicable(ApplicableClass {
             fixture_id: "tc_087_result_relation_invalidating",
-            counterpart: Some(QUIRE_CONTRACT_IR_FR_026),
+            counterpart: Some(FILAMENT_CONTRACT_IR_FR_026),
         }),
     },
     RegistryEntry {
@@ -465,7 +465,7 @@ pub const REGISTRY: &[RegistryEntry] = &[
         dimensions: "result relation=original (part of the baseline fixture)",
         state: ClassState::Applicable(ApplicableClass {
             fixture_id: "tc_087_baseline_future_closed_trace_satisfied",
-            counterpart: Some(QUIRE_CONTRACT_IR_FR_026),
+            counterpart: Some(FILAMENT_CONTRACT_IR_FR_026),
         }),
     },
     RegistryEntry {
@@ -473,7 +473,7 @@ pub const REGISTRY: &[RegistryEntry] = &[
         dimensions: "result relation=superseding",
         state: ClassState::Applicable(ApplicableClass {
             fixture_id: "tc_087_result_relation_superseding",
-            counterpart: Some(QUIRE_CONTRACT_IR_FR_026),
+            counterpart: Some(FILAMENT_CONTRACT_IR_FR_026),
         }),
     },
 ];
