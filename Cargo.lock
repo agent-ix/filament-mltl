@@ -101,7 +101,7 @@ dependencies = [
 [[package]]
 name = "filament-observation"
 version = "0.1.1"
-source = "git+https://github.com/agent-ix/filament-observation?rev=04d118076cd5c46d45efe720f325bec23883a4fc#04d118076cd5c46d45efe720f325bec23883a4fc"
+source = "git+https://github.com/agent-ix/filament-observation?rev=9d37f8205874a70794a140e0185f2b186507e7e0#9d37f8205874a70794a140e0185f2b186507e7e0"
 dependencies = [
  "filament-exact",
  "quire-canonical",
@@ -195,7 +195,7 @@ dependencies = [
 [[package]]
 name = "quire-canonical"
 version = "0.3.3"
-source = "git+https://github.com/agent-ix/quire-canonical?tag=quire-canonical-v0.3.3#9e6c3002a71944899c532b727dd05957d3c97265"
+source = "git+https://github.com/agent-ix/quire-canonical?rev=cfa18d4abcd14bf944d7c99e8eec8be5ccf0c860#cfa18d4abcd14bf944d7c99e8eec8be5ccf0c860"
 dependencies = [
  "quire-canonical-derive",
  "ryu-js",
@@ -208,7 +208,7 @@ dependencies = [
 [[package]]
 name = "quire-canonical-derive"
 version = "0.3.0"
-source = "git+https://github.com/agent-ix/quire-canonical?tag=quire-canonical-v0.3.3#9e6c3002a71944899c532b727dd05957d3c97265"
+source = "git+https://github.com/agent-ix/quire-canonical?rev=cfa18d4abcd14bf944d7c99e8eec8be5ccf0c860#cfa18d4abcd14bf944d7c99e8eec8be5ccf0c860"
 dependencies = [
  "proc-macro2",
  "quote",
