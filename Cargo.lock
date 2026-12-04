@@ -86,7 +86,7 @@ dependencies = [
 
 [[package]]
 name = "filament-mltl"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "filament-observation",
  "ix-trace-rs 0.1.2 (git+https://github.com/agent-ix/ix-trace-rs?branch=main)",
