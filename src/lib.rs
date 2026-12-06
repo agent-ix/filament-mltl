@@ -18,8 +18,8 @@ pub mod request;
 
 pub use owner_error::{OwnerReadError, OwnerReadErrorCode};
 
-/// Observation authority types accepted by the request API.
-pub use filament_observation::authority as observation_authority;
+/// Observation producer and authority types accepted by the request API.
+pub use filament_observation as observation;
 /// Temporal evaluator and trace types selected by this crate.
 pub use tl_mltl as tl;
 /// Formula and proposition-map types accepted by the request API.
