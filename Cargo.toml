@@ -2,7 +2,7 @@
 name = "filament-mltl"
 version = "0.2.1"
 edition = "2021"
-rust-version = "1.98"
+rust-version = "1.98.1"
 description = "Bridges tl-mltl's TL-owned evaluation types to filament-observation's owner-assertion views. The one deliberate exception to tl-mltl's independence from the Filament ecosystem."
 authors = ["Peter Krenesky <kreneskyp@gmail.com>"]
 license = "AGPL-3.0-or-later"
@@ -23,7 +23,7 @@ path = "src/lib.rs"
 
 [dependencies]
 tl-mltl = { version = "=0.4.1", git = "https://github.com/agent-ix/tl-mltl", rev = "06cda7776a3566ae90e223c3bc286c254618d39a" }
-filament-observation = { version = "=0.1.2", git = "https://github.com/agent-ix/filament-observation", rev = "3c152b728ecb5c0015b1cad8e0308503a8cd54c0" }
+filament-observation = { version = "=0.1.2", git = "https://github.com/agent-ix/filament-observation", rev = "a49407d89a8796d644eaf0b7d7ea0374b0e09189" }
 tl-syntax = { version = "=0.4.0", git = "https://github.com/agent-ix/tl-syntax.git", rev = "9f7b1c868df605cb6e885291db95a948cd08829c", default-features = false, features = ["alloc", "serde"] }
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.151"
@@ -31,7 +31,7 @@ sha2 = "0.10.9"
 thiserror = "2.0.20"
 
 [dev-dependencies]
-ix-trace-rs = { version = "0.1", git = "https://github.com/agent-ix/ix-trace-rs", branch = "main" }
+ix-trace-rs = { version = "0.1.3", git = "https://github.com/agent-ix/ix-trace-rs", tag = "v0.1.3" }
 
 [profile.release]
 lto = "thin"
