@@ -90,7 +90,7 @@ dependencies = [
 [[package]]
 name = "filament-exact"
 version = "0.3.1"
-source = "git+https://github.com/agent-ix/filament-exact?rev=fea5d4c17a9c13c35cf9db07879e9331ebe3a678#fea5d4c17a9c13c35cf9db07879e9331ebe3a678"
+source = "git+https://github.com/agent-ix/filament-exact?rev=d8b9e045e7b95e9d504ad5d84f9623749aa8f822#d8b9e045e7b95e9d504ad5d84f9623749aa8f822"
 dependencies = [
  "allocator-api2",
  "arrayvec",
@@ -124,7 +124,7 @@ dependencies = [
 [[package]]
 name = "filament-observation"
 version = "0.1.2"
-source = "git+https://github.com/agent-ix/filament-observation?rev=745f85a6d0008f838b34f97ecf3008d28c50c349#745f85a6d0008f838b34f97ecf3008d28c50c349"
+source = "git+https://github.com/agent-ix/filament-observation?rev=9d4fc20dbbe009957d73ed5fa40fdcd627912533#9d4fc20dbbe009957d73ed5fa40fdcd627912533"
 dependencies = [
  "filament-canonical",
  "filament-exact",
