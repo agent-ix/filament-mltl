@@ -1,6 +1,6 @@
 //! Outside-consumer contract for the public request input (FR-001-AC-10).
 //!
-//! A generated crate declares the git-revision tl-syntax, tl-mltl and
+//! A generated crate declares the git tl-syntax, tl-mltl and
 //! filament-observation dependencies itself and hands their types to
 //! `filament_mltl::request`. It only compiles when those dependencies resolve to
 //! the same packages filament-mltl uses.
@@ -75,14 +75,14 @@ fn git_dependencies(filament_mltl: &Path) -> String {
         .join("\n")
 }
 
-/// Whether a dependency line names a tag or a full 40-hex commit `rev`, so that
-/// a consumer can name the same source.
-fn names_tag_or_full_rev(line: &str) -> bool {
+/// Whether a dependency line names a tag, a full 40-hex commit `rev` or a branch,
+/// so that a consumer can name the same source.
+fn names_a_source(line: &str) -> bool {
     let full_rev = line
         .split_once("rev = \"")
         .and_then(|(_, rest)| rest.split_once('"'))
         .is_some_and(|(rev, _)| rev.len() == 40 && rev.bytes().all(|b| b.is_ascii_hexdigit()));
-    full_rev || line.contains("tag = \"")
+    full_rev || line.contains("tag = \"") || line.contains("branch = \"")
 }
 
 fn consumer_manifest(filament_mltl: &Path, git_dependencies: &str) -> String {
@@ -113,8 +113,8 @@ fn outside_consumer_passes_declared_revision_types_into_request_input() {
     let dependencies = git_dependencies(&root);
     for line in dependencies.lines() {
         assert!(
-            names_tag_or_full_rev(line),
-            "owner dependency is not declared by a tag or full commit rev: {line}"
+            names_a_source(line),
+            "owner dependency is not declared by a tag, full commit rev or branch: {line}"
         );
     }
     let target_dir = std::env::var_os("CARGO_TARGET_DIR")
