@@ -124,7 +124,7 @@ dependencies = [
 [[package]]
 name = "filament-observation"
 version = "0.1.2"
-source = "git+https://github.com/agent-ix/filament-observation?rev=662a9fed27bf94aaf1a2590eda8d806d74b807dc#662a9fed27bf94aaf1a2590eda8d806d74b807dc"
+source = "git+https://github.com/agent-ix/filament-observation?rev=59ffe13bb29c17f59ef6ab318f29ff9795b99248#59ffe13bb29c17f59ef6ab318f29ff9795b99248"
 dependencies = [
  "filament-canonical",
  "filament-exact",
@@ -257,9 +257,9 @@ dependencies = [
 
 [[package]]
 name = "serde_json"
-version = "1.0.151"
+version = "1.0.157"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14"
+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
 dependencies = [
  "itoa",
  "memchr",
@@ -336,7 +336,7 @@ checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
 [[package]]
 name = "tl-mltl"
 version = "0.4.1"
-source = "git+https://github.com/agent-ix/tl-mltl?rev=06cda7776a3566ae90e223c3bc286c254618d39a#06cda7776a3566ae90e223c3bc286c254618d39a"
+source = "git+https://github.com/agent-ix/tl-mltl?rev=a05e74aa6e798524332e6ff3ea5512ad019f4acc#a05e74aa6e798524332e6ff3ea5512ad019f4acc"
 dependencies = [
  "serde",
  "serde_json",
