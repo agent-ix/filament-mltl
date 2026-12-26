@@ -23,7 +23,7 @@ path = "src/lib.rs"
 
 [dependencies]
 tl-mltl = { version = "=0.4.1", git = "https://github.com/agent-ix/tl-mltl", rev = "a05e74aa6e798524332e6ff3ea5512ad019f4acc" }
-filament-observation = { version = "=0.1.2", git = "https://github.com/agent-ix/filament-observation", rev = "3b6745f98bd63a607a2d1b683b635fc8e1192d6f" }
+filament-observation = { version = "=0.1.2", git = "https://github.com/agent-ix/filament-observation", rev = "c45c998b2ef7ed559ba494b1f8005bf64dc8a8c0" }
 tl-syntax = { version = "=0.4.0", git = "https://github.com/agent-ix/tl-syntax.git", rev = "9f7b1c868df605cb6e885291db95a948cd08829c", default-features = false, features = ["alloc", "serde"] }
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.151"
