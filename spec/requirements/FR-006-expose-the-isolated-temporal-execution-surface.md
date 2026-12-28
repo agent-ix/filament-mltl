@@ -1,0 +1,65 @@
+---
+id: FR-006
+title: "Expose the isolated temporal execution surface"
+type: FR
+relationships:
+  - target: ix://agent-ix/filament-mltl/MRS-001
+    type: implements
+  - target: ix://agent-ix/tl-mltl/FR-043
+    type: depends_on
+---
+
+# FR-006: Expose the isolated temporal execution surface
+
+## Description
+
+When an execution-only consumer depends on `filament-mltl`, the bridge SHALL
+expose the selected `tl-syntax` graph and `tl-mltl` plan types through one
+consistent dependency set without requiring or enabling Observation assessment,
+report, correspondence, or Contract-IR mapping APIs.
+
+## Inputs
+
+- A consumer feature selection and the resolved `tl-syntax`/`tl-mltl`
+  dependency cohort.
+- Existing default-feature consumers of the assessment and correspondence
+  APIs.
+
+## Outputs
+
+- One execution-only import surface re-exporting the upstream TL types without
+  redefining or copying their types.
+- Existing assessment, report, dispatch, and mapping APIs under their current
+  default and feature behavior.
+
+## Behavior
+
+The execution-only surface SHALL name and re-export the original TL types so
+that consumers do not compile distinct Rust types with the same public name.
+It SHALL not add a dependency from a TL crate to Filament, FSL, or
+`filament-mltl`. Existing Observation assessment and correspondence modules
+remain separately selectable and their default behavior remains intact.
+
+When Cargo feature unification causes an execution-only consumer to activate the
+Observation assessment graph, the bridge SHALL isolate the execution surface in
+a small package within this repository so the consumer can compile without
+those assessment dependencies. The package SHALL not copy
+TL or Observation source and SHALL leave the existing bridge as the single
+Filament/TL pairing.
+
+## Acceptance Criteria
+
+| ID | Criteria | Verification |
+|---|---|---|
+| FR-006-AC-1 | A minimal consumer compiles the execution-only surface and uses the exact re-exported upstream graph and plan types without importing an Observation assessment module. | Test |
+| FR-006-AC-2 | The execution-only dependency graph does not enable Observation assessment, report, correspondence, or Contract-IR mapping dependencies through feature unification. | Test |
+| FR-006-AC-3 | Existing default-feature assessment and correspondence consumers compile and retain their current public behavior. | Test |
+| FR-006-AC-4 | The resolved consuming dependency graph contains one `tl-syntax` and one `tl-mltl` source per crate, including development dependencies. | Test |
+
+## Dependencies
+
+The execution surface re-exports the prepared plan in
+[`tl-mltl` FR-043](ix://agent-ix/tl-mltl/FR-043) and the graph in
+[`tl-syntax` FR-292](ix://agent-ix/tl-syntax/FR-292). The default assessment
+contracts remain [FR-001](./FR-001-admit-temporal-assessment-requests-and-results.md)
+and [NFR-001](./NFR-001-governance-boundary.md).
