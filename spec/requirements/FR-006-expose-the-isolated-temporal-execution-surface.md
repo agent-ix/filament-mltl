@@ -27,8 +27,9 @@ report, correspondence, or Contract-IR mapping APIs.
 
 ## Outputs
 
-- One execution-only import surface re-exporting the upstream TL types without
-  redefining or copying their types.
+- One execution-only import surface re-exporting the upstream TL graph,
+  prepared formula/subformula identity, immutable prepared plan, and carried
+  execution-state types without redefining or copying them.
 - Existing assessment, report, dispatch, and mapping APIs under their current
   default and feature behavior.
 
@@ -36,6 +37,9 @@ report, correspondence, or Contract-IR mapping APIs.
 
 The execution-only surface SHALL name and re-export the original TL types so
 that consumers do not compile distinct Rust types with the same public name.
+The reexports SHALL preserve one identity-bearing prepared plan across FSL
+bindings while exposing per-binding carried state separately. The bridge SHALL
+not collapse FSL occurrence/provenance identities into TL equivalence labels.
 It SHALL not add a dependency from a TL crate to Filament, FSL, or
 `filament-mltl`. Existing Observation assessment and correspondence modules
 remain separately selectable and their default behavior remains intact.
@@ -55,6 +59,7 @@ Filament/TL pairing.
 | FR-006-AC-2 | The execution-only dependency graph does not enable Observation assessment, report, correspondence, or Contract-IR mapping dependencies through feature unification. | Test |
 | FR-006-AC-3 | Existing default-feature assessment and correspondence consumers compile and retain their current public behavior. | Test |
 | FR-006-AC-4 | The resolved consuming dependency graph contains one `tl-syntax` and one `tl-mltl` source per crate, including development dependencies. | Test |
+| FR-006-AC-5 | An outside consumer can retain one immutable prepared plan across multiple binding states, advance/resume each state independently, and preserve the original prepared identity mappings through the exact upstream reexports. | Test |
 
 ## Dependencies
 
