@@ -83,7 +83,7 @@ fn isolated_execution_includes_only_one_tl_cohort_and_no_assessment() {
     }
 }
 
-#[trace("FR-006-AC-3", "FR-006-AC-4", "FR-006-AC-6")]
+#[trace("FR-006-AC-4", "FR-006-AC-6")]
 #[test]
 fn mixed_consumer_preserves_default_assessment_and_one_tl_cohort() {
     // The assessment package's dev-dependency makes this a mixed consumer.
@@ -94,7 +94,6 @@ fn mixed_consumer_preserves_default_assessment_and_one_tl_cohort() {
     assert!(!infinite_trace_selected(&tree));
 }
 
-#[trace("FR-006-AC-3")]
 #[test]
 fn default_workspace_checks_cover_assessment_and_execution() {
     let tree = dependency_tree(&["--depth", "0"]);

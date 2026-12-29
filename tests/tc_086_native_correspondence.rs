@@ -13,6 +13,7 @@ mod support;
 use filament_mltl::contract_ir::{self, MappedOutcome, MappingSelection, NonValueKind};
 use filament_mltl::OwnerReadErrorCode;
 use filament_mltl::{report, request};
+use ix_trace_rs::trace;
 use support::{
     admit_history, admit_request, future_formula, observations, owner_views,
     owner_views_with_clock, past_formula, proposition_map, trace_document, FixtureClock,
@@ -196,6 +197,7 @@ fn tc_086_correspondence_identity_is_inside_the_content_identity_preimage() {
 }
 
 // Trace: TC-086, FR-004-AC-3
+#[trace("FR-006-AC-3")]
 #[test]
 fn tc_086_result_and_mapping_carry_identities_verbatim_and_refuse_disagreement() {
     let decision = owner_views("decision-ac3", 2);

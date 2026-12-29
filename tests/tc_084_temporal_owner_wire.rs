@@ -34,6 +34,7 @@ use filament_mltl::contract_ir::{self, MappedOutcome, MappingSelection, NonValue
 use filament_mltl::OwnerReadErrorCode;
 use filament_mltl::{dispatch, report, request};
 use filament_observation::authority;
+use ix_trace_rs::trace;
 use serde_json::Value;
 use support::{
     admit_history, admit_request, assert_closed_schema, exact_wire_identity,
@@ -53,6 +54,7 @@ use tl_syntax::{
 };
 
 // Trace: TC-084, FR-001-AC-1, FR-003-AC-1
+#[trace("FR-006-AC-3")]
 #[test]
 fn tc_084_future_and_past_requests_evaluate_and_strict_read() {
     let decision = owner_views("decision", 2);
