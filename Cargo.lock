@@ -124,7 +124,7 @@ dependencies = [
 [[package]]
 name = "filament-observation"
 version = "0.1.2"
-source = "git+https://github.com/agent-ix/filament-observation?rev=dbee5008a95c33138ca24120b716410d734fac0a#dbee5008a95c33138ca24120b716410d734fac0a"
+source = "git+https://github.com/agent-ix/filament-observation?rev=c7d6c2391a59ad13ac3f53d19fad5da0001bcdd1#c7d6c2391a59ad13ac3f53d19fad5da0001bcdd1"
 dependencies = [
  "filament-canonical",
  "filament-exact",
