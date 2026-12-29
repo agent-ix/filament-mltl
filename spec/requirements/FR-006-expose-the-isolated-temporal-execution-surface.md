@@ -30,7 +30,8 @@ report, correspondence, or Contract-IR mapping APIs.
 - One execution-only import surface re-exporting the upstream TL graph,
   prepared formula/subformula identities, immutable prepared plan,
   registry-scoped `PreparedProperty`, and per-binding carried execution-state
-  types without redefining or copying them.
+  types, host callbacks, `HostStop`, and `ExecutionUsage` without redefining or
+  copying them.
 - Existing assessment, report, dispatch, and mapping APIs under their current
   default and feature behavior.
 
@@ -57,22 +58,25 @@ The execution-only package SHALL depend on the upstream TL crates with default
 features disabled and SHALL forward only the features required by its selected
 surface. Its default feature set SHALL NOT enable `tl-mltl/infinite-trace`.
 
-A named `infinite-trace` feature MAY forward that existing opt-in when a
-consumer explicitly selects it. A mixed consumer that depends on both the existing
-assessment bridge and the execution-only package SHALL retain one resolved
-source per TL crate; using the assessment bridge SHALL NOT silently enable the
-execution-only package's infinite-trace feature.
+A named `infinite-trace` feature SHALL forward that existing upstream opt-in
+when a consumer explicitly selects it. Selecting it SHALL expose the original
+upstream infinite-execution types and operations while leaving assessment
+dependencies absent from the execution-only package. When a consumer includes
+both the existing assessment bridge and the execution-only package, Cargo SHALL
+resolve exactly one package identity per TL crate. The assessment bridge SHALL
+NOT silently enable the execution-only package's infinite-trace feature.
 
 ## Acceptance Criteria
 
 | ID | Criteria | Verification |
 |---|---|---|
-| FR-006-AC-1 | A minimal consumer compiles the execution-only surface and uses the exact re-exported upstream graph, identity, prepared property, plan, and execution-state types without importing an Observation assessment module. | Test |
+| FR-006-AC-1 | A minimal consumer compiles the execution-only surface and invokes the exact re-exported upstream prepare, advance, and resume operations using the original graph, identity, prepared property, execution-state, host-callback, `HostStop`, and `ExecutionUsage` types without importing an Observation assessment module. | Test |
 | FR-006-AC-2 | The execution-only dependency graph does not enable Observation assessment, report, correspondence, or Contract-IR mapping dependencies through feature unification. | Test |
 | FR-006-AC-3 | Existing default-feature assessment and correspondence consumers compile and retain their current public behavior. | Test |
-| FR-006-AC-4 | The resolved consuming dependency graph contains one `tl-syntax` and one `tl-mltl` source per crate, including development dependencies. | Test |
+| FR-006-AC-4 | The resolved consuming dependency graph contains exactly one Cargo package identity (name, version, and source) for each of `tl-syntax` and `tl-mltl`, including development dependencies. | Test |
 | FR-006-AC-5 | An outside consumer can retain one registry-scoped immutable prepared property across multiple binding states, advance/resume each state independently, and preserve the original prepared identity mappings through the exact upstream reexports. | Test |
-| FR-006-AC-6 | A mixed consumer using both the default assessment bridge and the execution-only package resolves one source per TL crate; the execution-only dependency graph excludes assessment dependencies and `tl-mltl/infinite-trace` unless the named `infinite-trace` feature is explicitly selected. | Test |
+| FR-006-AC-6 | A mixed consumer using both the default assessment bridge and the execution-only package resolves exactly one Cargo package identity per TL crate, and use of the assessment bridge does not enable `tl-mltl/infinite-trace` on the execution-only package. | Test |
+| FR-006-AC-7 | The execution-only package's default graph excludes assessment dependencies and `tl-mltl/infinite-trace`; selecting its named `infinite-trace` feature exposes the original upstream infinite-execution types and operations while still excluding assessment dependencies. | Test |
 
 ## Dependencies
 
