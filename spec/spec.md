@@ -74,6 +74,9 @@ correctly.
 - The strict reading, canonical-bytes, content-identity, and bounded-resource
   discipline `tl-mltl`'s existing owner boundary established, applied to the
   four ported contracts.
+- Bridge-owned carried residual/activation progression through the non-default
+  `progression` feature with `start`, `advance`, `progress`, and `finish`, over
+  TL's public execution ports and FSL's session authority.
 - Lossless preservation of the native subject and correspondence identities a
   request carries, across the request, the result and the Contract-IR mapping,
   with a typed non-value for any correspondence class this crate cannot
@@ -142,9 +145,14 @@ Contract-IR result mapping and depends on FR-001 for the validated result it
 maps. FR-004 owns native-correspondence identity preservation, the typed
 refusal of an unrepresentable class, and strict contract-label admission
 across all three documents. FR-005 owns the closed correspondence-class census
-and its replay. FR-006 owns the isolated execution-only type surface.
-FR-007 owns discrete property-machine compilation and transitions.
-NFR-001 constrains this crate's governance and qualification boundary.
+and its replay. FR-006 owns the isolated execution-only type surface. FR-007
+owns discrete property-machine compilation and transitions. FR-008 owns the
+non-default `progression` feature and its `start`, `advance`, `progress`, and
+`finish` producer surface, including carried residual and activation
+progression implemented over TL's public execution ports. It consumes FSL's
+existing monitor-session authority but does not own temporal formula
+evaluation, FSL session transactions, or checkpoint representation. NFR-001
+constrains this crate's governance and qualification boundary.
 
 ### Why the native-correspondence dimension is here
 
