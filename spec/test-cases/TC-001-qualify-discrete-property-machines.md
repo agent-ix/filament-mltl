@@ -10,10 +10,11 @@ relationships:
 
 ## Description
 
-Compare the new machine against independent profile equations, then
-compare the complete host product against independent enumeration before
-any consumer switches. The independent check uses the original checked
-subjects and never uses the producer's plan, guards or marks as authority.
+Compare the bridge binding of the TL program against independent profile
+equations, then compare the complete host product against independent
+enumeration before any consumer switches. The independent check uses the
+original checked subjects as its authority. The versioned program and its
+standalone upstream tests are pending under TL-459.
 
 ## Test Procedure
 
@@ -63,10 +64,15 @@ subjects and never uses the producer's plan, guards or marks as authority.
    In the infinite terminal-stutter case follow the waiting branch and
    observe an eligible active successor when the real last state's
    condition reads true at a stutter position.
-3. Bind one compiled property to two independently admitted use contexts.
+3. Bind one original prepared property and its TL program to two
+   independently admitted use contexts.
    Supply different captures with equal Boolean prefixes, different
    activation positions and distinct original product identities. Exercise
-   repeated lookup, disjoint local numbering and a foreign state handle.
+   repeated lookup and disjoint local numbering. Substitute a program
+   compiled from a separately admitted, structurally equal property, a
+   foreign state handle and an unsupported program version in separate
+   attempts. Check the typed refusals and observe zero host reads and
+   state publications for those attempts.
    Run each applicable limit just below, at and above exact fit. Inject
    cancellation during guarded expansion and while inserting a new state.
    Observe first cause, counters, last committed state and published
@@ -82,7 +88,12 @@ subjects and never uses the producer's plan, guards or marks as authority.
    consumers on their admitted discrete cases and corresponding refusal
    controls. Compare ordered results, first witness, canonical evidence bytes
    and independent replay with the existing route. Preserve all replay
-   premises, including product coverage and actual fair recurrence. On both
+   premises, including product coverage and actual fair recurrence. Obtain
+   the QSL-5066 positive consumed-program receipt for each candidate route,
+   including its TL program identity and version and the consumed
+   instructions. Disable the TL provider and require the route's
+   disconnected-provider control to fail without publishing a replacement
+   result. On both
    the existing and candidate routes, use the same admitted subjects,
    bindings and caller budgets. Record paired machine construction size and
    time separately from model size, combined product size and checking
@@ -99,11 +110,12 @@ subjects and never uses the producer's plan, guards or marks as authority.
 
 ## Expected Results
 
-The machine agrees with direct evaluation and independent small-product
+The bound TL machine agrees with direct evaluation and independent small-product
 enumeration. First rejection, profile refusals and typed resource stops
 are preserved. Independent checks reject all acceptance and successor
 mutations. Distinct owners and captures remain distinct even when their
 immutable structure is shared. Each consumer preserves canonical
 evidence and independent replay, with machine and product measurements
-reported separately. Feature isolation holds. A timeout, fallback or
+reported separately. The candidate routes demonstrate actual TL program
+consumption. Feature isolation holds. A timeout, fallback or
 weaker result supplies no parity evidence.

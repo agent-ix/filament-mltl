@@ -1,6 +1,6 @@
 ---
 id: ADR-003
-title: "Keep discrete property machines in the AGPL bridge"
+title: "Bind Apache TL property programs in the AGPL bridge"
 type: ADR
 relationships:
   - target: ix://agent-ix/filament-mltl/ADR-001
@@ -10,13 +10,14 @@ relationships:
   - target: ix://agent-ix/filament-mltl/FR-007
     type: realizes_requirement
 ---
-# ADR-003: Keep discrete property machines in the AGPL bridge
+# ADR-003: Bind Apache TL property programs in the AGPL bridge
 
 ## Status
 
-The placement is accepted in [TL-460](https://linear.app/agent-ix/issue/TL-460).
-This record specifies the design for [TL-459](https://linear.app/agent-ix/issue/TL-459).
-The acceptance criteria describe work to qualify before deployment.
+This record specifies the [TL-459](https://linear.app/agent-ix/issue/TL-459)
+host boundary. It retains the AGPL host integration selected in TL-460 and
+assigns executable discrete semantics to the Apache-licensed TL layer.
+The upstream versioned program interface and qualification are pending.
 
 ## Context
 
@@ -29,26 +30,29 @@ own valuation, captures and product state.
 
 ## Decision
 
-QSL owns the original implementation of the non-default `automata` feature
-in the AGPL-3.0-or-later `filament-mltl` package. TL reviews compatibility
-with its public execution ports. Derive the machines from the profile
-equations in [FR-007](../requirements/FR-007-compile-discrete-property-machines.md).
-Use existing requirements and independent reference observations. This
-decision authorizes no source or fixture transfer. TL word evaluation stays
-in the permissively licensed upstream packages, which take no dependency
-on this bridge.
+Apache TL owns the versioned executable transition program, its
+interpreter, and executable lowering for supported backends. The program
+defines ordered atom reads, temporal state and clock operations,
+obligation creation and retirement, property acceptance and unknown
+propagation. QSL owns the non-default `automata` feature in the AGPL
+bridge. It binds the original prepared property and host inputs to the
+released TL interface specified by the upstream work for TL-459. The
+equations in [FR-007](../requirements/FR-007-compile-discrete-property-machines.md)
+remain the compatibility reference for the bridge.
 
-The module compiles once from the admitted prepared property and exposes
-initial states, ordered successors, acceptance marks and structural state
-views. Formula structure is immutable, and dynamic machine state belongs
-to one bound use. Equivalent subformula sharing needs the admitted
-equivalence information. A local reached-state number is an enumeration
-index, never a semantic identity or a reference across owners.
+The bridge obtains one immutable program from TL for compatible bindings
+and exposes the corresponding initial state, ordered successors,
+acceptance marks and structural views. Dynamic state belongs to one
+bound use. Equivalent subformula sharing needs admitted equivalence
+information. A local reached-state number is an enumeration index
+scoped to its owner. TL depends on no bridge or Filament types. The
+implementation derives from the requirements and independent reference
+observations. This decision authorizes no source or fixture transfer.
 
 FSL supplies exact predicate rows, activation and capture vectors, counted
 edge markers and admitted end handling. It also owns canonical model and
 property keys, enabled and taken operations, transition fairness, product
-search and settlement. The bridge supplies temporal recurrence marks only.
+search and settlement. The bridge lends TL's temporal recurrence marks.
 FSL derives the separate TP-4 `on each` activation set from the active
 phase and maps signed property occurrences to canonical evidence indices.
 The independent checker reconstructs the subject, applicable premises,
@@ -63,13 +67,17 @@ or progression. The existing default assessment behavior remains intact.
 Any required TL public-port change releases before the bridge can consume
 it. The bridge releases before an FSL consumer switches. Qualification uses
 the unchanged canonical evidence and independently reconstructs it.
-QSL-5085 owns compact fair product exploration. QSL-5066 owns the production
-switch and retirement of replaced code.
+QSL-5085 owns compact fair product exploration. QSL-5066 owns production
+adoption, generated-source provenance, consumed-program receipts,
+disconnected-provider controls and retirement of replaced code. Generated
+backends consume the TL program or its executable lowering. They may
+specialize layout and vector width while retaining TL temporal semantics.
 
 ## Alternatives Considered
 
-- Put automata in a permissive upstream TL package. The accepted TL-460
-  placement keeps this specialist algorithm in the AGPL bridge.
+- Put Filament binding, scheduling and projection in upstream TL. Those
+  responsibilities need the original host authority and remain in the
+  bridge or FSL.
 - Move FSL product search into the bridge. That would transfer subject,
   scheduling and evidence authority beyond the property-machine boundary.
 - Maintain a production machine per consumer. That would require each
