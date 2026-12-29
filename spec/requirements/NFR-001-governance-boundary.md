@@ -11,13 +11,16 @@ quality_attribute: compliance
 Every wire document filament-mltl exchanges SHALL use an explicit supported
 schema identity. Agent-produced requests, results, QObs
 compatibility dispositions, and Contract-IR mappings SHALL remain distinct
-from human approval and consuming-project validation.
+from human approval and consuming-project validation. An execution-only
+consumer SHALL import the FR-006 re-export without enabling the Observation
+assessment or correspondence dependency graph.
 
 ## Scope
 
 All `tl-mltl.temporal-assessment-request/v1`,
 `tl-mltl.temporal-assessment-result/v1`, `tl-mltl.contract-ir-result-map/v1`
-documents and QObs C00 compatibility dispositions are in scope.
+documents, QObs C00 compatibility dispositions, and the FR-006 feature boundary
+are in scope.
 
 ## Rationale
 

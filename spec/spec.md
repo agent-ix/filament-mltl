@@ -1,7 +1,10 @@
 ---
 id: MRS-001
 title: filament-mltl v0.1 master requirements
-type: MasterRequirements
+type: master-requirements
+name: filament-mltl
+org: agent-ix
+component_type: library
 relationships:
   - target: ix://agent-ix/tl-mltl/MRS-001
     type: depends_on
@@ -119,6 +122,11 @@ document is bounded and canonical, and a strict reader either re-derives it
 without re-running the evaluator; no branch accepts a caller-asserted fact it did not itself validate
 against the supplied owner views.
 
+The execution-only re-export boundary in
+[FR-006](./requirements/FR-006-expose-the-isolated-temporal-execution-surface.md)
+is separate from those assessment APIs. It exposes upstream TL types without
+adding Observation assessment dependencies to an execution-only consumer.
+
 ## Requirements Architecture
 
 FR-001 owns temporal-assessment request derivation, strict reading, and
@@ -127,8 +135,9 @@ and depends on FR-001 for its one supported branch. FR-003 owns the
 Contract-IR result mapping and depends on FR-001 for the validated result it
 maps. FR-004 owns native-correspondence identity preservation, the typed
 refusal of an unrepresentable class, and strict contract-label admission
-across all three documents. FR-005 owns the closed correspondence-class census and its
-replay. NFR-001 constrains this crate's governance and qualification boundary.
+across all three documents. FR-005 owns the closed correspondence-class census
+and its replay. FR-006 owns the isolated execution-only type surface. NFR-001
+constrains this crate's governance and qualification boundary.
 
 ### Why the native-correspondence dimension is here
 
