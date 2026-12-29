@@ -82,11 +82,14 @@ subjects and never uses the producer's plan, guards or marks as authority.
    consumers on their admitted discrete cases and corresponding refusal
    controls. Compare ordered results, first witness, canonical evidence bytes
    and independent replay with the existing route. Preserve all replay
-   premises, including product coverage and actual fair recurrence. Measure
-   machine construction size and time separately from model and combined
-   product size and checking cost. Record the same fields for the fair
-   return ring fixture. Any newly duplicated model expansion per property
-   binding requires a semantic reason and a measured disposition.
+   premises, including product coverage and actual fair recurrence. On both
+   the existing and candidate routes, use the same admitted subjects,
+   bindings and caller budgets. Record paired machine construction size and
+   time separately from model size, combined product size and checking
+   cost. Count model expansions across bindings as a separate field. Record
+   all paired fields for the fair return ring fixture. Any newly duplicated
+   model expansion per property binding requires a semantic reason and a
+   measured disposition.
 5. Build outside consumers of the default surface, automata only,
    progression only and both features. Exercise the named upstream
    infinite-trace opt-in separately and with automata. Inspect resolved
