@@ -25,13 +25,12 @@ crate to stay independent of Filament, with only a dedicated integration crate
 permitted to bridge them. `filament-mltl` exists so `tl-mltl` itself never has to
 depend on, or know about, `filament-observation`.
 
-This specification owns the wire contracts and mapping logic being ported out
-of `tl-mltl` under this same epic (TL-178): the temporal-assessment
-request/result contract pair, the QObs C00 compatibility dispatch shim, and
-the Contract-IR result mapping. It does not re-derive temporal evaluation
-semantics, observation-authority semantics, or formula/trace syntax — those
-stay owned by `tl-mltl`, `filament-observation`, and `tl-syntax` respectively,
-and `filament-mltl` consumes them as dependencies.
+This specification owns the temporal-assessment request/result contract
+pair, the QObs C00 compatibility dispatch shim, and the Contract-IR result
+mapping. It also specifies the opt-in discrete property-machine producer in
+the AGPL bridge. Direct word evaluation stays with `tl-mltl`, observation
+authority with `filament-observation`, and formula and trace syntax with
+the upstream TL owners.
 
 ### Why filament-mltl is Filament-owned and tl-mltl is not
 
@@ -83,12 +82,17 @@ correctly.
 - A closed, reviewed census of the native-correspondence classes the bridge
   carries losslessly, with one canonical fixture and one independently derived
   expected outcome per applicable class, and replay of each one.
+- The opt-in discrete property machines in
+  [FR-007](./requirements/FR-007-compile-discrete-property-machines.md),
+  built from the admitted profile equations over the upstream prepared
+  property.
 
 ### Out of Scope
 
-- Temporal evaluation semantics themselves — future/past truth evaluation,
-  horizon analysis, decision-scope semantics — remain owned by `tl-mltl` and
-  are consumed, not reimplemented.
+- Direct word evaluation, horizon analysis, and decision-scope semantics
+  remain owned by `tl-mltl`.
+- Model and protocol transitions, product search, transition fairness,
+  certificate construction and evidence settlement remain with FSL.
 - Observation admission, replay, revisioned authority derivation, repair
   coordination, and closed-population query evaluation remain owned by
   `filament-observation` and are consumed, not reimplemented or projected.
@@ -126,6 +130,8 @@ The execution-only re-export boundary in
 [FR-006](./requirements/FR-006-expose-the-isolated-temporal-execution-surface.md)
 is separate from those assessment APIs. It exposes upstream TL types without
 adding Observation assessment dependencies to an execution-only consumer.
+[ADR-003](./decisions/ADR-003-keep-discrete-property-machines-in-the-agpl-bridge.md)
+places property-machine construction in this repository above those ports.
 
 ## Requirements Architecture
 
@@ -136,8 +142,9 @@ Contract-IR result mapping and depends on FR-001 for the validated result it
 maps. FR-004 owns native-correspondence identity preservation, the typed
 refusal of an unrepresentable class, and strict contract-label admission
 across all three documents. FR-005 owns the closed correspondence-class census
-and its replay. FR-006 owns the isolated execution-only type surface. NFR-001
-constrains this crate's governance and qualification boundary.
+and its replay. FR-006 owns the isolated execution-only type surface.
+FR-007 owns discrete property-machine compilation and transitions.
+NFR-001 constrains this crate's governance and qualification boundary.
 
 ### Why the native-correspondence dimension is here
 
