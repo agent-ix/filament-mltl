@@ -23,11 +23,14 @@ checkpoint, or scaling case.
 The listed matrix cases include progression-only/automata-only/both feature
 builds, exact-fit/one-over resume, silent-watermark cursor atomicity, terminal
 finish, and a hand-calculated captured A/B vector compared at every prefix by
-production and an independent reference. Scale evidence varies prefix length
-separately from active/settled populations, measures advance/progress/closure
-latency, and checks discarded-input rereads, bounded carry, and typed metered
-growth stops. These are planned specification cases; this review claims no
-implementation test has run.
+production and an independent reference, plus the FR-643-AC-25 multi-breach
+observed-position-root vector with checkpoint/resume after its first breach.
+Terminal refusal is scoped to the bridge's in-memory handle after `finish`;
+FSL checkpoint/resume applies to live pre-finish sessions. Scale evidence
+varies prefix length separately from active/settled populations, measures
+advance/progress/closure latency, and checks discarded-input rereads, bounded
+carry, and typed metered-growth stops. These are planned specification cases;
+this review claims no implementation test has run.
 
 ## Findings
 
