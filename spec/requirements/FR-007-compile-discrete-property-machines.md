@@ -9,23 +9,29 @@ relationships:
     type: depends_on
   - target: ix://agent-ix/tl-mltl/FR-043
     type: depends_on
+  - target: ix://agent-ix/tl-mltl/FR-045
+    type: depends_on
 ---
 # FR-007: Compile and advance discrete property machines
 
 ## Description
 
-Where the `automata` feature is selected, `filament-mltl` SHALL expose a
-property-machine producer for the admitted discrete prepared property. The
-producer SHALL implement its transition and acceptance semantics from the
-admitted profile equations. The producer SHALL leave model transitions,
-product search, evidence and verdict settlement with the caller.
+Where the `automata` feature is selected, `filament-mltl` SHALL bind the
+admitted discrete prepared property to Apache TL's public versioned
+executable transition program. TL SHALL supply temporal instruction
+semantics, interpretation and executable lowering for supported backends.
+The bridge SHALL use those operations for temporal transitions and
+property acceptance. The caller retains model transitions, product search,
+evidence and verdict settlement.
 
 ## Inputs
 
 - The original registry-scoped `PreparedProperty`, including its checked
   profile, root, ordered occurrences, atom equivalence and typed extent.
+- The supported TL program version, program identity and the original
+  prepared property to which the program is bound.
 - An eligible machine class and binding with its original activation,
-  count rule and end mode. Dynamic predicate and capture values belong to
+  positional or counted distance mode and end mode. Dynamic predicate and capture values belong to
   the host's bound use.
 - An ordered valuation of the current position and the original count
   marker for each advance. Origin, cutoff, closure and loop-closing edges
@@ -34,8 +40,8 @@ product search, evidence and verdict settlement with the caller.
 
 ## Outputs
 
-- Immutable machine structure from `compile` and distinct bound machine
-  state from `initial`.
+- The immutable TL program and its structural view from `compile`, and
+  distinct bound machine state from `initial`.
 - Deterministically ordered `successors` with typed structural state views
   and transition marks under one machine owner.
 - `acceptance` with the original notion of first rejecting prefix for
@@ -47,28 +53,39 @@ product search, evidence and verdict settlement with the caller.
 
 ### Ownership and order
 
-The producer SHALL compile the prepared property once for eligible bound
-uses with the same admitted machine semantics. Each use SHALL retain its
-own state, activation, position, residual obligations, past memory, and
-numbering. Immutable structure may be shared. Distinct occurrences,
-bindings and captures SHALL preserve their original identities where
-they affect a read, a state, a witness or accounting.
+The bridge SHALL obtain compilation from TL once for eligible bound uses
+with the same admitted machine semantics. Before binding or executing,
+the bridge SHALL check the original property, its owner and the program
+version through the TL interface. A foreign program or unsupported version
+SHALL retain its typed refusal before any atom read or state publication.
+Each use SHALL retain its own state, activation, position, residual
+obligations, past memory, and numbering. Immutable structure may be
+shared. Distinct occurrences, bindings and captures SHALL preserve their
+original identities where they affect a read, a state, a witness or
+accounting.
 
-The producer SHALL expose the structural state components needed by the
-host's canonical state encoding, including signed checked occurrence
-obligations, shifts, counters and offsets, safety subsets, Büchi membership
-and past state. It SHALL number reached states locally in deterministic
-first-reach order. It SHALL use the admitted occurrence and operand order
-to construct stable transition and mark order. FSL SHALL retain its
-canonical model-successor order, parent selection and evidence order.
-Changing materialization order SHALL leave the host's structural state
-identity unchanged.
+TL SHALL derive signed occurrences and the ordered semantic successors
+and property marks. The bridge SHALL preserve that order and expose TL's
+structural state components, including shifts, counters and offsets,
+safety subsets, Büchi membership and past state. The bridge may map a
+reached state to its binding-local ordinal in first-reach order. FSL SHALL
+retain canonical model-successor order, parent selection and evidence
+order. Translating TL-issued identities to canonical evidence changes
+neither the semantic successor stream nor TL's mark order. Changing
+materialization order SHALL leave structural state identity unchanged.
 
-### Profile equations
+### Profile compatibility
 
-Let a position be a visit in the admitted sequence. Its distance from an
-anchor is the sum of count markers on the intervening edges. Count the
-closing edge when traversing a loop. The producer SHALL read every required
+The equations and transition rules below constrain observable behavior
+through the bridge. TL owns their execution, including ordered atom reads,
+clock and state operations, obligations, property marks and keyed unknowns.
+Bridge bindings carry the original identities and host inputs to that
+program. Generated consumers use the same TL authority.
+
+Let a position be a visit in the admitted sequence. In positional mode,
+distance increments on every adjacent visit. In counted mode, distance
+advances by each edge's original count bit. Both modes include the closing
+edge when traversing a loop. The TL program SHALL read every required
 position, including when its distance is unchanged. At a closed synthetic
 position its atom is false and no host predicate is invoked. An open end or
 history cutoff gains no false cells. For guarded `on each` in any checked
@@ -98,15 +115,14 @@ truth at position `j`.
 | `p R[a,b] q` | The negation of `(not p) U[a,b] (not q)`. |
 
 An open upper endpoint omits the upper comparison.
-A lower shift advances the remaining lower distance on counted edges
-only. A finite upper endpoint advances the remaining upper distance
-under the same rule. Positions at the upper distance remain eligible
-through uncounted advances. A counted advance beyond the upper distance
-closes the window. For once, historically, since and triggered, take
+A lower shift and finite upper endpoint advance remaining distances
+under the original distance mode. In counted mode, positions at the upper
+distance remain eligible through uncounted advances. An advance beyond the
+upper distance closes the window. For once, historically, since and triggered, take
 the eligible past positions in reverse visit order and apply the same
 existential, universal, guarded-witness and dual equations, respectively.
 Past state SHALL update in chronological visit order at every letter.
-Age and distance buckets shift only on counted edges. Closed bounded
+Age and distance buckets shift under the same original mode. Closed bounded
 past uses the profile's pre-origin interpretation. Open-ended past uses
 real history up to the authoritative origin.
 
@@ -143,8 +159,8 @@ remaining alternative is viable if it admits an accepting continuation
 under the profile, independent of any particular host model. The first
 prefix with no viable alternative is the first rejecting prefix.
 
-For negated liveness, the bridge SHALL expose one property recurrence
-identity per signed least-fixed-point occurrence admitted by the profile.
+For negated liveness, the bridge SHALL expose TL's property recurrence
+identities, one per signed least-fixed-point occurrence admitted by the profile.
 An unbounded `F` or `U` or a signed dual that normalizes to one
 contributes a recurrence in the admitted liveness machine. An open-upper
 ordinary `F` or `U` begins contributing membership once its lower shift
@@ -178,12 +194,16 @@ separate host condition.
 
 ### Admission, bounds and host authority
 
-The producer SHALL preserve the machine's existing `PastOverFuture`
+The bridge SHALL preserve the machine's existing `PastOverFuture`
 refusal, even where the direct word evaluator admits the formula. The
 bounded-lasso rule remains a refusal except for the existing checked
 protocol lasso whose whole loop, including the closing edge, has zero
-count. This exception preserves host scheduler fairness and the original
-non-progress result. The producer SHALL leave observed lassos and
+count. FSL supplies the generic eligibility from its original checked
+admission under [FR-329](ix://agent-ix/filament-spec-language/FR-329).
+The bridge lends it to TL with the bound property and loop, retaining
+counted mode. TL checks that every loop edge contributes zero. The bridge
+cannot infer eligibility from edge counts. This exception preserves host scheduler fairness and the original
+non-progress result. The bridge SHALL leave observed lassos and
 ordinary model lassos under a bounded profile refused.
 
 The host SHALL select terminal completion. An ordinary bounded terminal
@@ -198,8 +218,9 @@ that rule once to the target, each applies it to the admitted individual
 targets. A missing enabledness premise SHALL retain its typed refusal.
 These predicates are separate from temporal recurrence marks.
 
-Before growth or insertion, the producer SHALL poll and account under
-the original limits, including formula work, guard expansion, storage
+The TL execution and bridge host binding SHALL poll and account before
+growth or insertion at their respective ownership boundaries under the
+original caller limits, including formula work, guard expansion, storage
 and newly reached machine states. A duplicate state SHALL keep its
 previous number. A denied operation SHALL retain the original first
 cause and committed usage, with no new state, transition or mark
@@ -211,15 +232,18 @@ successors.
 
 | ID | Criteria | Verification |
 | --- | --- | --- |
-| FR-007-AC-1 | A consumer compiles one admitted property and advances it across two bindings with different captures and values. Their state views, occurrence mappings and acceptance remain exact, and foreign state handles are refused. | Test |
+| FR-007-AC-1 | One original admitted property yields one TL program for two compatible bindings with different captures and values. Each advances through that program with its original state views, occurrences and acceptance. A separately admitted equal-property program, foreign state handle or unsupported program version produces the original typed refusal before a host read or state publication. | Test |
 | FR-007-AC-2 | The checked class selects its prescribed safety, bounded or negated liveness machine. Languages and shortest rejecting prefixes agree with independent direct equations. The incompatible-profile refusals, activation-before-atom diagnostics, terminal activation boundary and 64-atom limit remain exact. | Test |
 | FR-007-AC-3 | Stable ordered successors and acceptance equal the independent small-product enumeration. Guarded and unguarded TP-4 `on each` derive active-state-only membership at canonical index 0, and remaining sets retain signed occurrence identity and evidence order. Changed membership, reordered sets and omitted or extra successors are detected. | Test |
 | FR-007-AC-4 | With each applicable bound below, at and above exact fit, and cancellation at a named visit, the first stop, typed fields, committed usage and visible prefix equal the original route. | Test |
-| FR-007-AC-5 | The model, protocol, refinement, hyper, statistical and probability client controls agree with the original route on result, first witness, canonical evidence bytes and independent replay. Reports distinguish construction time and size, model states, product states and checking cost. Any new duplicate model expansion per property binding requires a semantic reason and a measured disposition. | Test |
+| FR-007-AC-5 | The model, protocol, refinement, hyper, statistical and probability client controls agree with the original route on result, first witness, canonical evidence bytes and independent replay. Each candidate route's qualification identifies actual TL program consumption. Reports distinguish construction time and size, model states, product states and checking cost. Any new duplicate model expansion per property binding requires a semantic reason and a measured disposition. | Test |
 | FR-007-AC-6 | An outside consumer verifies default, automata-only, progression-only and combined isolation, with upstream infinite-trace independently selectable. The dependency graph retains one package identity per TL crate and no implicit solver, runtime, reverse dependency or assessment dependency in an execution-only build. | Test |
 
 ## Dependencies
 
 [ADR-003](../decisions/ADR-003-keep-discrete-property-machines-in-the-agpl-bridge.md)
-records placement. The matched qualification is
+records placement. [TL FR-045](ix://agent-ix/tl-mltl/FR-045) specifies the
+versioned program and executable lowering under TL-459, extending
+[TL FR-043](ix://agent-ix/tl-mltl/FR-043). Adoption evidence and production
+route enforcement belong to QSL-5066. The matched qualification is
 [TC-001](../test-cases/TC-001-qualify-discrete-property-machines.md).
