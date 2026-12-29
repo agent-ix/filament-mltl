@@ -25,8 +25,9 @@ subjects and never uses the producer's plan, guards or marks as authority.
    bounded `once[1,1] not p` with an open-ended search for real past
    positions. At distance one compare `p until[1,1] q` with false `p`
    at the anchor and true `q` at the next position. Check the distinct
-   machine refusal for past-over-future. Use 63, 64 and 65 atoms, plus
-   the admitted endpoint widths and overflow. A reference mutation that
+   machine refusal for past-over-future and the refusal when a checked
+   class is offered under an incompatible profile. Use 63, 64 and 65 atoms,
+   plus the admitted endpoint widths and overflow. A reference mutation that
    clips the origin or starts an until guard before its lower bound must
    fail.
 2. Enumerate complete independent small model and protocol products,
@@ -43,7 +44,25 @@ subjects and never uses the producer's plan, guards or marks as authority.
    sometimes and never taken satisfies weak fairness but fails strong
    fairness, and two binding instances whose whole and each results differ.
    Remove enabledness from a required premise. Preserve scheduler
-   constraints on bounded protocol lassos.
+   constraints on bounded protocol lassos. For guarded TP-4 `on each`,
+   run a lasso whose guard is always false. All states stay waiting and
+   the independent checker requires a missing-acceptance witness for
+   set 0, even when no property recurrence is carried. Repeat with a true
+   activation, then with unguarded `on each`, and verify that only active
+   states enter set 0. Include an active case with two distinct signed
+   least-fixed-point occurrences, one recurrent and one starved. Verify
+   their separate canonical indices and the precise missing set. In a
+   guarded `on each` case place an undefined condition and an undefined
+   clause atom at the same real position, with an otherwise passing prefix.
+   Require the first result to identify `UndefinedEvaluation` at the
+   activation and observe that the atom callback did not run. Repeat with a
+   typed stop from the condition and retain its original payload and locus.
+   On a bounded terminal case with an existing activation and a constant
+   true guard, instrument false extension to verify that it advances
+   only that activation without reading the condition or starting another.
+   In the infinite terminal-stutter case follow the waiting branch and
+   observe an eligible active successor when the real last state's
+   condition reads true at a stutter position.
 3. Bind one compiled property to two independently admitted use contexts.
    Supply different captures with equal Boolean prefixes, different
    activation positions and distinct original product identities. Exercise
@@ -51,9 +70,14 @@ subjects and never uses the producer's plan, guards or marks as authority.
    Run each applicable limit just below, at and above exact fit. Inject
    cancellation during guarded expansion and while inserting a new state.
    Observe first cause, counters, last committed state and published
-   transitions. Mutate acceptance membership in both directions, remove
-   an enabled successor, and add an inactive successor. Require independent
-   checks to reject those mutations.
+   transitions. Mutate acceptance membership in both directions,
+   including a waiting state added to the activation set. Swap the
+   two recurrence identities in the active case or replace its missing
+   set index with the other occurrence's index. Verify the independent
+   checker catches the misordered mapping through its witness check or
+   the canonical evidence comparison. Remove an enabled successor and
+   add an inactive successor. Require independent checks to reject
+   those successor mutations.
 4. Run the model, protocol, refinement, hyper, statistical and probability
    consumers on their admitted discrete cases and corresponding refusal
    controls. Compare ordered results, first witness, canonical evidence bytes
@@ -61,7 +85,8 @@ subjects and never uses the producer's plan, guards or marks as authority.
    premises, including product coverage and actual fair recurrence. Measure
    machine construction size and time separately from model and combined
    product size and checking cost. Record the same fields for the fair
-   return ring fixture and any model expansion duplicated across bindings.
+   return ring fixture. Any newly duplicated model expansion per property
+   binding requires a semantic reason and a measured disposition.
 5. Build outside consumers of the default surface, automata only,
    progression only and both features. Exercise the named upstream
    infinite-trace opt-in separately and with automata. Inspect resolved

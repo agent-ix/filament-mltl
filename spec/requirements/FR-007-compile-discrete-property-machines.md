@@ -71,10 +71,18 @@ anchor is the sum of count markers on the intervening edges. Count the
 closing edge when traversing a loop. The producer SHALL read every required
 position, including when its distance is unchanged. At a closed synthetic
 position its atom is false and no host predicate is invoked. An open end or
-history cutoff gains no false cells. The host SHALL read every required
-atom in original clause order, even when a guard could decide earlier.
-Typed refusal, undefinedness and missing premises SHALL retain their
-original order.
+history cutoff gains no false cells. For guarded `on each` in any checked
+class, the host SHALL read the original activation condition for the
+binding before the clause's atoms at every real activation position it
+reads. If the condition is undefined, retain `UndefinedEvaluation` at the
+activation locus. If the condition read stops or refuses, retain that
+original cause before any clause-atom outcome at the same position. After
+a defined condition, the host SHALL read every required atom in original
+clause order, even when a guard could decide earlier. An infinite-trace
+terminal stutter is a real activation position and reads the condition and
+atoms on the last model state's letter. Bounded terminal false extension
+reads no condition, creates no activation, and only advances existing
+obligations, including when the original guard is constant true.
 
 Normalize to atoms and their negations through Boolean and temporal
 duality. Preserve signed occurrence identity through normalization.
@@ -123,19 +131,50 @@ unmet least-fixed-point obligation SHALL fail acceptance even if an
 uncounted cycle freezes a finite counter. Greatest-fixed-point obligations
 retain their dual interpretation on that cycle.
 
-For a qualified safety machine, advance the viable subset of property
-alternatives under each prefix. A remaining alternative is viable if it
-admits an accepting continuation under the profile, independent of any
-particular host model. The first prefix with no viable alternative is the
-first rejecting prefix. A bounded finite monitor applies the profile's
-closure rule when the host ends the word. For negated liveness, expose a
-generalized Büchi mark for each required recurrence in stable occurrence
-order. Along an infinite run
-each required mark must occur infinitely often. A mark records that its
-least-fixed-point demand is absent or discharged, never that time merely
-passed. FSL owns the search for a repeatable accepting run and applies
-transition fairness separately. A finite syntactic bound alone SHALL NOT
-discard non-progress acceptance on an admitted uncounted loop.
+Select the machine from the checked class and profile. TP-1, TP-3 and the
+derived deadlock-freedom property use the viable-subset safety machine of
+the property itself. TP-2 uses the deterministic bounded finite monitor
+and its admitted terminal closure rule. TP-4 uses the generalized Büchi
+machine for the negated property under infinite-trace. An incompatible
+checked class and profile SHALL receive its original typed refusal.
+
+The safety machine advances its viable subset under each prefix. A
+remaining alternative is viable if it admits an accepting continuation
+under the profile, independent of any particular host model. The first
+prefix with no viable alternative is the first rejecting prefix.
+
+For negated liveness, the bridge SHALL expose one property recurrence
+identity per signed least-fixed-point occurrence admitted by the profile.
+An unbounded `F` or `U` or a signed dual that normalizes to one
+contributes a recurrence in the admitted liveness machine. An open-upper
+ordinary `F` or `U` begins contributing membership once its lower shift
+completes.
+An ordinary bounded deadline owes no recurrence. A protocol finite
+least-fixed-point obligation retains its recurrence even before its
+lower shift, preserving non-progress detection on uncounted loops.
+Greatest-fixed-point obligations owe no such set. The field for each
+admitted occurrence identifies it by its signed checked path and
+describes membership: an absent or discharged demand qualifies, and
+undischarged carry does not. A pending ordinary lower shift supplies
+no membership for that occurrence.
+
+For guarded and unguarded TP-4 `on each`, FSL SHALL maintain the
+waiting or active phase in the bound product context. On an eligible
+activation, it SHALL retain the waiting continuation and allow active
+continuations that select the violating activation and use its original
+past and capture context. An unguarded activation uses the true guard.
+An active continuation advances only the selected activation. FSL SHALL
+derive a separate acceptance set `["activation"]` from exactly the active
+states, with canonical index 0. FSL SHALL map the remaining signed
+occurrence identities to acceptance indices in ascending order of their
+complete canonical bytes, as in
+[FSL FR-338](ix://agent-ix/filament-spec-language/FR-338). Local
+machine or mark numbers SHALL NOT be used as evidence indices. An
+origin TP-4 property uses its admitted recurrence sets, without an
+`on each` activation set. The host evaluates generalized Büchi acceptance
+over all required sets on a repeatable run. An infinitely waiting run
+cannot satisfy the activation set. Transition fairness remains a
+separate host condition.
 
 ### Admission, bounds and host authority
 
@@ -173,10 +212,10 @@ successors.
 | ID | Criteria | Verification |
 | --- | --- | --- |
 | FR-007-AC-1 | A consumer compiles one admitted property and advances it across two bindings with different captures and values. Their state views, occurrence mappings and acceptance remain exact, and foreign state handles are refused. | Test |
-| FR-007-AC-2 | The accepted languages and shortest rejecting prefixes agree with independent direct profile equations on the finite, lasso, past and counted controls. The profile-specific refusals and 64-atom boundary remain exact. | Test |
-| FR-007-AC-3 | Stable ordered successors and acceptance equal the independent small-product enumeration for all prescribed guard, stutter, non-progress, missing-premise and weak/strong whole/each controls. Changed acceptance and omitted or extra successors are detected. | Test |
+| FR-007-AC-2 | The checked class selects its prescribed safety, bounded or negated liveness machine. Languages and shortest rejecting prefixes agree with independent direct equations. The incompatible-profile refusals, activation-before-atom diagnostics, terminal activation boundary and 64-atom limit remain exact. | Test |
+| FR-007-AC-3 | Stable ordered successors and acceptance equal the independent small-product enumeration. Guarded and unguarded TP-4 `on each` derive active-state-only membership at canonical index 0, and remaining sets retain signed occurrence identity and evidence order. Changed membership, reordered sets and omitted or extra successors are detected. | Test |
 | FR-007-AC-4 | With each applicable bound below, at and above exact fit, and cancellation at a named visit, the first stop, typed fields, committed usage and visible prefix equal the original route. | Test |
-| FR-007-AC-5 | The model, protocol, refinement, hyper, statistical and probability client controls agree with the original route on result, first witness, canonical evidence bytes and independent replay. Reports distinguish construction time and size, model states, product states and checking cost. | Test |
+| FR-007-AC-5 | The model, protocol, refinement, hyper, statistical and probability client controls agree with the original route on result, first witness, canonical evidence bytes and independent replay. Reports distinguish construction time and size, model states, product states and checking cost. Any new duplicate model expansion per property binding requires a semantic reason and a measured disposition. | Test |
 | FR-007-AC-6 | An outside consumer verifies default, automata-only, progression-only and combined isolation, with upstream infinite-trace independently selectable. The dependency graph retains one package identity per TL crate and no implicit solver, runtime, reverse dependency or assessment dependency in an execution-only build. | Test |
 
 ## Dependencies

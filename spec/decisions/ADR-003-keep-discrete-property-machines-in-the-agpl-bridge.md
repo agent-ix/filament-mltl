@@ -49,8 +49,11 @@ FSL supplies exact predicate rows, activation and capture vectors, counted
 edge markers and admitted end handling. It also owns canonical model and
 property keys, enabled and taken operations, transition fairness, product
 search and settlement. The bridge supplies temporal recurrence marks only.
-The independent checker reconstructs the subject, applicable premises and
-successors from original checked inputs and rechecks the original evidence.
+FSL derives the separate TP-4 `on each` activation set from the active
+phase and maps signed property occurrences to canonical evidence indices.
+The independent checker reconstructs the subject, applicable premises,
+successors and both acceptance contributions from original checked inputs
+and rechecks the original evidence.
 
 ## Consequences
 
