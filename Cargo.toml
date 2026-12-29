@@ -10,6 +10,13 @@ repository = "https://github.com/agent-ix/filament-mltl"
 publish = false
 
 [workspace]
+members = ["execution"]
+resolver = "2"
+
+[workspace.dependencies]
+tl-mltl = { version = "=0.4.1", git = "https://github.com/agent-ix/tl-mltl", rev = "9531e2701894d07d9710e0f5bf4230128c82061c", default-features = false }
+tl-syntax = { version = "=0.4.0", git = "https://github.com/agent-ix/tl-syntax.git", rev = "9e73795cf1b4b48c26a1b12078285ce504f750e1", default-features = false, features = ["alloc", "serde"] }
+ix-trace-rs = { version = "0.1.3", git = "https://github.com/agent-ix/ix-trace-rs", tag = "v0.1.3" }
 
 [workspace.lints.clippy]
 undocumented_unsafe_blocks = "deny"
@@ -22,16 +29,17 @@ name = "filament_mltl"
 path = "src/lib.rs"
 
 [dependencies]
-tl-mltl = { version = "=0.4.1", git = "https://github.com/agent-ix/tl-mltl", rev = "a05e74aa6e798524332e6ff3ea5512ad019f4acc" }
+tl-mltl.workspace = true
 filament-observation = { version = "=0.1.2", git = "https://github.com/agent-ix/filament-observation", rev = "c7d6c2391a59ad13ac3f53d19fad5da0001bcdd1" }
-tl-syntax = { version = "=0.4.0", git = "https://github.com/agent-ix/tl-syntax.git", rev = "9f7b1c868df605cb6e885291db95a948cd08829c", default-features = false, features = ["alloc", "serde"] }
+tl-syntax.workspace = true
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.151"
 sha2 = "0.10.9"
 thiserror = "2.0.20"
 
 [dev-dependencies]
-ix-trace-rs = { version = "0.1.3", git = "https://github.com/agent-ix/ix-trace-rs", tag = "v0.1.3" }
+filament-mltl-execution = { path = "execution" }
+ix-trace-rs.workspace = true
 
 [profile.release]
 lto = "thin"

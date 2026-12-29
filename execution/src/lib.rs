@@ -1,0 +1,15 @@
+//! Execution-only imports for Filament's shared TL dependency cohort.
+//!
+//! The public graph and execution types are the upstream TL types. The
+//! Observation assessment bridge remains a separate package.
+
+#![warn(missing_docs)]
+
+/// Prepared properties, binding-local carried state, and host operations.
+pub use tl_mltl::discrete;
+/// Original graph and occurrence identities for preparing a discrete property.
+pub use tl_syntax::formula::discrete as graph;
+
+/// Upstream infinite-trace operations, selected explicitly by the consumer.
+#[cfg(feature = "infinite-trace")]
+pub use tl_mltl::infinite;
