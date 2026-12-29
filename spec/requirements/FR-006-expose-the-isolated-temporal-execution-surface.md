@@ -53,6 +53,16 @@ those assessment dependencies. The package SHALL not copy
 TL or Observation source and SHALL leave the existing bridge as the single
 Filament/TL pairing.
 
+The execution-only package SHALL depend on the upstream TL crates with default
+features disabled and SHALL forward only the features required by its selected
+surface. Its default feature set SHALL NOT enable `tl-mltl/infinite-trace`.
+
+A named `infinite-trace` feature MAY forward that existing opt-in when a
+consumer explicitly selects it. A mixed consumer that depends on both the existing
+assessment bridge and the execution-only package SHALL retain one resolved
+source per TL crate; using the assessment bridge SHALL NOT silently enable the
+execution-only package's infinite-trace feature.
+
 ## Acceptance Criteria
 
 | ID | Criteria | Verification |
@@ -62,6 +72,7 @@ Filament/TL pairing.
 | FR-006-AC-3 | Existing default-feature assessment and correspondence consumers compile and retain their current public behavior. | Test |
 | FR-006-AC-4 | The resolved consuming dependency graph contains one `tl-syntax` and one `tl-mltl` source per crate, including development dependencies. | Test |
 | FR-006-AC-5 | An outside consumer can retain one registry-scoped immutable prepared property across multiple binding states, advance/resume each state independently, and preserve the original prepared identity mappings through the exact upstream reexports. | Test |
+| FR-006-AC-6 | A mixed consumer using both the default assessment bridge and the execution-only package resolves one source per TL crate; the execution-only dependency graph excludes assessment dependencies and `tl-mltl/infinite-trace` unless the named `infinite-trace` feature is explicitly selected. | Test |
 
 ## Dependencies
 
