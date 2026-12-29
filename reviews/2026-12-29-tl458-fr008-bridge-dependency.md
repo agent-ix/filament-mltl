@@ -9,8 +9,9 @@ review_set: all
 
 ## Summary
 
-FR-008 defines the bridge-owned lifecycle producer over the TL execution ports
-and FSL admission/session contracts, while keeping those owners authoritative.
+FR-008 defines the bridge-owned lifecycle producer over TL FR-043/044 ports
+and FSL admission/session contracts; the existing property-machine FR-007 is a
+reference, not a prerequisite.
 
 ### Review selection
 
@@ -19,9 +20,10 @@ and FSL admission/session contracts, while keeping those owners authoritative.
 - Reason: check that each contract reference is a real prerequisite and no bridge-owned cycle or duplicated owner is introduced.
 - Skipped: security analysis (no trust or authorization policy change); criterion-strength (criteria are bounded); direct object review (no new object)
 
-The non-default feature depends on bridge FR-006/007, TL FR-043/044 and FSL
-FR-326/504/523/643/932; it implements progression without redefining those
-contracts.
+The non-default feature depends on bridge FR-006, TL FR-043/044 and FSL
+FR-326/504/523/643/932. FR-007 is a related producer contract, not a build or
+runtime prerequisite; ADR-004 requires both features to build separately and
+together.
 
 ## Findings
 

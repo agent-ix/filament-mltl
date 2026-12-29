@@ -10,9 +10,10 @@ review_set: all
 ## Summary
 
 FR-008 assigns the non-default carried-progression producer to
-`filament-mltl`, builds on its compiled machine and public execution-port
-surface, leaves temporal evaluation semantics in TL, and leaves FSL session,
-journal, capture and checkpoint authority with FSL.
+`filament-mltl`, builds on its public execution-port surface, and keeps its
+progression feature independent of the compiled property-machine FR-007.
+Temporal evaluation semantics remain in TL; FSL retains session, journal,
+capture and checkpoint authority.
 
 ### Review selection
 
@@ -22,7 +23,8 @@ journal, capture and checkpoint authority with FSL.
 - Skipped: security analysis (no trust or authorization policy change); criterion-strength (all criteria are falsifiable); direct object review (no new object)
 
 The requirement consumes TL FR-043/044 ports and FSL FR-504 progress authority;
-it makes no FSL wire or journal ownership claim.
+it references FR-007 without depending on it and makes no FSL wire or journal
+ownership claim.
 
 ## Findings
 
