@@ -1,0 +1,23 @@
+[package]
+name = "filament-mltl-execution"
+version = "0.2.1"
+edition = "2021"
+rust-version = "1.98.1"
+description = "Filament's isolated import surface for the upstream TL temporal execution ports."
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/agent-ix/filament-mltl"
+publish = false
+
+[lints]
+workspace = true
+
+[features]
+default = []
+infinite-trace = ["tl-mltl/infinite-trace"]
+
+[dependencies]
+tl-mltl.workspace = true
+tl-syntax.workspace = true
+
+[dev-dependencies]
+ix-trace-rs.workspace = true

@@ -1,0 +1,168 @@
+use filament_mltl_execution::discrete::{
+    AdvanceInput, AdvanceResult, AtomCell, ExecutionBindingIdentity, ExecutionError, ExecutionHost,
+    ExecutionLimits, ExecutionRegistryIdentity, ExecutionState, ExecutionStream, ExecutionUsage,
+    HostStop, PreparationLimits, PreparedPlan, StorageReservation,
+};
+use filament_mltl_execution::graph::{
+    AtomSlotIdentity, DiscreteAtomSlot, DiscreteExtent, DiscreteGraphInput, DiscreteGraphLimits,
+    DiscreteNode, DiscreteNodeKind, PreparedFormulaIdentity, PreparedSubformulaIdentity,
+    DISCRETE_GRAPH_V1,
+};
+use ix_trace_rs::trace;
+
+struct Host {
+    cancelled: bool,
+    value: bool,
+}
+
+impl ExecutionHost for Host {
+    type Payload = &'static str;
+
+    fn poll_cancel(&mut self) -> Result<(), HostStop<Self::Payload>> {
+        if self.cancelled {
+            return Err(HostStop::Cancelled("original cancellation"));
+        }
+        Ok(())
+    }
+
+    fn charge_work(&mut self, _units: u64) -> Result<(), HostStop<Self::Payload>> {
+        Ok(())
+    }
+
+    fn reserve_storage(
+        &mut self,
+        bytes: u64,
+    ) -> Result<StorageReservation, HostStop<Self::Payload>> {
+        Ok(StorageReservation::new(bytes, |_| {}))
+    }
+
+    fn position_available(&mut self, _position: u64) -> Result<bool, HostStop<Self::Payload>> {
+        Ok(true)
+    }
+
+    fn read_atom(
+        &mut self,
+        _position: u64,
+        _slot: AtomSlotIdentity,
+    ) -> Result<AtomCell, HostStop<Self::Payload>> {
+        Ok(AtomCell::Known(self.value))
+    }
+}
+
+#[trace("FR-006-AC-1", "FR-006-AC-5")]
+#[test]
+fn one_prepared_property_advances_and_retries_independent_bindings() {
+    let subformula = PreparedSubformulaIdentity::new(7);
+    let formula = PreparedFormulaIdentity::new(12);
+    let registry = ExecutionRegistryIdentity::new(9);
+    let nodes = [DiscreteNode {
+        occurrence_index: 0,
+        subformula,
+        kind: DiscreteNodeKind::Atom { slot: 0 },
+    }];
+    let atom_slots = [DiscreteAtomSlot::new(AtomSlotIdentity::new(5))];
+    let extent = DiscreteExtent::Closed { last: 1 };
+    let mut host = Host {
+        cancelled: false,
+        value: true,
+    };
+    let plan = PreparedPlan::prepare(
+        DiscreteGraphInput {
+            edition: DISCRETE_GRAPH_V1,
+            profile: "mltl.closed-trace/v1",
+            extent,
+            root: 0,
+            prepared_formula: formula,
+            nodes: &nodes,
+            atom_slots: &atom_slots,
+        },
+        registry,
+        PreparationLimits {
+            graph: DiscreteGraphLimits {
+                max_nodes: 1,
+                max_atom_slots: 1,
+                max_work: 64,
+            },
+            max_work: 64,
+            max_plan_bytes: 4096,
+        },
+        &mut host,
+    )
+    .unwrap();
+    let property = plan.property();
+    assert_eq!(property.key().registry, registry);
+    assert_eq!(property.formula_identity(), formula);
+    assert_eq!(property.subformula(0), Some(subformula));
+    let stream = ExecutionStream {
+        extent,
+        origin: 0,
+        cutoff: None,
+        active: true,
+    };
+    let limits = ExecutionLimits {
+        max_carried_positions: 2,
+        max_storage_bytes: 4096,
+    };
+    let left_binding = ExecutionBindingIdentity::new(1);
+    let right_binding = ExecutionBindingIdentity::new(2);
+    let mut left = ExecutionState::new(property, left_binding, stream, limits, &mut host).unwrap();
+    let mut right =
+        ExecutionState::new(property, right_binding, stream, limits, &mut host).unwrap();
+    let first = AdvanceInput {
+        cursor: 0,
+        position: 0,
+        progressed: true,
+        counted_edge: true,
+        active: true,
+        #[cfg(feature = "infinite-trace")]
+        closes_loop: false,
+        #[cfg(feature = "infinite-trace")]
+        loop_start: None,
+    };
+    assert_eq!(
+        left.advance(property, first, &mut host),
+        Ok(AdvanceResult::Observed)
+    );
+
+    let next = AdvanceInput {
+        cursor: 1,
+        position: 1,
+        ..first
+    };
+    let before: ExecutionUsage = left.usage();
+    host.cancelled = true;
+    assert_eq!(
+        left.advance(property, next, &mut host),
+        Err(ExecutionError::Host(HostStop::Cancelled(
+            "original cancellation"
+        )))
+    );
+    assert_eq!(left.usage(), before);
+    assert_eq!(right.usage().positions, 0);
+    host.cancelled = false;
+    host.value = false;
+    assert_eq!(
+        right.advance(property, first, &mut host),
+        Ok(AdvanceResult::Observed)
+    );
+    assert_eq!(
+        left.advance(property, next, &mut host),
+        Ok(AdvanceResult::Observed)
+    );
+    assert_eq!(left.binding(), left_binding);
+    assert_eq!(right.binding(), right_binding);
+    assert_eq!(left.property_key(), right.property_key());
+    assert_eq!(left.cell_by_read_order(0, 0), Some(AtomCell::Known(true)));
+    assert_eq!(right.cell_by_read_order(0, 0), Some(AtomCell::Known(false)));
+    assert_eq!(left.usage().positions, 2);
+    assert_eq!(right.usage().positions, 1);
+}
+
+#[cfg(feature = "infinite-trace")]
+#[trace("FR-006-AC-7")]
+#[test]
+fn infinite_trace_selection_exposes_the_upstream_provider() {
+    assert_eq!(filament_mltl_execution::infinite::FEATURE, "infinite-trace");
+    let _: filament_mltl_execution::infinite::EvaluationLimit =
+        tl_mltl::infinite::EvaluationLimit::default();
+}
