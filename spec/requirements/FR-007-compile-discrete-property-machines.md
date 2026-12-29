@@ -9,6 +9,8 @@ relationships:
     type: depends_on
   - target: ix://agent-ix/tl-mltl/FR-043
     type: depends_on
+  - target: ix://agent-ix/tl-mltl/FR-045
+    type: depends_on
 ---
 # FR-007: Compile and advance discrete property machines
 
@@ -29,7 +31,7 @@ evidence and verdict settlement.
 - The supported TL program version, program identity and the original
   prepared property to which the program is bound.
 - An eligible machine class and binding with its original activation,
-  count rule and end mode. Dynamic predicate and capture values belong to
+  positional or counted distance mode and end mode. Dynamic predicate and capture values belong to
   the host's bound use.
 - An ordered valuation of the current position and the original count
   marker for each advance. Origin, cutoff, closure and loop-closing edges
@@ -62,15 +64,15 @@ shared. Distinct occurrences, bindings and captures SHALL preserve their
 original identities where they affect a read, a state, a witness or
 accounting.
 
-The bridge SHALL expose the TL structural state components needed by the
-host's canonical state encoding, including signed checked occurrence
-obligations, shifts, counters and offsets, safety subsets, Büchi membership
-and past state. It SHALL number reached states locally in deterministic
-first-reach order. It SHALL use the admitted occurrence and operand order
-to construct stable transition and mark order. FSL SHALL retain its
-canonical model-successor order, parent selection and evidence order.
-Changing materialization order SHALL leave the host's structural state
-identity unchanged.
+TL SHALL derive signed occurrences and the ordered semantic successors
+and property marks. The bridge SHALL preserve that order and expose TL's
+structural state components, including shifts, counters and offsets,
+safety subsets, Büchi membership and past state. The bridge may map a
+reached state to its binding-local ordinal in first-reach order. FSL SHALL
+retain canonical model-successor order, parent selection and evidence
+order. Translating TL-issued identities to canonical evidence changes
+neither the semantic successor stream nor TL's mark order. Changing
+materialization order SHALL leave structural state identity unchanged.
 
 ### Profile compatibility
 
@@ -80,9 +82,10 @@ clock and state operations, obligations, property marks and keyed unknowns.
 Bridge bindings carry the original identities and host inputs to that
 program. Generated consumers use the same TL authority.
 
-Let a position be a visit in the admitted sequence. Its distance from an
-anchor is the sum of count markers on the intervening edges. Count the
-closing edge when traversing a loop. The TL program SHALL read every required
+Let a position be a visit in the admitted sequence. In positional mode,
+distance increments on every adjacent visit. In counted mode, distance
+advances by each edge's original count bit. Both modes include the closing
+edge when traversing a loop. The TL program SHALL read every required
 position, including when its distance is unchanged. At a closed synthetic
 position its atom is false and no host predicate is invoked. An open end or
 history cutoff gains no false cells. For guarded `on each` in any checked
@@ -112,15 +115,14 @@ truth at position `j`.
 | `p R[a,b] q` | The negation of `(not p) U[a,b] (not q)`. |
 
 An open upper endpoint omits the upper comparison.
-A lower shift advances the remaining lower distance on counted edges
-only. A finite upper endpoint advances the remaining upper distance
-under the same rule. Positions at the upper distance remain eligible
-through uncounted advances. A counted advance beyond the upper distance
-closes the window. For once, historically, since and triggered, take
+A lower shift and finite upper endpoint advance remaining distances
+under the original distance mode. In counted mode, positions at the upper
+distance remain eligible through uncounted advances. An advance beyond the
+upper distance closes the window. For once, historically, since and triggered, take
 the eligible past positions in reverse visit order and apply the same
 existential, universal, guarded-witness and dual equations, respectively.
 Past state SHALL update in chronological visit order at every letter.
-Age and distance buckets shift only on counted edges. Closed bounded
+Age and distance buckets shift under the same original mode. Closed bounded
 past uses the profile's pre-origin interpretation. Open-ended past uses
 real history up to the authoritative origin.
 
@@ -157,8 +159,8 @@ remaining alternative is viable if it admits an accepting continuation
 under the profile, independent of any particular host model. The first
 prefix with no viable alternative is the first rejecting prefix.
 
-For negated liveness, the bridge SHALL expose one property recurrence
-identity per signed least-fixed-point occurrence admitted by the profile.
+For negated liveness, the bridge SHALL expose TL's property recurrence
+identities, one per signed least-fixed-point occurrence admitted by the profile.
 An unbounded `F` or `U` or a signed dual that normalizes to one
 contributes a recurrence in the admitted liveness machine. An open-upper
 ordinary `F` or `U` begins contributing membership once its lower shift
@@ -196,7 +198,11 @@ The bridge SHALL preserve the machine's existing `PastOverFuture`
 refusal, even where the direct word evaluator admits the formula. The
 bounded-lasso rule remains a refusal except for the existing checked
 protocol lasso whose whole loop, including the closing edge, has zero
-count. This exception preserves host scheduler fairness and the original
+count. FSL supplies the generic eligibility from its original checked
+admission under [FR-329](ix://agent-ix/filament-spec-language/FR-329).
+The bridge lends it to TL with the bound property and loop, retaining
+counted mode. TL checks that every loop edge contributes zero. The bridge
+cannot infer eligibility from edge counts. This exception preserves host scheduler fairness and the original
 non-progress result. The bridge SHALL leave observed lassos and
 ordinary model lassos under a bounded profile refused.
 
@@ -236,8 +242,8 @@ successors.
 ## Dependencies
 
 [ADR-003](../decisions/ADR-003-keep-discrete-property-machines-in-the-agpl-bridge.md)
-records placement. The Apache TL versioned program and executable lowering
-contract is pending under TL-459, extending the prepared-property surface in
+records placement. [TL FR-045](ix://agent-ix/tl-mltl/FR-045) specifies the
+versioned program and executable lowering under TL-459, extending
 [TL FR-043](ix://agent-ix/tl-mltl/FR-043). Adoption evidence and production
 route enforcement belong to QSL-5066. The matched qualification is
 [TC-001](../test-cases/TC-001-qualify-discrete-property-machines.md).

@@ -13,8 +13,9 @@ relationships:
 Compare the bridge binding of the TL program against independent profile
 equations, then compare the complete host product against independent
 enumeration before any consumer switches. The independent check uses the
-original checked subjects as its authority. The versioned program and its
-standalone upstream tests are pending under TL-459.
+original checked subjects as its authority.
+[TL FR-045](ix://agent-ix/tl-mltl/FR-045) specifies the versioned program.
+Its implementation and standalone qualification remain pending.
 
 ## Test Procedure
 
@@ -30,7 +31,9 @@ standalone upstream tests are pending under TL-459.
    class is offered under an incompatible profile. Use 63, 64 and 65 atoms,
    plus the admitted endpoint widths and overflow. A reference mutation that
    clips the origin or starts an until guard before its lower bound must
-   fail.
+   fail. Run the positional/count discriminator in
+   [TL TC-220](ix://agent-ix/tl-mltl/TC-220) through the bridge with each
+   original mode and preserve the respective decisive result.
 2. Enumerate complete independent small model and protocol products,
    combining original model states, property states and binding identities.
    Include distinct disjuncts, inactive guards, overlapping guards,
@@ -40,7 +43,11 @@ standalone upstream tests are pending under TL-459.
    the cycle candidate and test an unmet least-fixed-point demand and its
    universal dual. Compare the allowed zero-count lasso with an observed
    lasso, an ordinary model lasso, and a protocol lasso whose only counted
-   edge closes the loop. For fairness, give a loop with an action enabled
+   edge closes the loop. Supply the generic eligibility from original
+   protocol admission and verify that the same all-zero loop without
+   matching eligibility still refuses. Compare the bridge successor and
+   signed property-mark streams directly with TL output before FSL
+   maps marks to canonical evidence. For fairness, give a loop with an action enabled
    throughout and never taken, a loop on which an action enabled only
    sometimes and never taken satisfies weak fairness but fails strong
    fairness, and two binding instances whose whole and each results differ.
