@@ -1,16 +1,17 @@
 ---
 id: SR-806
-title: "Scope-boundary review of FR-007"
+title: "Scope-boundary review of FR-008"
 type: SpecReview
 analysis: scope-boundary
-scope: "FR-007, TL FR-043/044, FSL FR-326/523/643/932"
+scope: "FR-008, FR-006/007, TL FR-043/044, FSL FR-326/504/523/643/932"
 review_set: all
 ---
 
 ## Summary
 
-FR-007 assigns the non-default carried-progression producer to
-`filament-mltl`, leaves execution semantics in TL, and leaves FSL session,
+FR-008 assigns the non-default carried-progression producer to
+`filament-mltl`, builds on its compiled machine and public execution-port
+surface, leaves temporal evaluation semantics in TL, and leaves FSL session,
 journal, capture and checkpoint authority with FSL.
 
 ### Review selection
@@ -20,11 +21,11 @@ journal, capture and checkpoint authority with FSL.
 - Reason: establish that the architecture decision's bridge placement does not transfer either endpoint's ownership.
 - Skipped: security analysis (no trust or authorization policy change); criterion-strength (all criteria are falsifiable); direct object review (no new object)
 
-The requirement consumes TL FR-043/044 ports and makes no FSL wire or journal
-ownership claim.
+The requirement consumes TL FR-043/044 ports and FSL FR-504 progress authority;
+it makes no FSL wire or journal ownership claim.
 
 ## Findings
 
 | ID | Severity | Summary | Refs |
 |---|---|---|---|
-| FND-001 | low | No issues found | FR-007, spec/spec.md |
+| FND-001 | low | No issues found | FR-008, spec/spec.md |

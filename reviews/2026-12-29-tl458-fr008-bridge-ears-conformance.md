@@ -1,15 +1,15 @@
 ---
 id: SR-801
-title: "EARS conformance review of FR-007"
+title: "EARS conformance review of FR-008"
 type: SpecReview
 analysis: ears-conformance
-scope: "FR-007"
+scope: "FR-008"
 review_set: all
 ---
 
 ## Summary
 
-FR-007 names `filament-mltl` as the responsible subject for the opt-in
+FR-008 names `filament-mltl` as the responsible subject for the opt-in
 `start`, `advance`, `progress`, and `finish` operations and specifies
 owner-controlled outcomes for inputs, progress, stops and reports.
 
@@ -26,4 +26,4 @@ Quire reports no EARS grammar findings for the touched spec artifacts.
 
 | ID | Severity | Summary | Refs |
 |---|---|---|---|
-| FND-001 | low | No issues found | FR-007 |
+| FND-001 | low | No issues found | FR-008 |

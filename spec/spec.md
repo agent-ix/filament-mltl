@@ -145,8 +145,9 @@ Contract-IR result mapping and depends on FR-001 for the validated result it
 maps. FR-004 owns native-correspondence identity preservation, the typed
 refusal of an unrepresentable class, and strict contract-label admission
 across all three documents. FR-005 owns the closed correspondence-class census
-and its replay. FR-006 owns the isolated execution-only type surface. FR-007
-owns discrete property-machine compilation and transitions. FR-008 owns the
+and its replay. FR-006 owns the isolated execution-only type surface.
+[FR-007](./requirements/FR-007-compile-discrete-property-machines.md) owns
+discrete property-machine compilation and transitions. [FR-008](./requirements/FR-008-provide-bridge-owned-carried-discrete-monitor-progression.md) owns the
 non-default `progression` feature and its `start`, `advance`, `progress`, and
 `finish` producer surface, including carried residual and activation
 progression implemented over TL's public execution ports. It consumes FSL's

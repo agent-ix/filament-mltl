@@ -1,15 +1,15 @@
 ---
 id: SR-802
-title: "Integrity review of FR-007"
+title: "Integrity review of FR-008"
 type: SpecReview
 analysis: integrity
-scope: "FR-007, spec/spec.md"
+scope: "FR-008, spec/spec.md"
 review_set: all
 ---
 
 ## Summary
 
-FR-007 has one requirement id, complete `ix://` owner relationships, and
+FR-008 has one requirement id, complete `ix://` owner relationships, and
 acceptance criteria that align with the bridge ownership statement in `spec.md`.
 
 ### Review selection
@@ -26,4 +26,4 @@ requirement's identifier or meaning.
 
 | ID | Severity | Summary | Refs |
 |---|---|---|---|
-| FND-001 | low | No issues found | FR-007, spec/spec.md |
+| FND-001 | low | No issues found | FR-008, spec/spec.md |

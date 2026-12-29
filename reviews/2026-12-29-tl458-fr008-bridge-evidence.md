@@ -1,15 +1,15 @@
 ---
 id: SR-804
-title: "Evidence review of FR-007"
+title: "Evidence review of FR-008"
 type: SpecReview
 analysis: evidence
-scope: "FR-007-AC-1 through FR-007-AC-7"
+scope: "FR-008-AC-1 through FR-008-AC-12"
 review_set: all
 ---
 
 ## Summary
 
-Each of FR-007's twelve acceptance criteria identifies a directly observable
+Each of FR-008's twelve acceptance criteria identifies a directly observable
 feature/API, parity, stop, identity, resource, migration, or checkpoint case.
 
 ### Review selection
@@ -27,4 +27,4 @@ specification coverage; this review claims no implementation test has run.
 
 | ID | Severity | Summary | Refs |
 |---|---|---|---|
-| FND-001 | low | No issues found | FR-007 |
+| FND-001 | low | No issues found | FR-008 |

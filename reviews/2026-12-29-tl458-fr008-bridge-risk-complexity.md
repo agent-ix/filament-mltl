@@ -1,15 +1,15 @@
 ---
 id: SR-805
-title: "Risk and complexity review of FR-007"
+title: "Risk and complexity review of FR-008"
 type: SpecReview
 analysis: risk-complexity
-scope: "FR-007"
+scope: "FR-008"
 review_set: all
 ---
 
 ## Summary
 
-FR-007 spans the opt-in lifecycle surface, binding state, streaming positions,
+FR-008 spans the opt-in lifecycle surface, binding state, streaming positions,
 clause and session stops, and resume, while reusing existing TL/FSL counters
 and wire contracts.
 
@@ -28,4 +28,4 @@ resume and tracker growth—have separate criteria.
 
 | ID | Severity | Summary | Refs |
 |---|---|---|---|
-| FND-001 | low | No issues found | FR-007 |
+| FND-001 | low | No issues found | FR-008 |
