@@ -9,8 +9,8 @@ review_set: all
 
 ## Summary
 
-Each of FR-007's seven acceptance criteria identifies a directly observable
-behavior and a concrete parity, stop, identity, or checkpoint comparison.
+Each of FR-007's twelve acceptance criteria identifies a directly observable
+feature/API, parity, stop, identity, resource, migration, or checkpoint case.
 
 ### Review selection
 
@@ -19,8 +19,9 @@ behavior and a concrete parity, stop, identity, or checkpoint comparison.
 - Reason: check that each new criterion can be evidenced without relying on unowned evaluator or session implementation.
 - Skipped: security analysis (no trust or authorization policy change); criterion-strength (criteria specify concrete inputs and results); direct object review (no new object)
 
-The listed matrix cases are planned specification coverage; this review claims
-no implementation test has run.
+The listed matrix cases include exact-fit/one-over resume and a hand-calculated
+captured A/B vector with independent prefix comparison. They are planned
+specification coverage; this review claims no implementation test has run.
 
 ## Findings
 

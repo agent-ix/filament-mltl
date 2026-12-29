@@ -9,9 +9,9 @@ review_set: all
 
 ## Summary
 
-The checklist reviewed FR-007 against its TL and FSL owner contracts and found
-the carried evaluator/session boundary explicit, with concrete stop and report
-cases. No spec-quality finding blocks the draft.
+The checklist reviewed FR-007's non-default `progression` producer surface,
+residual/activation state and lifecycle operations against TL and FSL owner
+contracts. The criteria preserve both endpoint ownership boundaries.
 
 ### Review selection
 

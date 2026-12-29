@@ -9,8 +9,8 @@ review_set: all
 
 ## Summary
 
-FR-007 depends on the TL execution ports and FSL admission/session contracts
-that provide each behavior; it keeps those owners authoritative.
+FR-007 defines the bridge-owned lifecycle producer over the TL execution ports
+and FSL admission/session contracts, while keeping those owners authoritative.
 
 ### Review selection
 
@@ -19,8 +19,8 @@ that provide each behavior; it keeps those owners authoritative.
 - Reason: check that each contract reference is a real prerequisite and no bridge-owned cycle or duplicated owner is introduced.
 - Skipped: security analysis (no trust or authorization policy change); criterion-strength (criteria are bounded); direct object review (no new object)
 
-The bridge depends on TL FR-043/044 and FSL FR-326/523/643/932; it does not
-claim their implementation or redefine their contracts.
+The non-default feature depends on TL FR-043/044 and FSL FR-326/523/643/932;
+it implements lifecycle coordination without redefining those contracts.
 
 ## Findings
 

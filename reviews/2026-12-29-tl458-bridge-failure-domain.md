@@ -9,9 +9,9 @@ review_set: all
 
 ## Summary
 
-FR-007 distinguishes a clause-local typed incomplete settlement from a
-session-wide refusal or cancellation and requires atomicity only at the host
-session boundary.
+FR-007's explicit lifecycle producer distinguishes a clause-local typed
+incomplete settlement from a session-wide refusal or cancellation and requires
+atomicity only at the FSL host-session boundary.
 
 ### Review selection
 
@@ -22,6 +22,8 @@ session boundary.
 
 The cancellation case preserves original cause and location and distinguishes
 declaration from instance scope; it is separate from FR-523 evidence ceilings.
+Denied visits do not publish partial state or semantic usage, while a
+clause-local incomplete result leaves other clauses live.
 
 ## Findings
 

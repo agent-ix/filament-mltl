@@ -9,8 +9,9 @@ review_set: all
 
 ## Summary
 
-FR-007 names the bridge as the responsible subject for its coordination rules
-and specifies owner-controlled outcomes for inputs, progress, stops and reports.
+FR-007 names `filament-mltl` as the responsible subject for the opt-in
+`start`, `advance`, `progress`, and `finish` operations and specifies
+owner-controlled outcomes for inputs, progress, stops and reports.
 
 ### Review selection
 

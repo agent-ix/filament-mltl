@@ -9,9 +9,9 @@ review_set: all
 
 ## Summary
 
-FR-007 assigns bridge coordination to `filament-mltl`, leaves execution
-semantics in TL, and leaves FSL session, journal, capture and checkpoint
-authority with FSL.
+FR-007 assigns the non-default carried-progression producer to
+`filament-mltl`, leaves execution semantics in TL, and leaves FSL session,
+journal, capture and checkpoint authority with FSL.
 
 ### Review selection
 
@@ -20,7 +20,7 @@ authority with FSL.
 - Reason: establish that the architecture decision's bridge placement does not transfer either endpoint's ownership.
 - Skipped: security analysis (no trust or authorization policy change); criterion-strength (all criteria are falsifiable); direct object review (no new object)
 
-The requirement adds no lower-level TL port and makes no FSL wire or journal
+The requirement consumes TL FR-043/044 ports and makes no FSL wire or journal
 ownership claim.
 
 ## Findings

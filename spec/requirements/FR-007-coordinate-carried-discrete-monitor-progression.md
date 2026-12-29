@@ -1,6 +1,6 @@
 ---
 id: FR-007
-title: "Coordinate carried discrete monitor progression across the bridge"
+title: "Provide bridge-owned carried discrete monitor progression"
 type: FR
 relationships:
   - target: ix://agent-ix/filament-mltl/MRS-001
@@ -9,7 +9,13 @@ relationships:
     type: depends_on
   - target: ix://agent-ix/tl-mltl/FR-044
     type: depends_on
+  - target: ix://agent-ix/filament-mltl/FR-006
+    type: depends_on
+  - target: ix://agent-ix/tl-mltl/ADR-004
+    type: depends_on
   - target: ix://agent-ix/filament-spec-language/FR-643
+    type: depends_on
+  - target: ix://agent-ix/filament-spec-language/FR-504
     type: depends_on
   - target: ix://agent-ix/filament-spec-language/FR-326
     type: depends_on
@@ -19,17 +25,18 @@ relationships:
     type: depends_on
 ---
 
-# FR-007: Coordinate carried discrete monitor progression across the bridge
+# FR-007: Provide bridge-owned carried discrete monitor progression
 
 ## Description
 
-When a Filament host advances an admitted discrete monitor through
-`filament-mltl`, the bridge SHALL coordinate the existing TL prepared-property
-and per-binding execution-state ports with the host-owned session authority.
-The bridge SHALL preserve TL FR-043/FR-044 evaluation and FSL FR-643 session,
-capture, progress, correction, transaction, checkpoint, and settlement
-semantics. It SHALL NOT implement a second temporal evaluator or take ownership
-of FSL session state or wire formats.
+When a Filament consumer selects the non-default `progression` feature,
+`filament-mltl` SHALL expose and implement `start`, `advance`, `progress`, and
+`finish` operations for carried discrete monitor progression. The bridge SHALL
+use TL FR-043's prepared-property/per-binding execution-state ports and FR-044's
+batch semantics. FSL FR-643 SHALL remain authoritative for session admission,
+captures, progress and closure authority, correction, transactions, checkpoints,
+resume and settlement; `filament-mltl` SHALL NOT add a second temporal
+evaluator, transaction journal or checkpoint format.
 
 ## Inputs
 
@@ -38,33 +45,69 @@ of FSL session state or wire formats.
 - An admitted FSL monitor operation, its binding and activation identities,
   captured values, progress authority, and one new position or an explicit
   progress/closure event.
-- The current TL execution state and the host-declared work and storage
+- The current carried monitor state and the host-declared work and storage
   policies.
 
 ## Outputs
 
-- The ordered per-activation outcomes, exact TL usage delta, next execution
-  state, or original typed TL host stop.
+- The `start`, `advance`, `progress`, or `finish` result containing ordered
+  per-activation outcomes, exact TL usage delta, the next carried state, or the
+  original typed TL host stop.
 - The FSL-owned session/journal outcome for the same admitted operation,
   including any clause settlement, session refusal, checkpoint or resume
   result.
 
 ## Behavior
 
+- The `progression` feature SHALL be non-default. When a consumer explicitly
+  selects it, `filament-mltl` SHALL expose the `start`, `advance`, `progress`,
+  and `finish` operations; the default assessment feature set SHALL NOT select
+  this feature implicitly.
+- `start` SHALL initialize carried state from the validated prepared property,
+  one admitted binding, the host-supplied origin and activation records, and
+  host-declared execution/storage policies. It SHALL NOT create an origin
+  position or activation that the host did not admit.
+- `advance` SHALL consume exactly the next host-admitted position and its
+  ordered activation records once. It SHALL NOT rescan or reread discarded
+  prefix positions.
+- `progress` SHALL consume only an explicit host-authorized progress
+  assertion; it SHALL NOT append a position or invent an activation.
+- `finish` SHALL consume the host's explicit admitted closure and return final
+  carried outcomes without changing the host's closure authority.
+- When FSL FR-643 opens or resumes a session, the bridge SHALL initialize or
+  restore the carried state from the host-admitted checkpoint state and SHALL
+  continue at the exact next admitted operation without replaying discarded
+  positions.
 - The bridge SHALL reuse an immutable prepared property only when TL FR-043's
   registry, prepared identity and profile rules admit that reuse. Each binding
   and monitor SHALL retain its own execution state. Activation, occurrence,
   binding, capture and source revision identities SHALL remain distinct even
   when temporal residual work is shared.
+- The bridge SHALL own residual progression and activation equivalence classes
+  over the public TL `PreparedProperty`, `ExecutionState`, `ExecutionUsage`,
+  and `HostStop` ports; it SHALL NOT copy or fork TL formula evaluation
+  semantics. For equivalent active residuals, the bridge SHALL choose the
+  earliest activation as the shared-work representative while retaining every
+  activation's identity, capture, support, settled result and later breach.
+- The bridge SHALL carry only finite past buffers required by active residuals
+  and SHALL use exact accumulators for unbounded summaries. It SHALL apply the
+  host-declared FR-043 finite live-carry bound or the explicitly allowed,
+  metered dynamic-growth policy; total prefix length alone SHALL NOT force
+  retention of discarded history.
+- The bridge SHALL account separately for TL FR-043 `ExecutionUsage`, FSL
+  FR-523 evidence counters, and bridge progression storage. Bridge progression
+  storage SHALL report active and settled activation counts, residual-class
+  count, retained past-buffer positions, and peak merge-scratch bytes without
+  folding one owner's counters into another owner's totals.
 - An accepted fixed-sample silent sample SHALL advance one admitted position
   and its position-counted evaluation state; it SHALL NOT create an `on each`
   activation unless FSL supplies one. A progress-only operation or silence
   without an admitted sample SHALL add no position or activation.
 - When a host supplies an admitted position or progress-only event, the bridge SHALL preserve that distinction for TL.
 - The bridge SHALL NOT synthesize a row or infer progress.
-- The special fold is available only for the FSL-admitted capture-free `Record`
-  clause on origin whose root is bare `always` directly applied to `holds(p)`,
-  with the configured event-position clock and no interval or horizon, as
+- When FSL admits the capture-free `Record` clause on origin whose root is bare
+  `always` directly applied to `holds(p)`, with the configured event-position
+  clock and no interval or horizon, the bridge SHALL use the special fold
   constrained by FSL FR-326-AC-8. Any other root, operand, activation, subject,
   clock or profile SHALL retain its owner's existing admission or refusal
   behavior; the bridge SHALL NOT broaden the fold's eligibility.
@@ -87,6 +130,15 @@ of FSL session state or wire formats.
   and location, and whether the stop applies to a declaration or one instance;
   it SHALL remain distinguishable from an evidence-counter ceiling or a
   clause-local incomplete result.
+- When the bridge evaluates a new visit, it SHALL poll cancellation and reserve
+  required scratch before publishing the advancement. When those checks allow
+  the visit, the bridge SHALL charge it under the owner's limit before
+  publishing any result or state change. If a reservation, poll or charge
+  denies the visit, the bridge SHALL publish
+  no partial result or carried-state change and SHALL add no semantic usage,
+  work charge, position, valuation, capture or visit counter for that denied
+  visit. It SHALL preserve the original typed stop for the host to commit or
+  roll back under FR-643.
 - FSL SHALL remain the authority for observation admission, capture lifetime,
   progress and closure, correction/replay, transaction commit or rollback,
   checkpoint bytes, resume admission and breach settlement under FR-643. The
@@ -102,21 +154,30 @@ of FSL session state or wire formats.
 
 | ID | Criteria | Verification |
 |----|----------|--------------|
-| FR-007-AC-1 | With one validated property and two bindings, the bridge reuses only the eligible immutable TL prepared property, advances separate execution states, and preserves distinct activation, occurrence, capture and revision identities; equal residual text with unequal captures or trigger identity never aliases. | Test |
-| FR-007-AC-2 | Compare a fixed-sample stream containing an observed sample, a silent admitted sample and progress with no row: the silent sample advances one position without an `on each` activation; progress without a row advances no position; no bridge path invents a row or activation. | Test |
-| FR-007-AC-3 | The bridge selects the special fold only for a capture-free `Record` on origin with root bare `always holds(p)`, configured event-position clock and no interval/horizon under FR-326-AC-8; changing any one of subject, activation, root/direct operand, clock or profile retains the exact existing owner admission/refusal outcome. | Test |
-| FR-007-AC-4 | After every accepted position, progress, finish, interruption and resume, pending outcomes equal TL FR-044 batch results on that exact prefix; a settled `Never` over values `0, 1, 2, 1` retains its three-position `B(3)` report at step 4 while matching FR-643-AC-6's category/truth relationship to `B(4)`, and later breaches remain separately delivered. | Test |
-| FR-007-AC-5 | In a multi-clause session, a clause-local resource stop produces only that clause's typed incomplete settlement and permits unaffected clauses to continue; a session-wide refusal or cancellation changes no journal, TL state, prior report or counter. Deterministic replay reproduces the exact operation step, original cause/location and declaration-versus-instance scope, separately from FR-523 evidence ceilings. | Test |
-| FR-007-AC-6 | FSL checkpoint/resume preserves the bridge's TL state and settled reports while FSL retains `/5` emission, supported `/4` reading, invalid package/clause-list fork refusal and changed-helper/formula refusal under FR-643-AC-4/17; no second bridge-owned checkpoint or transaction journal is emitted. | Test |
-| FR-007-AC-7 | Existing window and timed controls, tied-stamp cases, missing/conflicting values and authenticated correction chains retain their FSL outcomes and atomic rollback behavior when the bridge carries discrete execution state. | Test |
+| FR-007-AC-1 | The default feature set does not select `progression`; an explicit `progression` selection exposes the bridge-owned `start`, `advance`, `progress`, and `finish` surface and its implementation. | Test |
+| FR-007-AC-2 | With one validated property and two bindings, `start` creates separate carried states, `advance` consumes exactly one admitted position, `progress` consumes no-row authority only, and `finish` applies explicit host closure; all operations preserve activation, occurrence, capture and revision identities, and equal residual text with unequal captures or trigger identity never aliases. For equivalent residuals, the earliest activation is the shared-work representative and later identities/results remain addressable. | Test |
+| FR-007-AC-3 | The bridge carries only finite past buffers needed by active residuals and exact accumulators for unbounded summaries. Under a finite live-carry bound, a long prefix succeeds while live carry stays in bound without rereading discarded input; under explicitly allowed metered growth, each allocation is charged before it occurs and the byte ceiling stops growth without state mutation. Active and settled activation counts, residual-class count, retained past-buffer positions and peak merge-scratch bytes are reported separately from TL FR-043 cumulative/peak usage and FSL FR-523 evidence counters as tracker count and prefix length grow. | Test |
+| FR-007-AC-4 | Compare fixed-sample and event-position streams: fixed-sample watermark coverage may include admitted silent positions, each silent sample advances its position without an `on each` activation, event progress without a row advances no position, and silence without a progress assertion advances neither position nor watermark. The bridge invents no row, activation or progress assertion. | Test |
+| FR-007-AC-5 | For a capture-free `Record` on origin with root bare `always holds(p)`, configured event-position clock and no interval/horizon, the bridge uses the special fold under FR-326-AC-8; changing subject, activation, root/direct operand, clock or profile retains the exact owner admission/refusal outcome and never selects that fold. | Test |
+| FR-007-AC-6 | After each accepted position, progress, finish, interruption and resume, pending outcomes equal TL FR-044 batch results on the exact prefix. A settled `Never` over `0, 1, 2, 1` retains report `B(3)` at step 4 while matching FR-643-AC-6's category/truth relationship to `B(4)`; any later breach status and a final limit settlement preserve the clause's original settled violation report and are reported separately. | Test |
+| FR-007-AC-7 | In a multi-clause session, a clause-local resource stop produces only that clause's typed incomplete settlement and permits unaffected clauses to continue; a session-wide refusal or cancellation changes no journal, TL state, prior report or counter. Deterministic replay reproduces the exact operation step, original cause/location and declaration-versus-instance scope, separately from FR-523 evidence ceilings. | Test |
+| FR-007-AC-8 | A visit denied by cancellation, scratch reservation or a work/storage ceiling publishes no partial result or state and adds no semantic usage for the denied visit: TL cumulative positions, valuations, captures, evaluation steps and visited, bridge activation/residual/past counters, and FSL evidence counters remain at their pre-visit values. An exact-fit bound accepts the visit; a one-over bound refuses it without charging or incrementing semantic counters. Retry/resume preserves the prior committed prefix and each owner's cumulative/peak usage. | Test |
+| FR-007-AC-9 | For one event-position stream with `on each` `request = id` capturing `id` and formula `eventually[1,2] holds(ack = id)`: position 0 has request A and no ack, leaving A pending; position 1 has request B and ack B at B's offset zero, leaving A pending and B pending; position 2 has no request and ack A at A's inclusive offset two, settling A success while B remains pending because B's offset two is unobserved; explicit closure with no fourth observation settles B as a breach via false extension without a host read. Per-activation outcomes and settlement at every prefix match this hand calculation and an independent production-prefix comparison; the FSL pending report is compared separately and does not settle either activation by itself. | Test |
+| FR-007-AC-10 | FSL checkpoint/resume preserves the bridge's TL state and settled reports while FSL retains `/5` emission, supported `/4` reading, invalid package/clause-list fork refusal and changed-helper/formula refusal under FR-643-AC-4/17. Exact suffix and rollback parity hold against the previous producer; mismatch blocks promotion and never falls back to the previous producer or a weaker result. | Test |
+| FR-007-AC-11 | Existing window and timed controls, tied-stamp cases, missing/conflicting values and authenticated correction chains retain their FSL outcomes and atomic rollback behavior when the bridge carries discrete execution state. | Test |
+| FR-007-AC-12 | The production adapter measures event latency, retained carry, active and settled tracker counts, peak merge scratch, preparation and rollback/resume costs separately across increasing prefix lengths; exact suffix and rollback parity is a prerequisite for any performance comparison. | Test |
 
 ## Dependencies
 
-The bridge consumes TL's prepared property, per-binding `ExecutionState`,
-typed host stop and usage contract in [FR-043](ix://agent-ix/tl-mltl/FR-043),
-and its single-anchor/batch parity contract in
+The bridge implements the progression placement selected by
+[TL ADR-004](ix://agent-ix/tl-mltl/ADR-004) and consumes the execution-only
+type surface in [FR-006](ix://agent-ix/filament-mltl/FR-006). It builds on TL's
+prepared property, per-binding `ExecutionState`, typed host stop and usage
+contract in [FR-043](ix://agent-ix/tl-mltl/FR-043), and its single-anchor/batch parity contract in
 [FR-044](ix://agent-ix/tl-mltl/FR-044). FSL retains monitor admission,
-progression authority, transaction, checkpoint/resume and settlement in
+fixed-sample/event-position progress authority in
+[FR-504](ix://agent-ix/filament-spec-language/FR-504), transaction,
+checkpoint/resume and settlement in
 [FR-643](ix://agent-ix/filament-spec-language/FR-643); profile eligibility,
 resource accounting and cross-evaluator parity remain governed by
 [FR-326](ix://agent-ix/filament-spec-language/FR-326),

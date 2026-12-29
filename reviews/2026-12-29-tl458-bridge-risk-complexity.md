@@ -9,9 +9,9 @@ review_set: all
 
 ## Summary
 
-FR-007 spans binding state, streaming positions, clause and session stops, and
-resume, but ties each result to existing TL/FSL contracts rather than adding
-new counters or wire formats.
+FR-007 spans the opt-in lifecycle surface, binding state, streaming positions,
+clause and session stops, and resume, while reusing existing TL/FSL counters
+and wire contracts.
 
 ### Review selection
 
@@ -20,8 +20,9 @@ new counters or wire formats.
 - Reason: evaluate whether the state space and acceptance cases bound the main integration risks.
 - Skipped: security analysis (no trust or authorization policy change); criterion-strength (the cases have explicit expected outcomes); direct object review (no new object)
 
-The highest-risk interactions—silent positions, settled-prefix reports,
-clause-local resource stops, cancellation and resume—have separate criteria.
+The highest-risk interactions—feature selection, silent positions, settled
+reports, clause-local resource stops, denied visits, cancellation, exact-fit
+resume and tracker growth—have separate criteria.
 
 ## Findings
 
