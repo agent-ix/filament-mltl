@@ -63,11 +63,13 @@ struct ExactZeroCountLoopAdmission {
     context: property_machine::TemporalBindingContext,
     target: property_machine::TemporalState,
     allow: bool,
+    calls: std::sync::atomic::AtomicUsize,
 }
 
 #[cfg(feature = "automata")]
 impl property_machine::TemporalLoopAdmission for ExactZeroCountLoopAdmission {
     fn admits(&self, scope: &property_machine::TemporalLoopScope<'_>) -> bool {
+        self.calls.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
         self.allow
             && scope.property() == self.property
             && scope.root() == self.root
@@ -76,7 +78,6 @@ impl property_machine::TemporalLoopAdmission for ExactZeroCountLoopAdmission {
             && scope.target() == &self.target
             && scope.target_position() == 0
             && scope.closing_position() == 1
-            && !scope.counted_edge()
             && matches!(
                 scope.closing_observation().closure,
                 property_machine::TemporalClosure::Loop { .. }
@@ -397,13 +398,52 @@ fn bridge_compiles_general_tl_temporal_program_without_host_reads() {
     let uncertain = program
         .advance(&initial[0].state, uncertain_observation, temporal_limits)
         .unwrap();
-    assert!(uncertain
-        .iter()
-        .any(|transition| !transition.marks.is_empty()));
+    assert_eq!(
+        uncertain
+            .iter()
+            .map(|transition| transition.marks.clone())
+            .collect::<Vec<_>>(),
+        vec![
+            vec![
+                property_machine::TemporalMark::Acceptance {
+                    obligation: 0,
+                    accepting: true,
+                },
+                property_machine::TemporalMark::CellResolution {
+                    slot: 0,
+                    identity: 71,
+                    missing: true,
+                    value: true,
+                },
+            ],
+            vec![property_machine::TemporalMark::Acceptance {
+                obligation: 0,
+                accepting: false,
+            }],
+        ],
+        "typed missing-cell resolutions and ordered recurrence marks are preserved"
+    );
+    let each_activation_observation = property_machine::TemporalObservation {
+        active: true,
+        ..next_observation
+    };
     let independent_next = program
-        .advance(&independent[0].state, next_observation, temporal_limits)
+        .advance(
+            &independent[0].state,
+            each_activation_observation,
+            temporal_limits,
+        )
         .unwrap();
     assert!(!independent_next.is_empty());
+    assert_eq!(
+        program.advance(
+            &initial[0].state,
+            each_activation_observation,
+            temporal_limits
+        ),
+        Err(property_machine::TemporalError::InvalidActivation),
+        "an Each activation is distinct from the Origin lane"
+    );
 
     let refused_limits = property_machine::TemporalLimits {
         max_states: 0,
@@ -702,6 +742,128 @@ fn bridge_compiles_general_tl_temporal_program_without_host_reads() {
 }
 
 #[cfg(feature = "automata")]
+#[trace("FR-007-AC-1", "FR-007-AC-2")]
+#[test]
+fn bridge_preserves_distinguishable_past_samples_for_a_later_anchor() {
+    let atom_slots = [DiscreteAtomSlot::new(AtomSlotIdentity::new(92))];
+    let extent = DiscreteExtent::Closed { last: 1 };
+    let nodes = [
+        DiscreteNode {
+            occurrence_index: 0,
+            subformula: PreparedSubformulaIdentity::new(92),
+            kind: DiscreteNodeKind::Atom { slot: 0 },
+        },
+        DiscreteNode {
+            occurrence_index: 1,
+            subformula: PreparedSubformulaIdentity::new(93),
+            kind: DiscreteNodeKind::Once {
+                interval: DiscreteInterval {
+                    start: 0,
+                    end: Some(1),
+                },
+                operand: 0,
+            },
+        },
+        DiscreteNode {
+            occurrence_index: 2,
+            subformula: PreparedSubformulaIdentity::new(94),
+            kind: DiscreteNodeKind::Future {
+                interval: DiscreteInterval {
+                    start: 1,
+                    end: Some(1),
+                },
+                operand: 1,
+            },
+        },
+    ];
+    let mut host = Host {
+        cancelled: false,
+        value: false,
+        reads: 0,
+    };
+    let plan = PreparedPlan::prepare(
+        DiscreteGraphInput {
+            edition: DISCRETE_GRAPH_V1,
+            profile: DiscreteProfile::MixedFiniteV1.as_str(),
+            extent,
+            root: 2,
+            prepared_formula: PreparedFormulaIdentity::new(92),
+            nodes: &nodes,
+            atom_slots: &atom_slots,
+        },
+        ExecutionRegistryIdentity::new(92),
+        PreparationLimits {
+            graph: DiscreteGraphLimits {
+                max_nodes: 3,
+                max_atom_slots: 1,
+                max_work: 64,
+            },
+            max_work: 64,
+            max_plan_bytes: 4096,
+        },
+        &mut host,
+    )
+    .unwrap();
+    let program = property_machine::compile(plan.property()).unwrap();
+    let context = property_machine::TemporalBindingContext {
+        stream: ExecutionStream {
+            extent,
+            origin: 0,
+            cutoff: None,
+            active: true,
+        },
+        distance: filament_mltl_execution::discrete::DistanceMode::Position,
+        activation: property_machine::TemporalActivationMode::Origin,
+    };
+    let limits = property_machine::TemporalLimits {
+        max_states: 8,
+        max_marks: 16,
+        max_work: 64,
+        max_past_positions: 4,
+    };
+    for (binding, previous, expected_successors) in [(92, true, 1_usize), (93, false, 0_usize)] {
+        let binding = property_machine::TemporalBindingIdentity::new(binding);
+        let initial = program
+            .initial_for_binding(
+                program.positive_root(),
+                binding,
+                context,
+                property_machine::TemporalObservation {
+                    position: 0,
+                    progressed: true,
+                    counted_edge: false,
+                    active: true,
+                    closure: property_machine::TemporalClosure::Open,
+                    atoms: &[AtomCell::Known(previous)],
+                },
+                limits,
+            )
+            .unwrap();
+        assert_eq!(initial.len(), 1, "the future demand is pending at origin");
+        let anchored = program
+            .advance_for_binding(
+                binding,
+                &initial[0].state,
+                property_machine::TemporalObservation {
+                    position: 1,
+                    progressed: true,
+                    counted_edge: true,
+                    active: false,
+                    closure: property_machine::TemporalClosure::Finite,
+                    atoms: &[AtomCell::Known(false)],
+                },
+                limits,
+            )
+            .unwrap();
+        assert_eq!(
+            anchored.len(),
+            expected_successors,
+            "Once[0,1] p at row 1 is true iff the retained row 0 sample is true"
+        );
+    }
+}
+
+#[cfg(feature = "automata")]
 #[trace("FR-007-AC-2", "FR-007-AC-3")]
 #[test]
 fn bridge_exposes_host_authorized_zero_count_loop_without_relaxing_bounded_lassos() {
@@ -812,6 +974,7 @@ fn bridge_exposes_host_authorized_zero_count_loop_without_relaxing_bounded_lasso
         context,
         target: initial[0].state.clone(),
         allow: false,
+        calls: std::sync::atomic::AtomicUsize::new(0),
     };
     assert_eq!(
         program.advance_checked_loop(
@@ -837,7 +1000,16 @@ fn bridge_exposes_host_authorized_zero_count_loop_without_relaxing_bounded_lasso
             None,
         )
         .unwrap();
-    assert!(!admitted.is_empty());
+    assert_eq!(admitted.len(), 1);
+    assert_eq!(
+        admitted[0].marks,
+        vec![property_machine::TemporalMark::Acceptance {
+            obligation: 0,
+            accepting: false,
+        }]
+    );
+    assert_eq!(admitted[0].loop_target, Some(initial[0].state.clone()));
+    let calls_before_positive_edge = admission.calls.load(std::sync::atomic::Ordering::SeqCst);
     assert_eq!(
         program.advance_checked_loop(
             binding,
@@ -852,6 +1024,11 @@ fn bridge_exposes_host_authorized_zero_count_loop_without_relaxing_bounded_lasso
         ),
         Err(property_machine::TemporalError::InvalidClosure),
         "a positively counted closing edge is refused before host admission"
+    );
+    assert_eq!(
+        admission.calls.load(std::sync::atomic::Ordering::SeqCst),
+        calls_before_positive_edge,
+        "TL refuses a positive-count closing edge without consulting the host"
     );
     let _: Option<&dyn property_machine::TemporalCancellation> = None;
 }
