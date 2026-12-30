@@ -456,11 +456,12 @@ fn bridge_compiles_general_tl_temporal_program_without_host_reads() {
             },
         },
     ];
+    let past_extent = DiscreteExtent::Closed { last: 1 };
     let past_plan = PreparedPlan::prepare(
         DiscreteGraphInput {
             edition: DISCRETE_GRAPH_V1,
-            profile: DiscreteProfile::OnlinePrefixV1.as_str(),
-            extent,
+            profile: DiscreteProfile::MixedFiniteV1.as_str(),
+            extent: past_extent,
             root: 1,
             prepared_formula: PreparedFormulaIdentity::new(30),
             nodes: &past_nodes,
@@ -480,9 +481,19 @@ fn bridge_compiles_general_tl_temporal_program_without_host_reads() {
     )
     .unwrap();
     let past_program = property_machine::compile(past_plan.property()).unwrap();
+    let past_binding = property_machine::TemporalBindingContext {
+        stream: filament_mltl_execution::discrete::ExecutionStream {
+            extent: past_extent,
+            origin: 0,
+            cutoff: None,
+            active: true,
+        },
+        distance: filament_mltl_execution::discrete::DistanceMode::Position,
+        activation: property_machine::TemporalActivationMode::Origin,
+    };
     let past_true = past_program
         .initial(
-            binding,
+            past_binding,
             property_machine::TemporalObservation {
                 position: 0,
                 progressed: true,
@@ -496,7 +507,7 @@ fn bridge_compiles_general_tl_temporal_program_without_host_reads() {
         .unwrap();
     let past_false = past_program
         .initial(
-            binding,
+            past_binding,
             property_machine::TemporalObservation {
                 position: 0,
                 progressed: true,
@@ -513,7 +524,7 @@ fn bridge_compiles_general_tl_temporal_program_without_host_reads() {
         progressed: true,
         counted_edge: true,
         active: false,
-        closure: property_machine::TemporalClosure::Open,
+        closure: property_machine::TemporalClosure::Finite,
         atoms: &[AtomCell::Known(true)],
     };
     let past_true_next = past_program
