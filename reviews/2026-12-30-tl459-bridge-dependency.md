@@ -29,8 +29,8 @@ The bridge references those items in `execution/src/discrete.rs`,
 bridge tests passed through central Linux ix-build on the selected revision:
 `prepared_property` (3 passed), `execution_type_identity` (1 passed), and the
 execution/assessment cohort tests (3 passed), request
-`ccd01757ed37944680bb26062b7034e4:r7193`. The default-feature negative import
-doctest passed, request `96ee786c91ffdc39b3e496eefd0397aa:r4261`.
+`ccd01757ed37944680bb26062b7034e4:r7202`. The default-feature negative import
+doctest passed, request `ccd01757ed37944680bb26062b7034e4:r7203`.
 The exhaustive temporal-equation tests remain owned by TL FR-114.
 
 ## Review status
