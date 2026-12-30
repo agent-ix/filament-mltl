@@ -9,43 +9,49 @@ relationships:
     type: depends_on
   - target: ix://agent-ix/tl-mltl/FR-043
     type: depends_on
-  - target: ix://agent-ix/tl-mltl/FR-045
+  - target: ix://agent-ix/filament-spec-language/FR-1097
     type: depends_on
 ---
 # FR-007: Compile and advance discrete property machines
 
 ## Description
 
-Where the `automata` feature is selected, `filament-mltl` SHALL bind the
-admitted discrete prepared property to Apache TL's public versioned
-executable transition program. TL SHALL supply temporal instruction
-semantics, interpretation and executable lowering for supported backends.
-The bridge SHALL use those operations for temporal transitions and
-property acceptance. The caller retains model transitions, product search,
-evidence and verdict settlement.
+Where the `automata` feature is selected, `filament-mltl` SHALL expose TL's
+general temporal machine through an exact-type re-export facade. The bridge
+preserves its existing evaluation, fairness, preparation, advance and resume
+surface and Rust type identities. It does not implement producer admission,
+read rows, or compose a C5 row with a temporal product. FSL/QSL-5066 owns
+producer admission, shared C5 row/product composition and ordered product
+emission; the caller retains model transitions, product search, evidence and
+verdict settlement.
+
+The bridge SHALL pass through TL's typed refusals and exact upstream API
+identities. Producer admission and its refusal-before-read guarantee belong to
+the FSL/QSL-5066 layer. The equations and test vectors below qualify TL's
+general machine through the bridge; they are examples for that mechanism, not
+a separate unary selector path.
 
 ## Inputs
 
 - The original registry-scoped `PreparedProperty`, including its checked
   profile, root, ordered occurrences, atom equivalence and typed extent.
-- The supported TL program version, program identity and the original
-  prepared property to which the program is bound.
-- An eligible machine class and binding with its original activation,
-  positional or counted distance mode and end mode. Dynamic predicate and capture values belong to
-  the host's bound use.
-- An ordered valuation of the current position and the original count
-  marker for each advance. Origin, cutoff, closure and loop-closing edges
-  are explicit inputs.
+- The immutable compiled `TemporalProgram` and TL-owned
+  `TemporalBindingContext`, containing origin, extent, cutoff, activation
+  context and temporal distance mode. Binding/capture identity remains with
+  the product consumer.
+- A complete TL `TemporalObservation` for one position, including progress,
+  count marker, activity, ordered atom cells, and explicit closure or loop
+  edge semantics. It carries no FSL model-row or product identity.
 - Caller-owned work, cancellation and fallible storage limits.
 
 ## Outputs
 
-- The immutable TL program and its structural view from `compile`, and
-  distinct bound machine state from `initial`.
-- Deterministically ordered `successors` with typed structural state views
-  and transition marks under one machine owner.
-- `acceptance` with the original notion of first rejecting prefix for
-  safety, or ordered generalized Büchi membership for liveness.
+- An immutable compiled `TemporalProgram` with distinct semantic state
+  values for each binding.
+- Ordered zero-or-more initial states and successor states with deterministic
+  transition marks, produced by `initial` and `advance` respectively.
+- `acceptance` obligations and marks for safety and generalized Büchi
+  consumers; TL does not search products, schedule fairness, or own witnesses.
 - The original typed refusal or host stop when the proposed work cannot be
   completed.
 
@@ -53,53 +59,36 @@ evidence and verdict settlement.
 
 ### Ownership and order
 
-The bridge SHALL obtain compilation from TL once for eligible bound uses
-with the same admitted machine semantics. Before binding or executing,
-the bridge SHALL check the original property, its owner and the program
-version through the TL interface. A foreign program or unsupported version
-SHALL retain its typed refusal before any atom read or state publication.
-Each use SHALL retain its own state, activation, position, residual
-obligations, past memory, and numbering. Immutable structure may be
-shared. Distinct occurrences, bindings and captures SHALL preserve their
-original identities where they affect a read, a state, a witness or
-accounting.
+The bridge SHALL re-export exact TL types and operations. Under `automata`, it
+exposes TL's immutable `TemporalProgram` and semantic `initial` and `advance`
+operations. Each call receives one complete TL binding context and
+observation. Each returned state belongs to one semantic binding; product and
+activation identity remain with the consumer.
 
-TL SHALL derive signed occurrences and the ordered semantic successors
-and property marks. The bridge SHALL preserve that order and expose TL's
-structural state components, including shifts, counters and offsets,
-safety subsets, Büchi membership and past state. The bridge may map a
-reached state to its binding-local ordinal in first-reach order. FSL SHALL
-retain canonical model-successor order, parent selection and evidence
-order. Translating TL-issued identities to canonical evidence changes
-neither the semantic successor stream nor TL's mark order. Changing
-materialization order SHALL leave structural state identity unchanged.
+TL SHALL return ordered zero-or-more semantic states and deterministic marks.
+The bridge SHALL preserve this order and expose the opaque TL state without
+reconstructing shifts, counters, safety subsets, Büchi membership or past
+memory. Distinct property, binding and activation identities SHALL remain
+distinct where they affect state or reads. C5 SHALL own row-plus-property
+product identity, successor composition and emission; this bridge SHALL not
+select a model row, infer a product cursor or assign a product identity.
 
 ### Profile compatibility
 
-The equations and transition rules below constrain observable behavior
-through the bridge. TL owns their execution, including ordered atom reads,
-clock and state operations, obligations, property marks and keyed unknowns.
-Bridge bindings carry the original identities and host inputs to that
-program. Generated consumers use the same TL authority.
+TL owns temporal equations and transition rules, including clock/state
+operations, obligations, property marks and typed unknown-cell distinctions.
+The bridge carries the original prepared property and exposes the TL API;
+consumers construct the complete semantic observation from already admitted
+inputs. Generated consumers use the same TL authority.
 
 Let a position be a visit in the admitted sequence. In positional mode,
 distance increments on every adjacent visit. In counted mode, distance
 advances by each edge's original count bit. Both modes include the closing
-edge when traversing a loop. The TL program SHALL read every required
-position, including when its distance is unchanged. At a closed synthetic
-position its atom is false and no host predicate is invoked. An open end or
-history cutoff gains no false cells. For guarded `on each` in any checked
-class, the host SHALL read the original activation condition for the
-binding before the clause's atoms at every real activation position it
-reads. If the condition is undefined, retain `UndefinedEvaluation` at the
-activation locus. If the condition read stops or refuses, retain that
-original cause before any clause-atom outcome at the same position. After
-a defined condition, the host SHALL read every required atom in original
-clause order, even when a guard could decide earlier. An infinite-trace
-terminal stutter is a real activation position and reads the condition and
-atoms on the last model state's letter. Bounded terminal false extension
-reads no condition, creates no activation, and only advances existing
-obligations, including when the original guard is constant true.
+edge when traversing a loop. The TL machine SHALL read every required
+position, including when counted distance does not advance. Every observation
+preserves unknown/conflicting atom cells without Boolean coercion. The
+producer owns activation reads and synthetic terminal semantics and resolves
+them before constructing the observation; the bridge performs no host reads.
 
 Normalize to atoms and their negations through Boolean and temporal
 duality. Preserve signed occurrence identity through normalization.
@@ -126,124 +115,43 @@ Age and distance buckets shift under the same original mode. Closed bounded
 past uses the profile's pre-origin interpretation. Open-ended past uses
 real history up to the authoritative origin.
 
-### Guarded transitions and acceptance
+### Progression and acceptance
 
-For each reached signed obligation set, derive guarded alternatives lazily.
-A disjunction offers either branch. A conjunction combines compatible
-guards and their continuation obligations. A contradictory Boolean
-conjunction offers no alternative. A guard is a disjunction of ordered
-conjunctions of signed atom tests with the original 64-atom machine
-ceiling. Guard expansion and combination SHALL remain subject to the
-caller's bounds. An inactive alternative SHALL contribute no successor.
-Overlapping active guards SHALL contribute every distinct valid
-continuation and mark combination in stable order. Sharing requires the
-same typed continuation, marks and relevant source and accounting facts.
-
-For an existential future obligation, once the lower distance is reached,
-offer immediate satisfaction by the right operand or carry subject to its
-guard and remaining window. Before the lower distance, carry the shift.
-Apply the universal dual to release and always. An infinite carry of an
-unmet least-fixed-point obligation SHALL fail acceptance even if an
-uncounted cycle freezes a finite counter. Greatest-fixed-point obligations
-retain their dual interpretation on that cycle.
-
-Select the machine from the checked class and profile. TP-1, TP-3 and the
-derived deadlock-freedom property use the viable-subset safety machine of
-the property itself. TP-2 uses the deterministic bounded finite monitor
-and its admitted terminal closure rule. TP-4 uses the generalized Büchi
-machine for the negated property under infinite-trace. An incompatible
-checked class and profile SHALL receive its original typed refusal.
-
-The safety machine advances its viable subset under each prefix. A
-remaining alternative is viable if it admits an accepting continuation
-under the profile, independent of any particular host model. The first
-prefix with no viable alternative is the first rejecting prefix.
-
-For negated liveness, the bridge SHALL expose TL's property recurrence
-identities, one per signed least-fixed-point occurrence admitted by the profile.
-An unbounded `F` or `U` or a signed dual that normalizes to one
-contributes a recurrence in the admitted liveness machine. An open-upper
-ordinary `F` or `U` begins contributing membership once its lower shift
-completes.
-An ordinary bounded deadline owes no recurrence. A protocol finite
-least-fixed-point obligation retains its recurrence even before its
-lower shift, preserving non-progress detection on uncounted loops.
-Greatest-fixed-point obligations owe no such set. The field for each
-admitted occurrence identifies it by its signed checked path and
-describes membership: an absent or discharged demand qualifies, and
-undischarged carry does not. A pending ordinary lower shift supplies
-no membership for that occurrence.
-
-For guarded and unguarded TP-4 `on each`, FSL SHALL maintain the
-waiting or active phase in the bound product context. On an eligible
-activation, it SHALL retain the waiting continuation and allow active
-continuations that select the violating activation and use its original
-past and capture context. An unguarded activation uses the true guard.
-An active continuation advances only the selected activation. FSL SHALL
-derive a separate acceptance set `["activation"]` from exactly the active
-states, with canonical index 0. FSL SHALL map the remaining signed
-occurrence identities to acceptance indices in ascending order of their
-complete canonical bytes, as in
-[FSL FR-338](ix://agent-ix/filament-spec-language/FR-338). Local
-machine or mark numbers SHALL NOT be used as evidence indices. An
-origin TP-4 property uses its admitted recurrence sets, without an
-`on each` activation set. The host evaluates generalized Büchi acceptance
-over all required sets on a repeatable run. An infinitely waiting run
-cannot satisfy the activation set. Transition fairness remains a
-separate host condition.
+The bridge SHALL expose the full general TL machine, not an operator-family
+selector or a second residual implementation. `initial` and `advance` SHALL
+return ordered zero-or-more semantic transitions, preserving every distinct
+valid continuation and its deterministic marks. Each transition carries an
+opaque binding-local TL state. Acceptance obligations and marks describe
+property acceptance only; they SHALL NOT choose product runs, schedule
+fairness or own witnesses. The downstream C5 consumer composes states with
+rows, performs product search and evaluates acceptance over the resulting
+product run.
 
 ### Admission, bounds and host authority
 
-The bridge SHALL preserve the machine's existing `PastOverFuture`
-refusal, even where the direct word evaluator admits the formula. The
-bounded-lasso rule remains a refusal except for the existing checked
-protocol lasso whose whole loop, including the closing edge, has zero
-count. FSL supplies the generic eligibility from its original checked
-admission under [FR-329](ix://agent-ix/filament-spec-language/FR-329).
-The bridge lends it to TL with the bound property and loop, retaining
-counted mode. TL checks that every loop edge contributes zero. The bridge
-cannot infer eligibility from edge counts. This exception preserves host scheduler fairness and the original
-non-progress result. The bridge SHALL leave observed lassos and
-ordinary model lassos under a bounded profile refused.
-
-The host SHALL select terminal completion. An ordinary bounded terminal
-execution follows finite closure. An infinite execution follows its
-admitted terminal-stutter rule, with the host's original count and
-fairness treatment. The host SHALL preserve separate deadlock-freedom
-evidence and shall not synthesize a terminal transition to repair a
-refusal. For a host transition-fairness target, weak fairness requires
-taken somewhere or disabled somewhere on the loop, and strong fairness
-requires taken somewhere or never enabled on the loop. Whole applies
-that rule once to the target, each applies it to the admitted individual
-targets. A missing enabledness premise SHALL retain its typed refusal.
-These predicates are separate from temporal recurrence marks.
-
-The TL execution and bridge host binding SHALL poll and account before
-growth or insertion at their respective ownership boundaries under the
-original caller limits, including formula work, guard expansion, storage
-and newly reached machine states. A duplicate state SHALL keep its
-previous number. A denied operation SHALL retain the original first
-cause and committed usage, with no new state, transition or mark
-published by the refused insertion. The machine SHALL NOT add hidden
-default limits or convert stops into deadlock, rejection or incomplete
-successors.
+The bridge SHALL pass through TL's typed position, closure, property/state,
+mark, work and memory refusals without translating them into rejection or
+incomplete successors. Caller-supplied limits govern every transition;
+refusal leaves the previous semantic state usable and publishes no partial
+transition. Producer admission and refusal before host reads belong to the
+FSL/QSL-5066 layer.
 
 ## Acceptance Criteria
 
 | ID | Criteria | Verification |
 | --- | --- | --- |
-| FR-007-AC-1 | One original admitted property yields one TL program for two compatible bindings with different captures and values. Each advances through that program with its original state views, occurrences and acceptance. A separately admitted equal-property program, foreign state handle or unsupported program version produces the original typed refusal before a host read or state publication. | Test |
-| FR-007-AC-2 | The checked class selects its prescribed safety, bounded or negated liveness machine. Languages and shortest rejecting prefixes agree with independent direct equations. The incompatible-profile refusals, activation-before-atom diagnostics, terminal activation boundary and 64-atom limit remain exact. | Test |
-| FR-007-AC-3 | Stable ordered successors and acceptance equal the independent small-product enumeration. Guarded and unguarded TP-4 `on each` derive active-state-only membership at canonical index 0, and remaining sets retain signed occurrence identity and evidence order. Changed membership, reordered sets and omitted or extra successors are detected. | Test |
-| FR-007-AC-4 | With each applicable bound below, at and above exact fit, and cancellation at a named visit, the first stop, typed fields, committed usage and visible prefix equal the original route. | Test |
-| FR-007-AC-5 | The model, protocol, refinement, hyper, statistical and probability client controls agree with the original route on result, first witness, canonical evidence bytes and independent replay. Each candidate route's qualification identifies actual TL program consumption. Reports distinguish construction time and size, model states, product states and checking cost. Any new duplicate model expansion per property binding requires a semantic reason and a measured disposition. | Test |
-| FR-007-AC-6 | An outside consumer verifies default, automata-only, progression-only and combined isolation, with upstream infinite-trace independently selectable. The dependency graph retains one package identity per TL crate and no implicit solver, runtime, reverse dependency or assessment dependency in an execution-only build. | Test |
+| FR-007-AC-1 | One prepared property compiles to one immutable TL program that can be used with multiple independent binding contexts. Each binding progresses only its supplied state, and a foreign property/state or incompatible context produces TL's typed refusal before publication. | Test |
+| FR-007-AC-2 | The feature-gated bridge exposes complete general TL initial/advance semantics for Boolean and temporal formulas, positional and counted distance, and explicit open, finite and loop closure without selecting an operator-family-specific machine. | Test |
+| FR-007-AC-3 | The bridge preserves TL's complete ordered zero-or-more transition and mark sequence, including replay determinism and acceptance obligations, without assigning product-row identity or performing product search or fairness scheduling. | Test |
+| FR-007-AC-4 | TL typed state, mark, work, memory, position and allocation refusals pass through the facade without partial publication; the previous state remains reusable. | Test |
+| FR-007-AC-5 | An outside consumer verifies default and automata-feature isolation. The dependency graph retains one package identity per TL crate and has no implicit solver, runtime, reverse dependency or assessment dependency in an execution-only build. | Test |
 
 ## Dependencies
 
 [ADR-003](../decisions/ADR-003-keep-discrete-property-machines-in-the-agpl-bridge.md)
-records placement. [TL FR-045](ix://agent-ix/tl-mltl/FR-045) specifies the
-versioned program and executable lowering under TL-459, extending
-[TL FR-043](ix://agent-ix/tl-mltl/FR-043). Adoption evidence and production
+records placement. The shared C5 product visitor contract in
+[FSL FR-1097](ix://agent-ix/filament-spec-language/FR-1097) supplies ordered
+product positions and emissions. TL FR-043 and FR-044 supply prepared
+properties and anchor evaluation. Adoption evidence and production
 route enforcement belong to QSL-5066. The matched qualification is
 [TC-001](../test-cases/TC-001-qualify-discrete-property-machines.md).

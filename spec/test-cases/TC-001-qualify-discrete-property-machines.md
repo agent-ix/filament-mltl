@@ -1,128 +1,48 @@
 ---
 id: TC-001
-title: "Qualify discrete property-machine transitions and acceptance"
+title: "Qualify the general TL temporal bridge"
 type: TC
 relationships:
   - target: ix://agent-ix/filament-mltl/FR-007
     type: verifies
 ---
-# TC-001: Qualify discrete property-machine transitions and acceptance
+# TC-001: Qualify the general TL temporal bridge
 
 ## Description
 
-Compare the bridge binding of the TL program against independent profile
-equations, then compare the complete host product against independent
-enumeration before any consumer switches. The independent check uses the
-original checked subjects as its authority.
-[TL FR-045](ix://agent-ix/tl-mltl/FR-045) specifies the versioned program.
-Its implementation and standalone qualification remain pending.
+Qualify the bridge boundary around TL's general temporal component. The bridge
+compiles a complete prepared property, exposes TL's binding and observation
+types, and preserves ordered transitions and marks. TL's FR-114 tests own the
+independent temporal-equation oracle. The downstream C5 adapter tests own
+row-plus-property identity and product enumeration. This case checks that the
+bridge connects those owners without retaining a family-specific machine.
 
 ## Test Procedure
 
-1. Enumerate short total words and nonempty stem/loop decompositions in
-   the admitted profiles. Include zero lower bounds, nonzero lower guards,
-   both interval endpoints, bounded and open-upper ranges, past transients,
-   repeated occurrences, and finite closure versus an open end. Check
-   every prefix and the shortest rejecting prefix. At origin compare
-   bounded `once[1,1] not p` with an open-ended search for real past
-   positions. At distance one compare `p until[1,1] q` with false `p`
-   at the anchor and true `q` at the next position. Check the distinct
-   machine refusal for past-over-future and the refusal when a checked
-   class is offered under an incompatible profile. Use 63, 64 and 65 atoms,
-   plus the admitted endpoint widths and overflow. A reference mutation that
-   clips the origin or starts an until guard before its lower bound must
-   fail. Run the positional/count discriminator in
-   [TL TC-220](ix://agent-ix/tl-mltl/TC-220) through the bridge with each
-   original mode and preserve the respective decisive result.
-2. Enumerate complete independent small model and protocol products,
-   combining original model states, property states and binding identities.
-   Include distinct disjuncts, inactive guards, overlapping guards,
-   intended terminal closure, undesired deadlock and infinite terminal
-   stutter. Compare counted with uncounted visits, including a loop
-   closing edge. In a zero-count protocol cycle with a counted exit, keep
-   the cycle candidate and test an unmet least-fixed-point demand and its
-   universal dual. Compare the allowed zero-count lasso with an observed
-   lasso, an ordinary model lasso, and a protocol lasso whose only counted
-   edge closes the loop. Supply the generic eligibility from original
-   protocol admission and verify that the same all-zero loop without
-   matching eligibility still refuses. Compare the bridge successor and
-   signed property-mark streams directly with TL output before FSL
-   maps marks to canonical evidence. For fairness, give a loop with an action enabled
-   throughout and never taken, a loop on which an action enabled only
-   sometimes and never taken satisfies weak fairness but fails strong
-   fairness, and two binding instances whose whole and each results differ.
-   Remove enabledness from a required premise. Preserve scheduler
-   constraints on bounded protocol lassos. For guarded TP-4 `on each`,
-   run a lasso whose guard is always false. All states stay waiting and
-   the independent checker requires a missing-acceptance witness for
-   set 0, even when no property recurrence is carried. Repeat with a true
-   activation, then with unguarded `on each`, and verify that only active
-   states enter set 0. Include an active case with two distinct signed
-   least-fixed-point occurrences, one recurrent and one starved. Verify
-   their separate canonical indices and the precise missing set. In a
-   guarded `on each` case place an undefined condition and an undefined
-   clause atom at the same real position, with an otherwise passing prefix.
-   Require the first result to identify `UndefinedEvaluation` at the
-   activation and observe that the atom callback did not run. Repeat with a
-   typed stop from the condition and retain its original payload and locus.
-   On a bounded terminal case with an existing activation and a constant
-   true guard, instrument false extension to verify that it advances
-   only that activation without reading the condition or starting another.
-   In the infinite terminal-stutter case follow the waiting branch and
-   observe an eligible active successor when the real last state's
-   condition reads true at a stutter position.
-3. Bind one original prepared property and its TL program to two
-   independently admitted use contexts.
-   Supply different captures with equal Boolean prefixes, different
-   activation positions and distinct original product identities. Exercise
-   repeated lookup and disjoint local numbering. Substitute a program
-   compiled from a separately admitted, structurally equal property, a
-   foreign state handle and an unsupported program version in separate
-   attempts. Check the typed refusals and observe zero host reads and
-   state publications for those attempts.
-   Run each applicable limit just below, at and above exact fit. Inject
-   cancellation during guarded expansion and while inserting a new state.
-   Observe first cause, counters, last committed state and published
-   transitions. Mutate acceptance membership in both directions,
-   including a waiting state added to the activation set. Swap the
-   two recurrence identities in the active case or replace its missing
-   set index with the other occurrence's index. Verify the independent
-   checker catches the misordered mapping through its witness check or
-   the canonical evidence comparison. Remove an enabled successor and
-   add an inactive successor. Require independent checks to reject
-   those successor mutations.
-4. Run the model, protocol, refinement, hyper, statistical and probability
-   consumers on their admitted discrete cases and corresponding refusal
-   controls. Compare ordered results, first witness, canonical evidence bytes
-   and independent replay with the existing route. Preserve all replay
-   premises, including product coverage and actual fair recurrence. Obtain
-   the QSL-5066 positive consumed-program receipt for each candidate route,
-   including its TL program identity and version and the consumed
-   instructions. Disable the TL provider and require the route's
-   disconnected-provider control to fail without publishing a replacement
-   result. On both
-   the existing and candidate routes, use the same admitted subjects,
-   bindings and caller budgets. Record paired machine construction size and
-   time separately from model size, combined product size and checking
-   cost. Count model expansions across bindings as a separate field. Record
-   all paired fields for the fair return ring fixture. Any newly duplicated
-   model expansion per property binding requires a semantic reason and a
-   measured disposition.
-5. Build outside consumers of the default surface, automata only,
-   progression only and both features. Exercise the named upstream
-   infinite-trace opt-in separately and with automata. Inspect resolved
-   package identities and feature dependencies, including development
-   inputs. Verify that upstream TL still builds independently with its
-   existing licence choice and no Filament dependencies or fixtures.
+1. Build outside consumers that type-check the existing evaluation,
+   fairness, preparation, advance and resume operations against the exact TL
+   types. Confirm `automata` is the only new bridge surface and production
+   bridge code has no residual selector or nominal wrapper types.
+2. Compile a general Boolean/temporal property through the `automata` facade.
+   Exercise two roots and independent binding contexts in one program,
+   including past-state recurrence, and verify that a state from a foreign
+   program or incompatible context receives TL's typed refusal. The exhaustive
+   short-word oracle matrix is owned by FR-114 in `tl-mltl`.
+3. Qualify producer admission and row-plus-property product composition in
+   the FSL/QSL-5066 consumer against the shared C5 contract. Keep row reads,
+   product identity, search, fairness scheduling, witness ownership and
+   evidence in that layer. This bridge test does not duplicate those checks.
+4. Build an outside consumer with default features and confirm an import of
+   `discrete::TemporalProgram` fails to compile. Build an outside consumer with
+   `automata` and confirm the same import succeeds. In both modes, verify the
+   existing execution operations retain exact TL type identities and
+   dependency resolution retains one TL package identity without a solver,
+   runtime, reverse dependency or assessment dependency.
 
 ## Expected Results
 
-The bound TL machine agrees with direct evaluation and independent small-product
-enumeration. First rejection, profile refusals and typed resource stops
-are preserved. Independent checks reject all acceptance and successor
-mutations. Distinct owners and captures remain distinct even when their
-immutable structure is shared. Each consumer preserves canonical
-evidence and independent replay, with machine and product measurements
-reported separately. The candidate routes demonstrate actual TL program
-consumption. Feature isolation holds. A timeout, fallback or
-weaker result supplies no parity evidence.
+The bridge exposes the general TL machine without host reads, preserves its
+ordered transition and mark stream, and keeps the default surface isolated.
+FR-114 supplies the independent temporal oracle; the C5 adapter supplies
+independent product enumeration. The bridge contains no family-specific
+residual machine or product semantics.

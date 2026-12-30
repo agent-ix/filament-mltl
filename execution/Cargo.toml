@@ -13,9 +13,11 @@ workspace = true
 
 [features]
 default = []
+automata = []
 infinite-trace = ["tl-mltl/infinite-trace"]
 
 [dependencies]
+ix-trace-rs.workspace = true
 tl-mltl.workspace = true
 tl-syntax.workspace = true
 

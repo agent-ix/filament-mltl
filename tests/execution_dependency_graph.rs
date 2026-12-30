@@ -58,12 +58,23 @@ fn infinite_trace_selected(tree: &str) -> bool {
         })
 }
 
+fn automata_selected(tree: &str) -> bool {
+    tree.lines()
+        .filter_map(|line| line.split_once('|'))
+        .any(|(description, features)| {
+            description.split_whitespace().next() == Some("filament-mltl-execution")
+                && features.split(',').any(|feature| feature == "automata")
+        })
+}
+
 #[trace("FR-006-AC-2", "FR-006-AC-4", "FR-006-AC-7")]
 #[test]
 fn isolated_execution_includes_only_one_tl_cohort_and_no_assessment() {
-    for (features, infinite) in [
-        (&[][..], false),
-        (&["--features", "infinite-trace"][..], true),
+    for (features, automata, infinite) in [
+        (&[][..], false, false),
+        (&["--features", "infinite-trace"][..], false, true),
+        (&["--features", "automata"][..], true, false),
+        (&["--features", "automata,infinite-trace"][..], true, true),
     ] {
         let mut selection = vec!["-p", "filament-mltl-execution"];
         selection.extend_from_slice(features);
@@ -80,6 +91,7 @@ fn isolated_execution_includes_only_one_tl_cohort_and_no_assessment() {
             );
         }
         assert_eq!(infinite_trace_selected(&tree), infinite);
+        assert_eq!(automata_selected(&tree), automata);
     }
 }
 
