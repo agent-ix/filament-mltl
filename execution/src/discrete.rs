@@ -51,6 +51,19 @@ impl<'plan, 'graph> PreparedProperty<'plan, 'graph> {
     pub fn key(self) -> PreparedPropertyKey {
         self.0.key()
     }
+
+    /// Returns the caller-owned formula identity.
+    pub fn formula_identity(self) -> tl_syntax::formula::discrete::PreparedFormulaIdentity {
+        self.0.formula_identity()
+    }
+
+    /// Returns the source subformula identity at an occurrence row.
+    pub fn subformula(
+        self,
+        occurrence: u64,
+    ) -> Option<tl_syntax::formula::discrete::PreparedSubformulaIdentity> {
+        self.0.subformula(occurrence)
+    }
 }
 
 /// Binding-local carried execution state over an opaque property handle.
