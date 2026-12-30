@@ -36,24 +36,23 @@ separate unary selector path.
 
 - The original registry-scoped `PreparedProperty`, including its checked
   profile, root, ordered occurrences, atom equivalence and typed extent.
-- The TL machine description and the original prepared property to which
-  that description belongs.
-- An eligible machine class and binding with its original activation,
-  positional or counted distance mode and end mode. Dynamic predicate and capture values belong to
-  the host's bound use.
-- An ordered valuation of the current position and the original count
-  marker for each advance. Origin, cutoff, closure and loop-closing edges
-  are explicit inputs.
+- The immutable compiled `TemporalProgram` and TL-owned
+  `TemporalBindingContext`, containing origin, extent, cutoff, activation
+  context and temporal distance mode. Binding/capture identity remains with
+  the product consumer.
+- A complete TL `TemporalObservation` for one position, including progress,
+  count marker, activity, ordered atom cells, and explicit closure or loop
+  edge semantics. It carries no FSL model-row or product identity.
 - Caller-owned work, cancellation and fallible storage limits.
 
 ## Outputs
 
-- The immutable TL machine description and its structural view from `compile`, and
-  distinct bound machine state from `initial`.
-- Deterministically ordered `successors` with typed structural state views
-  and transition marks under one machine owner.
-- `acceptance` with the original notion of first rejecting prefix for
-  safety, or ordered generalized Büchi membership for liveness.
+- An immutable compiled `TemporalProgram` with distinct semantic state
+  values for each binding.
+- Ordered zero-or-more initial states and successor states with deterministic
+  transition marks, produced by `initial` and `advance` respectively.
+- `acceptance` obligations and marks for safety and generalized Büchi
+  consumers; TL does not search products, schedule fairness, or own witnesses.
 - The original typed refusal or host stop when the proposed work cannot be
   completed.
 
@@ -61,16 +60,13 @@ separate unary selector path.
 
 ### Ownership and order
 
-The bridge SHALL obtain compilation from TL once for eligible bound uses
-with the same admitted machine semantics. Before binding or executing,
-the bridge SHALL check the original property, its owner and the supported
-class through the TL interface. A foreign machine or unsupported class
-SHALL retain its typed refusal before any atom read or state publication.
-Each use SHALL retain its own state, activation, position, residual
-obligations, past memory, and numbering. Immutable structure may be
-shared. Distinct occurrences, bindings and captures SHALL preserve their
-original identities where they affect a read, a state, a witness or a
-settled outcome.
+The bridge SHALL compile once per original property and share immutable
+structure across compatible bindings. Each binding SHALL retain its own
+temporal state, activation, position, residual obligations and past memory.
+TL initial and advance operations SHALL emit zero or more states in semantic
+order with deterministic marks and typed refusal before publication. Distinct
+occurrences, bindings and captures SHALL preserve their original identities
+where they affect a read, a state, a witness or a settled outcome.
 
 TL SHALL derive signed occurrences and the ordered semantic successors
 and property marks. The bridge SHALL preserve that order and expose TL's
