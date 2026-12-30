@@ -1,5 +1,3 @@
-#[cfg(feature = "automata")]
-use filament_mltl_execution::discrete::ResidualInstruction;
 use filament_mltl_execution::discrete::{
     AdvanceInput, AdvanceResult, AtomCell, ExecutionBindingIdentity, ExecutionError, ExecutionHost,
     ExecutionLimits, ExecutionRegistryIdentity, ExecutionState, ExecutionStream, ExecutionUsage,
@@ -17,6 +15,8 @@ use filament_mltl_execution::property_machine::{
     self, ActivationMode, BindingClass, SelectionError,
 };
 use ix_trace_rs::trace;
+#[cfg(feature = "automata")]
+use tl_mltl::discrete::ResidualInstruction;
 
 struct Host {
     cancelled: bool,

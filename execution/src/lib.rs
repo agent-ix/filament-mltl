@@ -6,15 +6,16 @@
 #![warn(missing_docs)]
 
 /// Prepared properties, binding-local carried state, and host operations.
-pub use tl_mltl::discrete;
+pub mod discrete;
 /// Original graph and occurrence identities for preparing a discrete property.
 pub use tl_syntax::formula::discrete as graph;
 
 /// Typed bridge selection for the currently admitted discrete property-machine fragment.
 #[cfg(feature = "automata")]
 pub mod property_machine {
-    use crate::discrete::{DistanceMode, PreparedProperty, ResidualProgram};
+    use crate::discrete::{DistanceMode, PreparedProperty};
     use ix_trace_rs::implements;
+    use tl_mltl::discrete::ResidualProgram;
 
     /// A property that the current TL residual machine does not admit.
     #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -56,6 +57,7 @@ pub mod property_machine {
             return Err(SelectionError::UnsupportedClass);
         }
         property
+            .inner
             .residual_program()
             .ok_or(SelectionError::UnsupportedClass)
     }
