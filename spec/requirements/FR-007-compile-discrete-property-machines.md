@@ -9,7 +9,7 @@ relationships:
     type: depends_on
   - target: ix://agent-ix/tl-mltl/FR-043
     type: depends_on
-  - target: ix://agent-ix/tl-mltl/FR-045
+  - target: ix://agent-ix/tl-mltl/FR-114
     type: depends_on
 ---
 # FR-007: Compile and advance discrete property machines
@@ -17,19 +17,17 @@ relationships:
 ## Description
 
 Where the `automata` feature is selected, `filament-mltl` SHALL bind the
-admitted discrete prepared property to Apache TL's public versioned
-executable transition program. TL SHALL supply temporal instruction
-semantics, interpretation and executable lowering for supported backends.
-The bridge SHALL use those operations for temporal transitions and
-property acceptance. The caller retains model transitions, product search,
-evidence and verdict settlement.
+admitted discrete prepared property to Apache TL's property-machine
+interface. The bridge SHALL use TL operations for the supported classes'
+temporal transitions and property acceptance. The caller retains model
+transitions, product search, evidence and verdict settlement.
 
 ## Inputs
 
 - The original registry-scoped `PreparedProperty`, including its checked
   profile, root, ordered occurrences, atom equivalence and typed extent.
-- The supported TL program version, program identity and the original
-  prepared property to which the program is bound.
+- The TL machine description and the original prepared property to which
+  that description belongs.
 - An eligible machine class and binding with its original activation,
   positional or counted distance mode and end mode. Dynamic predicate and capture values belong to
   the host's bound use.
@@ -40,7 +38,7 @@ evidence and verdict settlement.
 
 ## Outputs
 
-- The immutable TL program and its structural view from `compile`, and
+- The immutable TL machine description and its structural view from `compile`, and
   distinct bound machine state from `initial`.
 - Deterministically ordered `successors` with typed structural state views
   and transition marks under one machine owner.
@@ -55,8 +53,8 @@ evidence and verdict settlement.
 
 The bridge SHALL obtain compilation from TL once for eligible bound uses
 with the same admitted machine semantics. Before binding or executing,
-the bridge SHALL check the original property, its owner and the program
-version through the TL interface. A foreign program or unsupported version
+the bridge SHALL check the original property, its owner and the supported
+class through the TL interface. A foreign machine or unsupported class
 SHALL retain its typed refusal before any atom read or state publication.
 Each use SHALL retain its own state, activation, position, residual
 obligations, past memory, and numbering. Immutable structure may be
@@ -79,13 +77,13 @@ materialization order SHALL leave structural state identity unchanged.
 The equations and transition rules below constrain observable behavior
 through the bridge. TL owns their execution, including ordered atom reads,
 clock and state operations, obligations, property marks and keyed unknowns.
-Bridge bindings carry the original identities and host inputs to that
-program. Generated consumers use the same TL authority.
+Bridge bindings carry the original identities and host inputs to those
+operations. Generated consumers use the same TL authority.
 
 Let a position be a visit in the admitted sequence. In positional mode,
 distance increments on every adjacent visit. In counted mode, distance
 advances by each edge's original count bit. Both modes include the closing
-edge when traversing a loop. The TL program SHALL read every required
+edge when traversing a loop. The TL machine SHALL read every required
 position, including when its distance is unchanged. At a closed synthetic
 position its atom is false and no host predicate is invoked. An open end or
 history cutoff gains no false cells. For guarded `on each` in any checked
@@ -137,7 +135,7 @@ ceiling. Guard expansion and combination SHALL remain subject to the
 caller's bounds. An inactive alternative SHALL contribute no successor.
 Overlapping active guards SHALL contribute every distinct valid
 continuation and mark combination in stable order. Sharing requires the
-same typed continuation, marks and relevant source and accounting facts.
+same typed continuation, marks and relevant source facts.
 
 For an existential future obligation, once the lower distance is reached,
 offer immediate satisfaction by the right operand or carry subject to its
@@ -232,18 +230,19 @@ successors.
 
 | ID | Criteria | Verification |
 | --- | --- | --- |
-| FR-007-AC-1 | One original admitted property yields one TL program for two compatible bindings with different captures and values. Each advances through that program with its original state views, occurrences and acceptance. A separately admitted equal-property program, foreign state handle or unsupported program version produces the original typed refusal before a host read or state publication. | Test |
+| FR-007-AC-1 | One original admitted property yields one TL machine description for two compatible bindings with different captures and values. Each binding advances with its original state views, occurrences and acceptance. A separately admitted equal-property machine, foreign state handle or unsupported class produces the original typed refusal before a host read or state publication. | Test |
 | FR-007-AC-2 | The checked class selects its prescribed safety, bounded or negated liveness machine. Languages and shortest rejecting prefixes agree with independent direct equations. The incompatible-profile refusals, activation-before-atom diagnostics, terminal activation boundary and 64-atom limit remain exact. | Test |
 | FR-007-AC-3 | Stable ordered successors and acceptance equal the independent small-product enumeration. Guarded and unguarded TP-4 `on each` derive active-state-only membership at canonical index 0, and remaining sets retain signed occurrence identity and evidence order. Changed membership, reordered sets and omitted or extra successors are detected. | Test |
-| FR-007-AC-4 | With each applicable bound below, at and above exact fit, and cancellation at a named visit, the first stop, typed fields, committed usage and visible prefix equal the original route. | Test |
-| FR-007-AC-5 | The model, protocol, refinement, hyper, statistical and probability client controls agree with the original route on result, first witness, canonical evidence bytes and independent replay. Each candidate route's qualification identifies actual TL program consumption. Reports distinguish construction time and size, model states, product states and checking cost. Any new duplicate model expansion per property binding requires a semantic reason and a measured disposition. | Test |
+| FR-007-AC-4 | For the candidate route, exercise each applicable bound below, at and above exact fit, and inject cancellation. A refused or interrupted insertion retains its typed cause and committed state, publishes no new transition or mark, and never appears as a verdict. | Test |
+| FR-007-AC-5 | The model, protocol, refinement, hyper, statistical and probability client controls agree with the original route on result, first witness, canonical evidence bytes and independent replay. Each candidate route's qualification identifies actual use of TL property transitions. Reports distinguish construction time and size, model states, product states and checking cost. Any new duplicate model expansion per property binding requires a semantic reason and a measured disposition. | Test |
 | FR-007-AC-6 | An outside consumer verifies default, automata-only, progression-only and combined isolation, with upstream infinite-trace independently selectable. The dependency graph retains one package identity per TL crate and no implicit solver, runtime, reverse dependency or assessment dependency in an execution-only build. | Test |
 
 ## Dependencies
 
 [ADR-003](../decisions/ADR-003-keep-discrete-property-machines-in-the-agpl-bridge.md)
-records placement. [TL FR-045](ix://agent-ix/tl-mltl/FR-045) specifies the
-versioned program and executable lowering under TL-459, extending
-[TL FR-043](ix://agent-ix/tl-mltl/FR-043). Adoption evidence and production
+records placement. [TL FR-114](ix://agent-ix/tl-mltl/FR-114) specifies the
+first supported fragment on [TL FR-043](ix://agent-ix/tl-mltl/FR-043).
+The remaining classes require upstream support and their own semantic
+qualification before a bridge consumer can select them. Adoption evidence and production
 route enforcement belong to QSL-5066. The matched qualification is
 [TC-001](../test-cases/TC-001-qualify-discrete-property-machines.md).

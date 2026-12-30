@@ -10,12 +10,13 @@ relationships:
 
 ## Description
 
-Compare the bridge binding of the TL program against independent profile
+Compare the bridge binding of the TL property machine against independent profile
 equations, then compare the complete host product against independent
 enumeration before any consumer switches. The independent check uses the
 original checked subjects as its authority.
-[TL FR-045](ix://agent-ix/tl-mltl/FR-045) specifies the versioned program.
-Its implementation and standalone qualification remain pending.
+[TL FR-114](ix://agent-ix/tl-mltl/FR-114) specifies the first supported
+fragment. The broader controls here apply when TL and bridge admission
+support their respective classes.
 
 ## Test Procedure
 
@@ -31,9 +32,11 @@ Its implementation and standalone qualification remain pending.
    class is offered under an incompatible profile. Use 63, 64 and 65 atoms,
    plus the admitted endpoint widths and overflow. A reference mutation that
    clips the origin or starts an until guard before its lower bound must
-   fail. Run the positional/count discriminator in
-   [TL TC-220](ix://agent-ix/tl-mltl/TC-220) through the bridge with each
-   original mode and preserve the respective decisive result.
+   fail. On an origin-bound `F[1,1] p` use three visits with (p) false, true,
+   false and edge count markers zero then one. Positional distance selects
+   the middle visit and succeeds. Once counted mode is admitted, its distance
+   one selects the last visit and concludes false when that window closes.
+   Test both original modes and retain their respective decisive results.
 2. Enumerate complete independent small model and protocol products,
    combining original model states, property states and binding identities.
    Include distinct disjuncts, inactive guards, overlapping guards,
@@ -71,13 +74,13 @@ Its implementation and standalone qualification remain pending.
    In the infinite terminal-stutter case follow the waiting branch and
    observe an eligible active successor when the real last state's
    condition reads true at a stutter position.
-3. Bind one original prepared property and its TL program to two
+3. Bind one original prepared property and its TL machine to two
    independently admitted use contexts.
    Supply different captures with equal Boolean prefixes, different
    activation positions and distinct original product identities. Exercise
-   repeated lookup and disjoint local numbering. Substitute a program
+   repeated lookup and disjoint local numbering. Substitute a machine
    compiled from a separately admitted, structurally equal property, a
-   foreign state handle and an unsupported program version in separate
+   foreign state handle and an unsupported selector in separate
    attempts. Check the typed refusals and observe zero host reads and
    state publications for those attempts.
    Run each applicable limit just below, at and above exact fit. Inject
@@ -96,13 +99,13 @@ Its implementation and standalone qualification remain pending.
    controls. Compare ordered results, first witness, canonical evidence bytes
    and independent replay with the existing route. Preserve all replay
    premises, including product coverage and actual fair recurrence. Obtain
-   the QSL-5066 positive consumed-program receipt for each candidate route,
-   including its TL program identity and version and the consumed
-   instructions. Disable the TL provider and require the route's
+   QSL-5066 qualification for actual use of the TL property transitions.
+   Disable the TL provider and require the route's
    disconnected-provider control to fail without publishing a replacement
    result. On both
-   the existing and candidate routes, use the same admitted subjects,
-   bindings and caller budgets. Record paired machine construction size and
+   the existing and candidate routes, use the same admitted subjects and
+   bindings. Exercise each route's own real capacity limits separately.
+   Record paired machine construction size and
    time separately from model size, combined product size and checking
    cost. Count model expansions across bindings as a separate field. Record
    all paired fields for the fair return ring fixture. Any newly duplicated
@@ -118,11 +121,12 @@ Its implementation and standalone qualification remain pending.
 ## Expected Results
 
 The bound TL machine agrees with direct evaluation and independent small-product
-enumeration. First rejection, profile refusals and typed resource stops
-are preserved. Independent checks reject all acceptance and successor
+enumeration. First rejection and profile refusals agree. Resource stops
+retain their route-local typed causes without producing a verdict.
+Independent checks reject all acceptance and successor
 mutations. Distinct owners and captures remain distinct even when their
 immutable structure is shared. Each consumer preserves canonical
 evidence and independent replay, with machine and product measurements
-reported separately. The candidate routes demonstrate actual TL program
-consumption. Feature isolation holds. A timeout, fallback or
+reported separately. The candidate routes demonstrate actual TL property
+transitions. Feature isolation holds. A timeout, fallback or
 weaker result supplies no parity evidence.
