@@ -119,6 +119,49 @@ fn one_prepared_property_advances_and_retries_independent_bindings() {
     let mut left = ExecutionState::new(property, left_binding, stream, limits, &mut host).unwrap();
     let mut right =
         ExecutionState::new(property, right_binding, stream, limits, &mut host).unwrap();
+    let foreign_plan = PreparedPlan::prepare(
+        DiscreteGraphInput {
+            edition: DISCRETE_GRAPH_V1,
+            profile: "mltl.closed-trace/v1",
+            extent,
+            root: 0,
+            prepared_formula: formula,
+            nodes: &nodes,
+            atom_slots: &atom_slots,
+        },
+        ExecutionRegistryIdentity::new(10),
+        PreparationLimits {
+            graph: DiscreteGraphLimits {
+                max_nodes: 1,
+                max_atom_slots: 1,
+                max_work: 64,
+            },
+            max_work: 64,
+            max_plan_bytes: 4096,
+        },
+        &mut host,
+    )
+    .unwrap();
+    let reads_before_foreign_use = host.reads;
+    assert_eq!(
+        left.advance(
+            foreign_plan.property(),
+            AdvanceInput {
+                cursor: 0,
+                position: 0,
+                progressed: true,
+                counted_edge: true,
+                active: true,
+                #[cfg(feature = "infinite-trace")]
+                closes_loop: false,
+                #[cfg(feature = "infinite-trace")]
+                loop_start: None,
+            },
+            &mut host
+        ),
+        Err(ExecutionError::PropertyMismatch)
+    );
+    assert_eq!(host.reads, reads_before_foreign_use);
     let first = AdvanceInput {
         cursor: 0,
         position: 0,

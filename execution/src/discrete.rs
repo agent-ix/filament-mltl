@@ -31,6 +31,17 @@ impl<'a> PreparedPlan<'a> {
         upstream::PreparedPlan::prepare(input, registry, limits, host).map(Self)
     }
 
+    /// Prepares the property root together with additional roots.
+    pub fn prepare_with_roots<H: ExecutionHost>(
+        input: tl_syntax::formula::discrete::DiscreteGraphInput<'a>,
+        registry: ExecutionRegistryIdentity,
+        roots: &[u64],
+        limits: PreparationLimits,
+        host: &mut H,
+    ) -> Result<Self, PlanPreparationError<H::Payload>> {
+        upstream::PreparedPlan::prepare_with_roots(input, registry, roots, limits, host).map(Self)
+    }
+
     /// Returns the identity-bearing bridge property handle.
     pub fn property(&self) -> PreparedProperty<'_, 'a> {
         PreparedProperty(self.0.property())
@@ -39,6 +50,16 @@ impl<'a> PreparedPlan<'a> {
     /// Returns the prepared plan summary.
     pub fn summary(&self) -> PreparedPlanSummary {
         self.0.summary()
+    }
+
+    /// Returns the validated source graph view.
+    pub fn graph(&self) -> tl_syntax::formula::discrete::DiscreteGraphView<'a> {
+        self.0.graph()
+    }
+
+    /// Returns atom slots in deterministic read order.
+    pub fn atom_read_order(&self) -> &[u64] {
+        self.0.atom_read_order()
     }
 }
 
@@ -92,9 +113,23 @@ impl<'plan, 'graph> ExecutionState<'plan, 'graph> {
         self.0.advance(property.0, input, host)
     }
 
+    /// Advances one position reversibly and returns its undo handle.
+    pub fn advance_reversible<H: ExecutionHost>(
+        &mut self,
+        property: PreparedProperty<'plan, 'graph>,
+        input: AdvanceInput,
+        host: &mut H,
+    ) -> Result<(AdvanceResult, Option<ExecutionUndo>), ExecutionError<H::Payload>> {
+        self.0.advance_reversible(property.0, input, host)
+    }
+
     /// Returns this state's binding identity.
     pub fn binding(&self) -> ExecutionBindingIdentity {
         self.0.binding()
+    }
+    /// Returns this binding's stream shape.
+    pub fn stream(&self) -> ExecutionStream {
+        self.0.stream()
     }
     /// Returns this state's property key.
     pub fn property_key(&self) -> PreparedPropertyKey {
@@ -108,9 +143,17 @@ impl<'plan, 'graph> ExecutionState<'plan, 'graph> {
     pub fn carried_len(&self) -> usize {
         self.0.carried_len()
     }
+    /// Returns retained position metadata.
+    pub fn carried_position(&self, offset: usize) -> Option<CarriedPosition> {
+        self.0.carried_position(offset)
+    }
     /// Returns a retained atom cell by read-order index.
     pub fn cell_by_read_order(&self, position: u64, slot: u64) -> Option<AtomCell> {
         self.0.cell_by_read_order(position, slot)
+    }
+    /// Returns the retained atom-cell identity.
+    pub fn cell_key_by_read_order(&self, position: u64, read_order: u64) -> Option<AtomCellKey> {
+        self.0.cell_key_by_read_order(position, read_order)
     }
     /// Adds exact host-reported usage.
     pub fn record_usage(&mut self, delta: ExecutionUsageDelta) -> Result<(), UsageError> {
