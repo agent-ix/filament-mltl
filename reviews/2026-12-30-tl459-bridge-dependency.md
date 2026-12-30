@@ -26,11 +26,10 @@ The bridge re-exports these identities and does not implement another machine.
 The bridge references those items in `execution/src/discrete.rs`,
 `execution/src/lib.rs`, and `execution/tests/prepared_property.rs`. Focused
 bridge tests passed through central Linux ix-build on the selected revision:
-`prepared_property` (2 passed) and `execution_type_identity` (1 passed),
-request `ccd01757ed37944680bb26062b7034e4:r7184`; the execution and assessment
-cohort tests passed (3 passed), request
-`96ee786c91ffdc39b3e496eefd0397aa:r4255`; and the execution crate's all-target
-automata compile check passed, request `ccd01757ed37944680bb26062b7034e4:r7185`.
+`prepared_property` (3 passed), `execution_type_identity` (1 passed), and the
+execution/assessment cohort tests (3 passed), request
+`ccd01757ed37944680bb26062b7034e4:r7193`. The default-feature negative import
+doctest passed, request `96ee786c91ffdc39b3e496eefd0397aa:r4261`.
 The exhaustive temporal-equation tests remain owned by TL FR-114.
 
 ## Review status

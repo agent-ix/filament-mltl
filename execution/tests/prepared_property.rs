@@ -221,7 +221,7 @@ fn infinite_trace_selection_exposes_the_upstream_provider() {
 #[trace("FR-007-AC-1")]
 #[test]
 fn bridge_compiles_general_tl_temporal_program_without_host_reads() {
-    let _: property_machine::TemporalProgram;
+    let _: filament_mltl_execution::discrete::TemporalProgram;
     let atom_slots = [DiscreteAtomSlot::new(AtomSlotIdentity::new(5))];
     let extent = DiscreteExtent::Open { origin: 0 };
     let nodes = [
