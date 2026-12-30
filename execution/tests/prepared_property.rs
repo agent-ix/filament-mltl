@@ -13,7 +13,9 @@ use filament_mltl_execution::graph::{
 #[cfg(feature = "automata")]
 use filament_mltl_execution::graph::{DiscreteInterval, DiscreteProfile};
 #[cfg(feature = "automata")]
-use filament_mltl_execution::property_machine::{self, SelectionError};
+use filament_mltl_execution::property_machine::{
+    self, ActivationMode, BindingClass, SelectionError,
+};
 use ix_trace_rs::trace;
 
 struct Host {
@@ -229,7 +231,11 @@ fn bridge_selects_only_tl_admitted_residual_properties() {
     )
     .unwrap();
     let property = plan.property();
-    let program = property_machine::select(property).unwrap();
+    let positional_origin = BindingClass {
+        distance: filament_mltl_execution::discrete::DistanceMode::Position,
+        activation: ActivationMode::Origin,
+    };
+    let program = property_machine::select(property, positional_origin).unwrap();
 
     assert_eq!(program.property_key(), property.key());
     assert_eq!(
@@ -286,8 +292,98 @@ fn bridge_selects_only_tl_admitted_residual_properties() {
     .unwrap();
 
     assert!(matches!(
-        property_machine::select(unsupported_plan.property()),
+        property_machine::select(unsupported_plan.property(), positional_origin),
         Err(SelectionError::UnsupportedClass)
     ));
+
+    assert!(matches!(
+        property_machine::select(
+            property,
+            BindingClass {
+                distance: filament_mltl_execution::discrete::DistanceMode::Counted,
+                activation: ActivationMode::Origin,
+            }
+        ),
+        Err(SelectionError::UnsupportedClass)
+    ));
+    assert!(matches!(
+        property_machine::select(
+            property,
+            BindingClass {
+                distance: filament_mltl_execution::discrete::DistanceMode::Position,
+                activation: ActivationMode::Each,
+            }
+        ),
+        Err(SelectionError::UnsupportedClass)
+    ));
+    assert_eq!(host.reads, 0);
+}
+
+#[cfg(all(feature = "automata", feature = "infinite-trace"))]
+#[trace("FR-007-AC-1")]
+#[test]
+fn bridge_selects_admitted_open_safety_property() {
+    let atom_slots = [DiscreteAtomSlot::new(AtomSlotIdentity::new(5))];
+    let nodes = [
+        DiscreteNode {
+            occurrence_index: 0,
+            subformula: PreparedSubformulaIdentity::new(30),
+            kind: DiscreteNodeKind::Atom { slot: 0 },
+        },
+        DiscreteNode {
+            occurrence_index: 1,
+            subformula: PreparedSubformulaIdentity::new(31),
+            kind: DiscreteNodeKind::Globally {
+                interval: DiscreteInterval {
+                    start: 0,
+                    end: None,
+                },
+                operand: 0,
+            },
+        },
+    ];
+    let mut host = Host {
+        cancelled: false,
+        value: true,
+        reads: 0,
+    };
+    let plan = PreparedPlan::prepare(
+        DiscreteGraphInput {
+            edition: DISCRETE_GRAPH_V1,
+            profile: DiscreteProfile::InfiniteTraceV1.as_str(),
+            extent: DiscreteExtent::Open { origin: 0 },
+            root: 1,
+            prepared_formula: PreparedFormulaIdentity::new(31),
+            nodes: &nodes,
+            atom_slots: &atom_slots,
+        },
+        ExecutionRegistryIdentity::new(30),
+        PreparationLimits {
+            graph: DiscreteGraphLimits {
+                max_nodes: 2,
+                max_atom_slots: 1,
+                max_work: 64,
+            },
+            max_work: 64,
+            max_plan_bytes: 4096,
+        },
+        &mut host,
+    )
+    .unwrap();
+
+    let program = property_machine::select(
+        plan.property(),
+        BindingClass {
+            distance: filament_mltl_execution::discrete::DistanceMode::Position,
+            activation: ActivationMode::Origin,
+        },
+    )
+    .unwrap();
+    assert_eq!(
+        program.instruction(),
+        ResidualInstruction::ForAllOpenPositions {
+            atom: AtomSlotIdentity::new(5)
+        }
+    );
     assert_eq!(host.reads, 0);
 }
