@@ -16,6 +16,10 @@ fn mixed_consumer_uses_the_same_upstream_tl_types() {
         TypeId::of::<tl::ExecutionState<'static, 'static>>()
     );
     assert_eq!(
+        TypeId::of::<discrete::PreparedPlan<'static>>(),
+        TypeId::of::<tl::PreparedPlan<'static>>()
+    );
+    assert_eq!(
         TypeId::of::<graph::DiscreteGraphInput<'static>>(),
         TypeId::of::<syntax::formula::discrete::DiscreteGraphInput<'static>>()
     );

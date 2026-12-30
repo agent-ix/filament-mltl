@@ -251,7 +251,7 @@ fn bridge_compiles_general_tl_temporal_program_without_host_reads() {
         value: true,
         reads: 0,
     };
-    let plan = PreparedPlan::prepare(
+    let plan = PreparedPlan::prepare_with_roots(
         DiscreteGraphInput {
             edition: DISCRETE_GRAPH_V1,
             profile: DiscreteProfile::OnlinePrefixV1.as_str(),
@@ -262,6 +262,7 @@ fn bridge_compiles_general_tl_temporal_program_without_host_reads() {
             atom_slots: &atom_slots,
         },
         ExecutionRegistryIdentity::new(20),
+        &[0],
         PreparationLimits {
             graph: DiscreteGraphLimits {
                 max_nodes: 3,
@@ -299,7 +300,8 @@ fn bridge_compiles_general_tl_temporal_program_without_host_reads() {
         max_past_positions: 4,
     };
     let initial = program
-        .initial(
+        .initial_with_root(
+            0,
             binding,
             property_machine::TemporalObservation {
                 position: 0,
@@ -313,6 +315,27 @@ fn bridge_compiles_general_tl_temporal_program_without_host_reads() {
         )
         .unwrap();
     assert_eq!(initial.len(), 1);
+    let independent_binding = property_machine::TemporalBindingContext {
+        activation: property_machine::TemporalActivationMode::Each,
+        ..binding
+    };
+    let independent = program
+        .initial_with_root(
+            0,
+            independent_binding,
+            property_machine::TemporalObservation {
+                position: 0,
+                progressed: true,
+                counted_edge: false,
+                active: true,
+                closure: property_machine::TemporalClosure::Open,
+                atoms: &[AtomCell::Known(false)],
+            },
+            temporal_limits,
+        )
+        .unwrap();
+    assert_ne!(initial[0].state, independent[0].state);
+    let independent_state = independent[0].state.clone();
     let next_observation = property_machine::TemporalObservation {
         position: 1,
         progressed: true,
@@ -331,4 +354,175 @@ fn bridge_compiles_general_tl_temporal_program_without_host_reads() {
             .advance(&initial[0].state, next_observation, temporal_limits)
             .unwrap()
     );
+    assert_eq!(independent[0].state, independent_state);
+
+    let negative = program
+        .initial_with_root(
+            1,
+            binding,
+            property_machine::TemporalObservation {
+                position: 0,
+                progressed: true,
+                counted_edge: false,
+                active: true,
+                closure: property_machine::TemporalClosure::Open,
+                atoms: &[AtomCell::Known(false)],
+            },
+            temporal_limits,
+        )
+        .unwrap();
+    assert_ne!(initial[0].state, negative[0].state);
+
+    let foreign_plan = PreparedPlan::prepare(
+        DiscreteGraphInput {
+            edition: DISCRETE_GRAPH_V1,
+            profile: DiscreteProfile::OnlinePrefixV1.as_str(),
+            extent,
+            root: 2,
+            prepared_formula: PreparedFormulaIdentity::new(21),
+            nodes: &nodes,
+            atom_slots: &atom_slots,
+        },
+        ExecutionRegistryIdentity::new(21),
+        PreparationLimits {
+            graph: DiscreteGraphLimits {
+                max_nodes: 3,
+                max_atom_slots: 1,
+                max_work: 64,
+            },
+            max_work: 64,
+            max_plan_bytes: 4096,
+        },
+        &mut host,
+    )
+    .unwrap();
+    let foreign_program = property_machine::compile(foreign_plan.property()).unwrap();
+    let foreign_state = foreign_program
+        .initial(
+            binding,
+            property_machine::TemporalObservation {
+                position: 0,
+                progressed: true,
+                counted_edge: false,
+                active: true,
+                closure: property_machine::TemporalClosure::Open,
+                atoms: &[AtomCell::Known(true)],
+            },
+            temporal_limits,
+        )
+        .unwrap();
+    assert_eq!(
+        program.advance(&foreign_state[0].state, next_observation, temporal_limits),
+        Err(property_machine::TemporalError::PropertyMismatch)
+    );
+    let incompatible_context = property_machine::TemporalBindingContext {
+        stream: filament_mltl_execution::discrete::ExecutionStream {
+            extent: DiscreteExtent::Closed { last: 1 },
+            origin: 0,
+            cutoff: None,
+            active: true,
+        },
+        ..binding
+    };
+    assert_eq!(
+        program.initial(
+            incompatible_context,
+            property_machine::TemporalObservation {
+                position: 0,
+                progressed: true,
+                counted_edge: false,
+                active: true,
+                closure: property_machine::TemporalClosure::Open,
+                atoms: &[AtomCell::Known(true)],
+            },
+            temporal_limits,
+        ),
+        Err(property_machine::TemporalError::StreamExtentMismatch)
+    );
+
+    let past_nodes = [
+        DiscreteNode {
+            occurrence_index: 0,
+            subformula: PreparedSubformulaIdentity::new(30),
+            kind: DiscreteNodeKind::Atom { slot: 0 },
+        },
+        DiscreteNode {
+            occurrence_index: 1,
+            subformula: PreparedSubformulaIdentity::new(31),
+            kind: DiscreteNodeKind::Once {
+                interval: DiscreteInterval {
+                    start: 0,
+                    end: Some(1),
+                },
+                operand: 0,
+            },
+        },
+    ];
+    let past_plan = PreparedPlan::prepare(
+        DiscreteGraphInput {
+            edition: DISCRETE_GRAPH_V1,
+            profile: DiscreteProfile::OnlinePrefixV1.as_str(),
+            extent,
+            root: 1,
+            prepared_formula: PreparedFormulaIdentity::new(30),
+            nodes: &past_nodes,
+            atom_slots: &atom_slots,
+        },
+        ExecutionRegistryIdentity::new(30),
+        PreparationLimits {
+            graph: DiscreteGraphLimits {
+                max_nodes: 2,
+                max_atom_slots: 1,
+                max_work: 64,
+            },
+            max_work: 64,
+            max_plan_bytes: 4096,
+        },
+        &mut host,
+    )
+    .unwrap();
+    let past_program = property_machine::compile(past_plan.property()).unwrap();
+    let past_true = past_program
+        .initial(
+            binding,
+            property_machine::TemporalObservation {
+                position: 0,
+                progressed: true,
+                counted_edge: false,
+                active: true,
+                closure: property_machine::TemporalClosure::Open,
+                atoms: &[AtomCell::Known(true)],
+            },
+            temporal_limits,
+        )
+        .unwrap();
+    let past_false = past_program
+        .initial(
+            binding,
+            property_machine::TemporalObservation {
+                position: 0,
+                progressed: true,
+                counted_edge: false,
+                active: true,
+                closure: property_machine::TemporalClosure::Open,
+                atoms: &[AtomCell::Known(false)],
+            },
+            temporal_limits,
+        )
+        .unwrap();
+    let past_next = property_machine::TemporalObservation {
+        position: 1,
+        progressed: true,
+        counted_edge: true,
+        active: false,
+        closure: property_machine::TemporalClosure::Open,
+        atoms: &[AtomCell::Known(true)],
+    };
+    let past_true_next = past_program
+        .advance(&past_true[0].state, past_next, temporal_limits)
+        .unwrap();
+    let past_false_next = past_program
+        .advance(&past_false[0].state, past_next, temporal_limits)
+        .unwrap();
+    assert_ne!(past_true_next[0].state, past_false_next[0].state);
 }

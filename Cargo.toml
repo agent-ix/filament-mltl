@@ -15,7 +15,7 @@ default-members = [".", "execution"]
 resolver = "2"
 
 [workspace.dependencies]
-tl-mltl = { version = "=0.4.2", git = "https://github.com/agent-ix/tl-mltl", rev = "123284de9f5f70596a279244f769c8199d0aff96", default-features = false }
+tl-mltl = { version = "=0.4.2", git = "https://github.com/agent-ix/tl-mltl", rev = "98edc8367165f9d04b15e6ee6b778c3157b01822", default-features = false }
 tl-syntax = { version = "=0.4.0", git = "https://github.com/agent-ix/tl-syntax.git", rev = "9e73795cf1b4b48c26a1b12078285ce504f750e1", default-features = false, features = ["alloc", "serde"] }
 ix-trace-rs = { version = "0.1.3", git = "https://github.com/agent-ix/ix-trace-rs", tag = "v0.1.3" }
 

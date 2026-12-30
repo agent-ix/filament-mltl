@@ -30,7 +30,7 @@ pub mod property_machine {
     pub fn compile(
         property: PreparedProperty<'_, '_>,
     ) -> Result<TemporalProgram, TemporalCompileError> {
-        TemporalProgram::compile(property.0)
+        TemporalProgram::compile(property)
     }
 }
 

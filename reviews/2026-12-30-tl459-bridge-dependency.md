@@ -1,0 +1,36 @@
+---
+id: SR-027
+title: "Dependency evidence for the TL-459 bridge qualification revision"
+type: SpecReview
+analysis: dependency
+scope: "Cargo.toml, Cargo.lock, execution/src/discrete.rs, execution/src/lib.rs, execution/tests/prepared_property.rs"
+review_set: subset
+---
+
+## Revision comparison
+
+The bridge base resolves `tl-mltl` 0.4.1 from `9531e270` (the base
+manifest's selected revision). Draft qualification selects `tl-mltl` 0.4.2
+from `98edc8367165f9d04b15e6ee6b778c3157b01822`. This pin is for draft
+qualification only; merging waits for the reviewed and released TL revision.
+
+The upstream comparison changes 106 paths. Relevant bridge-facing additions
+are in `src/discrete/temporal.rs`: `TemporalProgram`, `TemporalState`, and the
+temporal binding, observation, transition, acceptance, mark, and typed error
+types; general `initial`/`advance` operations; and root-specific initial and
+acceptance methods. `TemporalState::same_repeatable_identity` is also exposed
+for general past-free loop recurrence. Existing `PreparedPlan`,
+`PreparedProperty`, and `ExecutionState` remain the exact upstream identities.
+The bridge re-exports these identities and does not implement another machine.
+
+The bridge references those items in `execution/src/discrete.rs`,
+`execution/src/lib.rs`, and `execution/tests/prepared_property.rs`. The
+focused test qualifies multi-root compilation, independent binding states,
+foreign-state refusal, and the preserved execution/assessment dependency
+cohort. The exhaustive temporal-equation tests remain owned by TL FR-114.
+
+## Review status
+
+Focused bridge test evidence and independent review are pending. This record
+does not claim producer admission, C5 row/product composition, or product
+enumeration; those remain with the FSL/QSL-5066 consumer.

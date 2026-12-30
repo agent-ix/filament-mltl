@@ -16,21 +16,20 @@ relationships:
 
 ## Description
 
-Where the `automata` feature is selected, `filament-mltl` SHALL bind the
-admitted discrete prepared property to the shared C5 temporal product
-mechanism. TL SHALL supply temporal product state, ordered transition
-semantics and property acceptance through its owner surface; the bridge SHALL
-compose that state with the shared product row and preserve ordered initial
-and successor emission. The caller retains model transitions, product search,
-evidence and verdict settlement.
+Where the `automata` feature is selected, `filament-mltl` SHALL expose TL's
+general temporal machine through an exact-type re-export facade. The bridge
+preserves its existing evaluation, fairness, preparation, advance and resume
+surface and Rust type identities. It does not implement producer admission,
+read rows, or compose a C5 row with a temporal product. FSL/QSL-5066 owns
+producer admission, shared C5 row/product composition and ordered product
+emission; the caller retains model transitions, product search, evidence and
+verdict settlement.
 
-The bridge SHALL admit each property class, distance mode, activation mode,
-end mode and binding only when both TL and the shared C5 product contract
-define their complete state identity and transition behavior. A missing or
-unsupported admission SHALL return a typed refusal before host reads or
-publication. The equations and test vectors below define the semantic
-qualification set; they are examples for the general product mechanism, not a
-separate unary selector path.
+The bridge SHALL pass through TL's typed refusals and exact upstream API
+identities. Producer admission and its refusal-before-read guarantee belong to
+the FSL/QSL-5066 layer. The equations and test vectors below qualify TL's
+general machine through the bridge; they are examples for that mechanism, not
+a separate unary selector path.
 
 ## Inputs
 
@@ -60,12 +59,11 @@ separate unary selector path.
 
 ### Ownership and order
 
-The bridge SHALL compile one immutable TL program from the complete admitted
-prepared property. It SHALL share that program across compatible bindings and
-expose TL's semantic `initial` and `advance` operations behind the
-`automata` feature. Each call SHALL receive one complete TL binding context
-and observation. Each returned state belongs to one binding and activation
-lane; product and activation identity remain with the consumer.
+The bridge SHALL re-export exact TL types and operations. Under `automata`, it
+exposes TL's immutable `TemporalProgram` and semantic `initial` and `advance`
+operations. Each call receives one complete TL binding context and
+observation. Each returned state belongs to one semantic binding; product and
+activation identity remain with the consumer.
 
 TL SHALL return ordered zero-or-more semantic states and deterministic marks.
 The bridge SHALL preserve this order and expose the opaque TL state without
@@ -131,13 +129,12 @@ product run.
 
 ### Admission, bounds and host authority
 
-The bridge SHALL compile only an admitted prepared property. A missing or
-unsupported producer binding SHALL receive a typed refusal before host reads
-or state publication. The bridge SHALL pass through TL's typed position,
-closure, property/state, mark, work and memory refusals without translating
-them into rejection or incomplete successors. Caller-supplied limits govern
-every transition; refusal SHALL leave the previous semantic state usable and
-publish no partial transition.
+The bridge SHALL pass through TL's typed position, closure, property/state,
+mark, work and memory refusals without translating them into rejection or
+incomplete successors. Caller-supplied limits govern every transition;
+refusal leaves the previous semantic state usable and publishes no partial
+transition. Producer admission and refusal before host reads belong to the
+FSL/QSL-5066 layer.
 
 ## Acceptance Criteria
 

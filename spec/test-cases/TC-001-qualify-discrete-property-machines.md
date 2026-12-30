@@ -19,23 +19,19 @@ bridge connects those owners without retaining a family-specific machine.
 
 ## Test Procedure
 
-1. Compile Boolean and temporal prepared-property examples through the
-   `automata` feature. Include nested Boolean, future and past structure; check
-   that the result is TL's complete `TemporalProgram`, preserves the original
-   property key, and performs zero host reads. Confirm production bridge code
-   does not call or expose a residual selector.
-2. Construct separate TL binding contexts and observations through the public
-   facade. Check ordered states, marks and typed refusals against TL directly.
-   Include positional and counted distance, open/finite/loop closure, foreign
-   property/state rejection, and a refused transition that leaves the prior
-   state reusable. The exhaustive short-word oracle matrix is owned by FR-114
-   in `tl-mltl`.
-3. In the downstream C5 adapter, independently enumerate short row/property
-   products and compare ordered emissions, product identity and acceptance
-   evaluation with the TL transition stream. Keep model rows, product search,
-   fairness scheduling, witness ownership and evidence in the FSL consumer.
-   The bridge must not expose a product cursor or translate TL marks into
-   evidence indices.
+1. Build outside consumers that type-check the existing evaluation,
+   fairness, preparation, advance and resume operations against the exact TL
+   types. Confirm `automata` is the only new bridge surface and production
+   bridge code has no residual selector or nominal wrapper types.
+2. Compile a general Boolean/temporal property through the `automata` facade.
+   Exercise two roots and independent binding contexts in one program,
+   including past-state recurrence, and verify that a state from a foreign
+   program or incompatible context receives TL's typed refusal. The exhaustive
+   short-word oracle matrix is owned by FR-114 in `tl-mltl`.
+3. Qualify producer admission and row-plus-property product composition in
+   the FSL/QSL-5066 consumer against the shared C5 contract. Keep row reads,
+   product identity, search, fairness scheduling, witness ownership and
+   evidence in that layer. This bridge test does not duplicate those checks.
 4. Build outside consumers with default features and with `automata`. Check
    that the default surface cannot call the machine API and that dependency
    resolution retains one TL package identity without a solver, runtime,
