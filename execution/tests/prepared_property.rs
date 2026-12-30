@@ -221,6 +221,7 @@ fn infinite_trace_selection_exposes_the_upstream_provider() {
 #[trace("FR-007-AC-1")]
 #[test]
 fn bridge_compiles_general_tl_temporal_program_without_host_reads() {
+    let _: property_machine::TemporalProgram;
     let atom_slots = [DiscreteAtomSlot::new(AtomSlotIdentity::new(5))];
     let extent = DiscreteExtent::Open { origin: 0 };
     let nodes = [
@@ -346,6 +347,7 @@ fn bridge_compiles_general_tl_temporal_program_without_host_reads() {
         .advance(&initial[0].state, next_observation, temporal_limits)
         .unwrap();
     assert_eq!(next.len(), 2);
+    assert!(next.iter().any(|transition| !transition.marks.is_empty()));
     assert_eq!(
         next,
         program
@@ -353,6 +355,83 @@ fn bridge_compiles_general_tl_temporal_program_without_host_reads() {
             .unwrap()
     );
     assert_eq!(independent[0].state, independent_state);
+    let independent_next = program
+        .advance(&independent[0].state, next_observation, temporal_limits)
+        .unwrap();
+    assert!(!independent_next.is_empty());
+
+    let refused_limits = property_machine::TemporalLimits {
+        max_states: 0,
+        ..temporal_limits
+    };
+    assert_eq!(
+        program.advance(&initial[0].state, next_observation, refused_limits),
+        Err(property_machine::TemporalError::StateLimit)
+    );
+    assert_eq!(
+        program
+            .advance(&initial[0].state, next_observation, temporal_limits)
+            .unwrap(),
+        next
+    );
+
+    let counted_binding = property_machine::TemporalBindingContext {
+        distance: filament_mltl_execution::discrete::DistanceMode::Counted,
+        ..binding
+    };
+    let counted_initial = program
+        .initial(
+            counted_binding,
+            property_machine::TemporalObservation {
+                position: 0,
+                progressed: true,
+                counted_edge: false,
+                active: true,
+                closure: property_machine::TemporalClosure::Open,
+                atoms: &[AtomCell::Known(true)],
+            },
+            temporal_limits,
+        )
+        .unwrap();
+    let counted_unprogressed_edge = property_machine::TemporalObservation {
+        position: 1,
+        progressed: true,
+        counted_edge: false,
+        active: false,
+        closure: property_machine::TemporalClosure::Open,
+        atoms: &[AtomCell::Known(true)],
+    };
+    let counted_state = program
+        .advance(
+            &counted_initial[0].state,
+            counted_unprogressed_edge,
+            temporal_limits,
+        )
+        .unwrap();
+    assert!(!counted_state.is_empty());
+    let counted_edge = property_machine::TemporalObservation {
+        position: 2,
+        counted_edge: true,
+        ..counted_unprogressed_edge
+    };
+    let counted_next = program
+        .advance(&counted_state[0].state, counted_edge, temporal_limits)
+        .unwrap();
+    assert!(!counted_next.is_empty());
+    let loop_observation = property_machine::TemporalObservation {
+        position: 1,
+        progressed: true,
+        counted_edge: true,
+        active: false,
+        closure: property_machine::TemporalClosure::Loop {
+            target: &initial[0].state,
+        },
+        atoms: &[AtomCell::Known(true)],
+    };
+    let loop_next = program
+        .advance(&initial[0].state, loop_observation, temporal_limits)
+        .unwrap();
+    assert!(!loop_next.is_empty());
 
     let negative = program
         .initial_with_root(

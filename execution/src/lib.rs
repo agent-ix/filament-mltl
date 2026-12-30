@@ -10,6 +10,14 @@ pub mod discrete;
 /// Original graph and occurrence identities for preparing a discrete property.
 pub use tl_syntax::formula::discrete as graph;
 
+/// The temporal machine requires the `automata` feature.
+///
+/// ```compile_fail
+/// use filament_mltl_execution::discrete::TemporalProgram;
+/// ```
+#[cfg(not(feature = "automata"))]
+pub mod automata_feature_isolation {}
+
 /// General feature-gated facade for TL-owned C5 temporal products.
 #[cfg(feature = "automata")]
 pub mod property_machine {

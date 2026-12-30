@@ -11,7 +11,7 @@ review_set: subset
 
 The bridge base resolves `tl-mltl` 0.4.1 from `9531e270` (the base
 manifest's selected revision). Draft qualification selects `tl-mltl` 0.4.2
-from `0357423e7a9068295539b2cc63109d00f777e39f`. This pin is for draft
+from `8bc5e025fd0d244a93735ffa6c51ea206be9247e`. This pin is for draft
 qualification only; merging waits for the reviewed and released TL revision.
 
 The upstream comparison changes 106 paths. Relevant bridge-facing additions

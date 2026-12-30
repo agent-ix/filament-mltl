@@ -32,10 +32,12 @@ bridge connects those owners without retaining a family-specific machine.
    the FSL/QSL-5066 consumer against the shared C5 contract. Keep row reads,
    product identity, search, fairness scheduling, witness ownership and
    evidence in that layer. This bridge test does not duplicate those checks.
-4. Build outside consumers with default features and with `automata`. Check
-   that the default surface cannot call the machine API and that dependency
-   resolution retains one TL package identity without a solver, runtime,
-   reverse dependency or assessment dependency.
+4. Build an outside consumer with default features and confirm an import of
+   `discrete::TemporalProgram` fails to compile. Build an outside consumer with
+   `automata` and confirm the same import succeeds. In both modes, verify the
+   existing execution operations retain exact TL type identities and
+   dependency resolution retains one TL package identity without a solver,
+   runtime, reverse dependency or assessment dependency.
 
 ## Expected Results
 
