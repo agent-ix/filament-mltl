@@ -10,56 +10,27 @@ pub mod discrete;
 /// Original graph and occurrence identities for preparing a discrete property.
 pub use tl_syntax::formula::discrete as graph;
 
-/// Typed bridge selection for the currently admitted discrete property-machine fragment.
+/// General feature-gated facade for TL-owned C5 temporal products.
 #[cfg(feature = "automata")]
 pub mod property_machine {
-    use crate::discrete::{DistanceMode, PreparedProperty};
+    use crate::discrete::PreparedProperty;
     use ix_trace_rs::implements;
-    use tl_mltl::discrete::ResidualProgram;
+    pub use tl_mltl::discrete::{
+        TemporalAcceptanceObligation, TemporalActivationMode, TemporalBindingContext,
+        TemporalClosure, TemporalCompileError, TemporalError, TemporalFormulaKind,
+        TemporalFormulaRow, TemporalLimits, TemporalMark, TemporalObservation, TemporalProgram,
+        TemporalState, TemporalTransition,
+    };
 
-    /// A property that the current TL residual machine does not admit.
-    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-    pub enum SelectionError {
-        /// The prepared property is outside the admitted unary residual fragment.
-        UnsupportedClass,
-    }
-
-    /// Host binding semantics declared before a residual machine is selected.
-    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-    pub struct BindingClass {
-        /// Distance interpretation used by the host binding.
-        pub distance: DistanceMode,
-        /// Whether the binding is the single origin or creates per-position activations.
-        pub activation: ActivationMode,
-    }
-
-    /// Activation behavior admitted by the bridge selector.
-    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-    pub enum ActivationMode {
-        /// One binding anchored at the original property origin.
-        Origin,
-        /// A host-created activation at each matching position.
-        Each,
-    }
-
-    /// Selects TL's residual program for an admitted prepared property.
+    /// Compiles the complete prepared property into TL's general semantic machine.
     ///
-    /// The returned program remains bound to the original property identity.
-    /// Selection performs no host reads or state publication.
+    /// Compilation performs no host reads. Binding and observation are supplied
+    /// separately through the re-exported TL-owned API.
     #[implements("FR-007-AC-1")]
-    pub fn select<'plan, 'graph>(
-        property: PreparedProperty<'plan, 'graph>,
-        binding: BindingClass,
-    ) -> Result<ResidualProgram<'plan, 'graph>, SelectionError> {
-        if binding.distance != DistanceMode::Position
-            || binding.activation != ActivationMode::Origin
-        {
-            return Err(SelectionError::UnsupportedClass);
-        }
-        property
-            .0
-            .residual_program()
-            .ok_or(SelectionError::UnsupportedClass)
+    pub fn compile(
+        property: PreparedProperty<'_, '_>,
+    ) -> Result<TemporalProgram, TemporalCompileError> {
+        TemporalProgram::compile(property.0)
     }
 }
 

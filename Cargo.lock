@@ -346,7 +346,7 @@ checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
 [[package]]
 name = "tl-mltl"
 version = "0.4.2"
-source = "git+https://github.com/agent-ix/tl-mltl?tag=v0.4.2#ab5511aa989a990f39ad3510b22a5bc6eb44a3ee"
+source = "git+https://github.com/agent-ix/tl-mltl?rev=123284de9f5f70596a279244f769c8199d0aff96#123284de9f5f70596a279244f769c8199d0aff96"
 dependencies = [
  "serde",
  "serde_json",
