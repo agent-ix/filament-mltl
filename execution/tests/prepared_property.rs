@@ -55,6 +55,35 @@ impl ExecutionHost for Host {
     }
 }
 
+#[cfg(feature = "automata")]
+struct ExactZeroCountLoopAdmission {
+    property: filament_mltl_execution::discrete::PreparedPropertyKey,
+    root: u64,
+    binding: property_machine::TemporalBindingIdentity,
+    context: property_machine::TemporalBindingContext,
+    target: property_machine::TemporalState,
+    allow: bool,
+}
+
+#[cfg(feature = "automata")]
+impl property_machine::TemporalLoopAdmission for ExactZeroCountLoopAdmission {
+    fn admits(&self, scope: &property_machine::TemporalLoopScope<'_>) -> bool {
+        self.allow
+            && scope.property() == self.property
+            && scope.root() == self.root
+            && scope.binding() == self.binding
+            && scope.context() == self.context
+            && scope.target() == &self.target
+            && scope.target_position() == 0
+            && scope.closing_position() == 1
+            && !scope.counted_edge()
+            && matches!(
+                scope.closing_observation().closure,
+                property_machine::TemporalClosure::Loop { .. }
+            )
+    }
+}
+
 #[trace("FR-006-AC-1", "FR-006-AC-5")]
 #[test]
 fn one_prepared_property_advances_and_retries_independent_bindings() {
@@ -281,7 +310,11 @@ fn bridge_compiles_general_tl_temporal_program_without_host_reads() {
 
     assert_eq!(program.property_key(), property.key());
     assert!(program.rows().len() >= 6);
-    assert_eq!(program.acceptance_obligations().len(), 0);
+    assert_eq!(
+        program.acceptance_obligations().len(),
+        1,
+        "bounded future recurrence is available to the C5 consumer"
+    );
     assert_eq!(host.reads, 0);
 
     let binding = property_machine::TemporalBindingContext {
@@ -666,4 +699,159 @@ fn bridge_compiles_general_tl_temporal_program_without_host_reads() {
         .unwrap();
     assert_eq!(past_true_next.len(), 1);
     assert_ne!(past_true[0].state, past_true_next[0].state);
+}
+
+#[cfg(feature = "automata")]
+#[trace("FR-007-AC-2", "FR-007-AC-3")]
+#[test]
+fn bridge_exposes_host_authorized_zero_count_loop_without_relaxing_bounded_lassos() {
+    let atom_slots = [DiscreteAtomSlot::new(AtomSlotIdentity::new(91))];
+    let extent = DiscreteExtent::Open { origin: 0 };
+    let nodes = [
+        DiscreteNode {
+            occurrence_index: 0,
+            subformula: PreparedSubformulaIdentity::new(91),
+            kind: DiscreteNodeKind::Atom { slot: 0 },
+        },
+        DiscreteNode {
+            occurrence_index: 1,
+            subformula: PreparedSubformulaIdentity::new(92),
+            kind: DiscreteNodeKind::Future {
+                interval: DiscreteInterval {
+                    start: 0,
+                    end: Some(1),
+                },
+                operand: 0,
+            },
+        },
+    ];
+    let mut host = Host {
+        cancelled: false,
+        value: false,
+        reads: 0,
+    };
+    let plan = PreparedPlan::prepare(
+        DiscreteGraphInput {
+            edition: DISCRETE_GRAPH_V1,
+            profile: DiscreteProfile::MixedFiniteV1.as_str(),
+            extent,
+            root: 1,
+            prepared_formula: PreparedFormulaIdentity::new(91),
+            nodes: &nodes,
+            atom_slots: &atom_slots,
+        },
+        ExecutionRegistryIdentity::new(91),
+        PreparationLimits {
+            graph: DiscreteGraphLimits {
+                max_nodes: 2,
+                max_atom_slots: 1,
+                max_work: 64,
+            },
+            max_work: 64,
+            max_plan_bytes: 4096,
+        },
+        &mut host,
+    )
+    .unwrap();
+    let property = plan.property();
+    let program = property_machine::compile(property).unwrap();
+    let context = property_machine::TemporalBindingContext {
+        stream: ExecutionStream {
+            extent,
+            origin: 0,
+            cutoff: None,
+            active: true,
+        },
+        distance: filament_mltl_execution::discrete::DistanceMode::Counted,
+        activation: property_machine::TemporalActivationMode::Origin,
+    };
+    let binding = property_machine::TemporalBindingIdentity::new(91);
+    let _: filament_mltl_execution::discrete::TemporalBindingIdentity = binding;
+    let limits = property_machine::TemporalLimits {
+        max_states: 8,
+        max_marks: 16,
+        max_work: 64,
+        max_past_positions: 4,
+    };
+    let initial = program
+        .initial_for_binding(
+            program.positive_root(),
+            binding,
+            context,
+            property_machine::TemporalObservation {
+                position: 0,
+                progressed: true,
+                counted_edge: false,
+                active: true,
+                closure: property_machine::TemporalClosure::Open,
+                atoms: &[AtomCell::Known(false)],
+            },
+            limits,
+        )
+        .unwrap();
+    let closing = property_machine::TemporalObservation {
+        position: 1,
+        progressed: true,
+        counted_edge: false,
+        active: false,
+        closure: property_machine::TemporalClosure::Loop {
+            target: &initial[0].state,
+        },
+        atoms: &[AtomCell::Known(false)],
+    };
+    assert_eq!(
+        program.advance_for_binding(binding, &initial[0].state, closing, limits),
+        Err(property_machine::TemporalError::InvalidClosure),
+        "ordinary bounded lassos remain refused"
+    );
+
+    let admission = ExactZeroCountLoopAdmission {
+        property: property.key(),
+        root: program.positive_root(),
+        binding,
+        context,
+        target: initial[0].state.clone(),
+        allow: false,
+    };
+    assert_eq!(
+        program.advance_checked_loop(
+            binding,
+            &initial[0].state,
+            closing,
+            limits,
+            &admission,
+            None,
+        ),
+        Err(property_machine::TemporalError::InvalidClosure),
+        "the host admission decision is authoritative"
+    );
+    let mut admission = admission;
+    admission.allow = true;
+    let admitted = program
+        .advance_checked_loop(
+            binding,
+            &initial[0].state,
+            closing,
+            limits,
+            &admission,
+            None,
+        )
+        .unwrap();
+    assert!(!admitted.is_empty());
+    assert_eq!(
+        program.advance_checked_loop(
+            binding,
+            &initial[0].state,
+            property_machine::TemporalObservation {
+                counted_edge: true,
+                ..closing
+            },
+            limits,
+            &admission,
+            None,
+        ),
+        Err(property_machine::TemporalError::InvalidClosure),
+        "a positively counted closing edge is refused before host admission"
+    );
+    let _: Option<&dyn property_machine::TemporalCancellation> = None;
 }

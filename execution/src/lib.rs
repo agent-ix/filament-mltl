@@ -25,9 +25,10 @@ pub mod property_machine {
     use ix_trace_rs::implements;
     pub use tl_mltl::discrete::{
         TemporalAcceptanceObligation, TemporalActivationMode, TemporalBindingContext,
-        TemporalClosure, TemporalCompileError, TemporalError, TemporalFormulaKind,
-        TemporalFormulaRow, TemporalLimits, TemporalMark, TemporalObservation, TemporalProgram,
-        TemporalState, TemporalTransition,
+        TemporalBindingIdentity, TemporalCancellation, TemporalClosure, TemporalCompileError,
+        TemporalError, TemporalFormulaKind, TemporalFormulaRow, TemporalLimits,
+        TemporalLoopAdmission, TemporalLoopScope, TemporalMark, TemporalObservation,
+        TemporalProgram, TemporalState, TemporalTransition,
     };
 
     /// Compiles the complete prepared property into TL's general semantic machine.

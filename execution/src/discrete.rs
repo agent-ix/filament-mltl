@@ -19,7 +19,9 @@ pub use tl_mltl::discrete::{
 
 #[cfg(feature = "automata")]
 pub use tl_mltl::discrete::{
-    TemporalAcceptanceObligation, TemporalActivationMode, TemporalBindingContext, TemporalClosure,
-    TemporalCompileError, TemporalError, TemporalFormulaKind, TemporalFormulaRow, TemporalLimits,
-    TemporalMark, TemporalObservation, TemporalProgram, TemporalState, TemporalTransition,
+    TemporalAcceptanceObligation, TemporalActivationMode, TemporalBindingContext,
+    TemporalBindingIdentity, TemporalCancellation, TemporalClosure, TemporalCompileError,
+    TemporalError, TemporalFormulaKind, TemporalFormulaRow, TemporalLimits, TemporalLoopAdmission,
+    TemporalLoopScope, TemporalMark, TemporalObservation, TemporalProgram, TemporalState,
+    TemporalTransition,
 };
