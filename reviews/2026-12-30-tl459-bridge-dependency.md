@@ -24,13 +24,17 @@ for general past-free loop recurrence. Existing `PreparedPlan`,
 The bridge re-exports these identities and does not implement another machine.
 
 The bridge references those items in `execution/src/discrete.rs`,
-`execution/src/lib.rs`, and `execution/tests/prepared_property.rs`. The
-focused test qualifies multi-root compilation, independent binding states,
-foreign-state refusal, and the preserved execution/assessment dependency
-cohort. The exhaustive temporal-equation tests remain owned by TL FR-114.
+`execution/src/lib.rs`, and `execution/tests/prepared_property.rs`. Focused
+bridge tests passed through central Linux ix-build on the selected revision:
+`prepared_property` (2 passed) and `execution_type_identity` (1 passed),
+request `ccd01757ed37944680bb26062b7034e4:r7184`; the execution and assessment
+cohort tests passed (3 passed), request
+`96ee786c91ffdc39b3e496eefd0397aa:r4255`; and the execution crate's all-target
+automata compile check passed, request `ccd01757ed37944680bb26062b7034e4:r7185`.
+The exhaustive temporal-equation tests remain owned by TL FR-114.
 
 ## Review status
 
-Focused bridge test evidence and independent review are pending. This record
-does not claim producer admission, C5 row/product composition, or product
-enumeration; those remain with the FSL/QSL-5066 consumer.
+Independent review and Quoin validation remain pending. This record does not
+claim producer admission, C5 row/product composition, or product enumeration;
+those remain with the FSL/QSL-5066 consumer.
