@@ -15,10 +15,18 @@ equations, then compare the complete host product against independent
 enumeration before any consumer switches. The independent check uses the
 original checked subjects as its authority.
 [TL FR-114](ix://agent-ix/tl-mltl/FR-114) specifies the first supported
-fragment. The broader controls here apply when TL and bridge admission
-support their respective classes.
+fragment. The wider behavior and product controls apply only when TL and
+bridge admission both support the class.
 
 ## Test Procedure
+
+First run the admission gate. Select the origin-anchored positional unary
+bounded-future and open-safety cases admitted by TL FR-114. In this first
+fragment, try the counted, lasso, each, past and compound selectors
+separately. Require a typed unsupported-selector result before host reads
+or publication. Run the broader cases in steps 1–4 only for classes
+admitted by both TL and the bridge. Run independent semantic comparisons
+explicitly for qualification rather than enabling checking by default.
 
 1. Enumerate short total words and nonempty stem/loop decompositions in
    the admitted profiles. Include zero lower bounds, nonzero lower guards,
