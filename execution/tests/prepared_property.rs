@@ -19,7 +19,6 @@ use ix_trace_rs::trace;
 struct Host {
     cancelled: bool,
     value: bool,
-    #[cfg(feature = "automata")]
     reads: usize,
 }
 
@@ -53,7 +52,6 @@ impl ExecutionHost for Host {
         _position: u64,
         _slot: AtomSlotIdentity,
     ) -> Result<AtomCell, HostStop<Self::Payload>> {
-        #[cfg(feature = "automata")]
         self.reads += 1;
         Ok(AtomCell::Known(self.value))
     }
@@ -75,7 +73,6 @@ fn one_prepared_property_advances_and_retries_independent_bindings() {
     let mut host = Host {
         cancelled: false,
         value: true,
-        #[cfg(feature = "automata")]
         reads: 0,
     };
     let plan = PreparedPlan::prepare(
@@ -206,7 +203,6 @@ fn bridge_selects_only_tl_admitted_residual_properties() {
     let mut host = Host {
         cancelled: false,
         value: true,
-        #[cfg(feature = "automata")]
         reads: 0,
     };
     let plan = PreparedPlan::prepare(
