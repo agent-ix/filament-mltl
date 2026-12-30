@@ -347,7 +347,6 @@ fn bridge_compiles_general_tl_temporal_program_without_host_reads() {
         .advance(&initial[0].state, next_observation, temporal_limits)
         .unwrap();
     assert_eq!(next.len(), 2);
-    assert!(next.iter().any(|transition| !transition.marks.is_empty()));
     assert_eq!(
         next,
         program
@@ -355,6 +354,19 @@ fn bridge_compiles_general_tl_temporal_program_without_host_reads() {
             .unwrap()
     );
     assert_eq!(independent[0].state, independent_state);
+
+    let uncertain_observation = property_machine::TemporalObservation {
+        atoms: &[AtomCell::Missing(
+            filament_mltl_execution::discrete::AtomCellIdentity::new(71),
+        )],
+        ..next_observation
+    };
+    let uncertain = program
+        .advance(&initial[0].state, uncertain_observation, temporal_limits)
+        .unwrap();
+    assert!(uncertain
+        .iter()
+        .any(|transition| !transition.marks.is_empty()));
     let independent_next = program
         .advance(&independent[0].state, next_observation, temporal_limits)
         .unwrap();
