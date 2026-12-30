@@ -22,6 +22,14 @@ interface. The bridge SHALL use TL operations for the supported classes'
 temporal transitions and property acceptance. The caller retains model
 transitions, product search, evidence and verdict settlement.
 
+The bridge SHALL select only a class admitted by both TL and bridge binding.
+For the first [TL FR-114](ix://agent-ix/tl-mltl/FR-114) fragment, this means
+positional, origin-anchored bounded unary future and the admitted open unary
+safety class. Counted and lasso modes, each activation, and past or compound
+formulas SHALL return a typed unsupported selector before any host read or
+publication. The wider equations, transitions and qualification below apply
+only after the corresponding class has both admissions.
+
 ## Inputs
 
 - The original registry-scoped `PreparedProperty`, including its checked
@@ -216,15 +224,12 @@ that rule once to the target, each applies it to the admitted individual
 targets. A missing enabledness premise SHALL retain its typed refusal.
 These predicates are separate from temporal recurrence marks.
 
-The TL execution and bridge host binding SHALL poll and account before
-growth or insertion at their respective ownership boundaries under the
-original caller limits, including formula work, guard expansion, storage
-and newly reached machine states. A duplicate state SHALL keep its
-previous number. A denied operation SHALL retain the original first
-cause and committed usage, with no new state, transition or mark
-published by the refused insertion. The machine SHALL NOT add hidden
-default limits or convert stops into deadlock, rejection or incomplete
-successors.
+Each owner SHALL enforce its applicable route-local ceilings on growth and
+insertion before publishing the affected state, transition or mark. A
+duplicate state SHALL keep its previous number. A denied or interrupted
+operation SHALL preserve the previous committed state and return its typed
+cause. The machine SHALL NOT add hidden default limits or convert stops
+into deadlock, rejection or incomplete successors.
 
 ## Acceptance Criteria
 
