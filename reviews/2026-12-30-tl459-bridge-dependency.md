@@ -11,15 +11,16 @@ review_set: subset
 
 The bridge base resolves `tl-mltl` 0.4.1 from `9531e270` (the base
 manifest's selected revision). Draft qualification selects `tl-mltl` 0.4.2
-from `8bc5e025fd0d244a93735ffa6c51ea206be9247e`. This pin is for draft
+from `b626f8a896d2224d08c6ecfba349ebafc93bc288`. This pin is for draft
 qualification only; merging waits for the reviewed and released TL revision.
 
 The upstream comparison changes 106 paths. Relevant bridge-facing additions
 are in `src/discrete/temporal.rs`: `TemporalProgram`, `TemporalState`, and the
 temporal binding, observation, transition, acceptance, mark, and typed error
 types; general `initial`/`advance` operations; and root-specific initial and
-acceptance methods. `TemporalState::same_repeatable_identity` is also exposed
-for general past-free loop recurrence. Existing `PreparedPlan`,
+acceptance methods and caller-controlled cancellation.
+`TemporalState::same_repeatable_identity` is also exposed for general
+past-free loop recurrence. Existing `PreparedPlan`,
 `PreparedProperty`, and `ExecutionState` remain the exact upstream identities.
 The bridge re-exports these identities and does not implement another machine.
 
