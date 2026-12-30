@@ -300,8 +300,7 @@ fn bridge_compiles_general_tl_temporal_program_without_host_reads() {
         max_past_positions: 4,
     };
     let initial = program
-        .initial_with_root(
-            0,
+        .initial(
             binding,
             property_machine::TemporalObservation {
                 position: 0,
@@ -320,8 +319,7 @@ fn bridge_compiles_general_tl_temporal_program_without_host_reads() {
         ..binding
     };
     let independent = program
-        .initial_with_root(
-            0,
+        .initial(
             independent_binding,
             property_machine::TemporalObservation {
                 position: 0,
@@ -358,7 +356,7 @@ fn bridge_compiles_general_tl_temporal_program_without_host_reads() {
 
     let negative = program
         .initial_with_root(
-            1,
+            5,
             binding,
             property_machine::TemporalObservation {
                 position: 0,
