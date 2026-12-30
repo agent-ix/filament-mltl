@@ -11,6 +11,7 @@ pub use tl_mltl::discrete;
 pub use tl_syntax::formula::discrete as graph;
 
 /// Typed bridge selection for the currently admitted discrete property-machine fragment.
+#[cfg(feature = "automata")]
 pub mod property_machine {
     use crate::discrete::{PreparedProperty, ResidualProgram};
     use ix_trace_rs::implements;

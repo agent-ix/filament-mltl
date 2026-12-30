@@ -93,7 +93,7 @@ explicitly for qualification rather than enabling checking by default.
    state publications for those attempts.
    Run each applicable limit just below, at and above exact fit. Inject
    cancellation during guarded expansion and while inserting a new state.
-   Observe first cause, counters, last committed state and published
+   Observe the original cause, last committed state and published
    transitions. Mutate acceptance membership in both directions,
    including a waiting state added to the activation set. Swap the
    two recurrence identities in the active case or replace its missing
@@ -113,12 +113,9 @@ explicitly for qualification rather than enabling checking by default.
    result. On both
    the existing and candidate routes, use the same admitted subjects and
    bindings. Exercise each route's own real capacity limits separately.
-   Record paired machine construction size and
-   time separately from model size, combined product size and checking
-   cost. Count model expansions across bindings as a separate field. Record
-   all paired fields for the fair return ring fixture. Any newly duplicated
-   model expansion per property binding requires a semantic reason and a
-   measured disposition.
+   Compare semantic results, first witnesses, state transitions and
+   canonical evidence only. Do not collect operation, storage, allocation,
+   timing or other cost reports.
 5. Build outside consumers of the default surface, automata only,
    progression only and both features. Exercise the named upstream
    infinite-trace opt-in separately and with automata. Inspect resolved
@@ -134,7 +131,6 @@ retain their route-local typed causes without producing a verdict.
 Independent checks reject all acceptance and successor
 mutations. Distinct owners and captures remain distinct even when their
 immutable structure is shared. Each consumer preserves canonical
-evidence and independent replay, with machine and product measurements
-reported separately. The candidate routes demonstrate actual TL property
-transitions. Feature isolation holds. A timeout, fallback or
+evidence and independent replay. The candidate routes demonstrate actual TL
+property transitions. Feature isolation holds. A timeout, fallback or
 weaker result supplies no parity evidence.

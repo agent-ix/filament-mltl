@@ -67,8 +67,8 @@ SHALL retain its typed refusal before any atom read or state publication.
 Each use SHALL retain its own state, activation, position, residual
 obligations, past memory, and numbering. Immutable structure may be
 shared. Distinct occurrences, bindings and captures SHALL preserve their
-original identities where they affect a read, a state, a witness or
-accounting.
+original identities where they affect a read, a state, a witness or a
+settled outcome.
 
 TL SHALL derive signed occurrences and the ordered semantic successors
 and property marks. The bridge SHALL preserve that order and expose TL's
@@ -239,7 +239,7 @@ into deadlock, rejection or incomplete successors.
 | FR-007-AC-2 | The checked class selects its prescribed safety, bounded or negated liveness machine. Languages and shortest rejecting prefixes agree with independent direct equations. The incompatible-profile refusals, activation-before-atom diagnostics, terminal activation boundary and 64-atom limit remain exact. | Test |
 | FR-007-AC-3 | Stable ordered successors and acceptance equal the independent small-product enumeration. Guarded and unguarded TP-4 `on each` derive active-state-only membership at canonical index 0, and remaining sets retain signed occurrence identity and evidence order. Changed membership, reordered sets and omitted or extra successors are detected. | Test |
 | FR-007-AC-4 | For the candidate route, exercise each applicable bound below, at and above exact fit, and inject cancellation. A refused or interrupted insertion retains its typed cause and committed state, publishes no new transition or mark, and never appears as a verdict. | Test |
-| FR-007-AC-5 | The model, protocol, refinement, hyper, statistical and probability client controls agree with the original route on result, first witness, canonical evidence bytes and independent replay. Each candidate route's qualification identifies actual use of TL property transitions. Reports distinguish construction time and size, model states, product states and checking cost. Any new duplicate model expansion per property binding requires a semantic reason and a measured disposition. | Test |
+| FR-007-AC-5 | The model, protocol, refinement, hyper, statistical and probability client controls agree with the original route on result, first witness, canonical evidence bytes and independent replay. Each candidate route's qualification identifies actual use of TL property transitions. A timeout, fallback or unsupported route supplies no parity evidence. | Test |
 | FR-007-AC-6 | An outside consumer verifies default, automata-only, progression-only and combined isolation, with upstream infinite-trace independently selectable. The dependency graph retains one package identity per TL crate and no implicit solver, runtime, reverse dependency or assessment dependency in an execution-only build. | Test |
 
 ## Dependencies

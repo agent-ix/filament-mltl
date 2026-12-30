@@ -1,19 +1,25 @@
+#[cfg(feature = "automata")]
+use filament_mltl_execution::discrete::ResidualInstruction;
 use filament_mltl_execution::discrete::{
     AdvanceInput, AdvanceResult, AtomCell, ExecutionBindingIdentity, ExecutionError, ExecutionHost,
     ExecutionLimits, ExecutionRegistryIdentity, ExecutionState, ExecutionStream, ExecutionUsage,
-    HostStop, PreparationLimits, PreparedPlan, ResidualInstruction, StorageReservation,
+    HostStop, PreparationLimits, PreparedPlan, StorageReservation,
 };
 use filament_mltl_execution::graph::{
     AtomSlotIdentity, DiscreteAtomSlot, DiscreteExtent, DiscreteGraphInput, DiscreteGraphLimits,
-    DiscreteInterval, DiscreteNode, DiscreteNodeKind, DiscreteProfile, PreparedFormulaIdentity,
-    PreparedSubformulaIdentity, DISCRETE_GRAPH_V1,
+    DiscreteNode, DiscreteNodeKind, PreparedFormulaIdentity, PreparedSubformulaIdentity,
+    DISCRETE_GRAPH_V1,
 };
+#[cfg(feature = "automata")]
+use filament_mltl_execution::graph::{DiscreteInterval, DiscreteProfile};
+#[cfg(feature = "automata")]
 use filament_mltl_execution::property_machine::{self, SelectionError};
 use ix_trace_rs::trace;
 
 struct Host {
     cancelled: bool,
     value: bool,
+    #[cfg(feature = "automata")]
     reads: usize,
 }
 
@@ -47,6 +53,7 @@ impl ExecutionHost for Host {
         _position: u64,
         _slot: AtomSlotIdentity,
     ) -> Result<AtomCell, HostStop<Self::Payload>> {
+        #[cfg(feature = "automata")]
         self.reads += 1;
         Ok(AtomCell::Known(self.value))
     }
@@ -68,6 +75,7 @@ fn one_prepared_property_advances_and_retries_independent_bindings() {
     let mut host = Host {
         cancelled: false,
         value: true,
+        #[cfg(feature = "automata")]
         reads: 0,
     };
     let plan = PreparedPlan::prepare(
@@ -171,6 +179,7 @@ fn infinite_trace_selection_exposes_the_upstream_provider() {
         tl_mltl::infinite::EvaluationLimit::default();
 }
 
+#[cfg(feature = "automata")]
 #[trace("FR-007-AC-1")]
 #[test]
 fn bridge_selects_only_tl_admitted_residual_properties() {
@@ -197,6 +206,7 @@ fn bridge_selects_only_tl_admitted_residual_properties() {
     let mut host = Host {
         cancelled: false,
         value: true,
+        #[cfg(feature = "automata")]
         reads: 0,
     };
     let plan = PreparedPlan::prepare(

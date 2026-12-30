@@ -51,8 +51,8 @@ evaluator, transaction journal or checkpoint format.
 ## Outputs
 
 - The `start`, `advance`, `progress`, or `finish` result containing ordered
-  per-activation outcomes, exact TL usage delta, the next carried state, or the
-  original typed TL host stop.
+  per-activation outcomes, the next carried state, or the original typed TL
+  host stop.
 - The FSL-owned session/journal outcome for the same admitted operation,
   including any clause settlement, session refusal, checkpoint or resume
   result.
@@ -91,17 +91,17 @@ evaluator, transaction journal or checkpoint format.
 - The bridge SHALL reuse an immutable prepared property only when TL FR-043's
   registry, prepared identity and profile rules admit that reuse. Each binding
   and monitor SHALL retain its own execution state. Activation, occurrence,
-  binding, capture and source revision identities SHALL remain distinct even
+  binding, capture and source identities SHALL remain distinct even
   when temporal residual work is shared.
 - The bridge SHALL own residual progression and activation equivalence classes
-  over the public TL `PreparedProperty`, `ExecutionState`, `ExecutionUsage`,
-  and `HostStop` ports; it SHALL NOT copy or fork TL formula evaluation
+  over the public TL `PreparedProperty`, `ExecutionState` and `HostStop`
+  ports; it SHALL NOT copy or fork TL formula evaluation
   semantics. For equivalent active residuals, the bridge SHALL choose the
   earliest activation as the shared-work representative while retaining every
   activation's identity, capture, support, settled result and later breach.
 - The bridge SHALL share residual work only when prepared subformula identity,
   remaining interval/count state, position and required history, binding,
-  capture values, occurrence semantics and source revision all match.
+  capture values, occurrence semantics and source identity all match.
 - When activations share an admitted position or timestamp, the bridge SHALL
   process them in the original FSL host order; it SHALL NOT reorder ties by
   residual class, representative, or identifier.
@@ -110,11 +110,6 @@ evaluator, transaction journal or checkpoint format.
   the applicable host-declared live capacity under FR-043, including any
   explicitly authorized growth ceiling. Total prefix length alone SHALL NOT
   force retention of discarded history.
-- The bridge SHALL account separately for TL FR-043 `ExecutionUsage`, FSL
-  FR-523 evidence counters, and bridge progression storage. Bridge progression
-  storage SHALL report active and settled activation counts, residual-class
-  count, retained past-buffer positions, and peak merge-scratch bytes without
-  folding one owner's counters into another owner's totals.
 - An accepted fixed-sample silent sample SHALL advance one admitted position
   and its position-counted evaluation state; it SHALL NOT create an `on each`
   activation unless FSL supplies one. A progress-only operation or silence
@@ -155,7 +150,7 @@ evaluator, transaction journal or checkpoint format.
   resource limit may settle that clause with the owner's typed incomplete
   outcome while other clauses continue, as specified by FSL FR-523 and
   FR-643. A session-wide refusal or cancellation SHALL leave the FSL session,
-  journal, TL execution state, reports and counters unchanged. Deterministic
+  journal, TL execution state and reports unchanged. Deterministic
   cancellation replay SHALL identify the same operation step, original cause
   and location, and whether the stop applies to a declaration or one instance;
   it SHALL remain distinguishable from an evidence-counter ceiling or a
@@ -183,17 +178,17 @@ evaluator, transaction journal or checkpoint format.
 | ID | Criteria | Verification |
 |----|----------|--------------|
 | FR-008-AC-1 | The default feature set selects neither `progression` nor `automata`. A progression-only build with `automata` disabled exposes and compiles the bridge-owned `start`, `advance`, `progress`, and `finish` surface; an automata-only build with `progression` disabled compiles its property-machine surface; and selecting both features together compiles both surfaces without either feature enabling the other implicitly. | Test |
-| FR-008-AC-2 | With one validated property and two bindings, `start` creates separate carried states, `advance` consumes exactly one admitted position, event-position `progress` without a row leaves the position unchanged, fixed-sample watermark `progress` advances only through authorized silent ticks atomically, and `finish` applies explicit host closure; all operations preserve activation, occurrence, capture and revision identities, and equal residual text with unequal captures or trigger identity never aliases. Residual sharing requires equality of prepared subformula, remaining interval/count state, position/history, binding, capture, occurrence semantics and source revision. For equivalent residuals, the earliest activation is the shared-work representative and later identities/results remain addressable; equal-position or tied-timestamp activations retain FSL host order. | Test |
-| FR-008-AC-3 | The bridge carries only finite past buffers needed by active residuals and exact accumulators for unbounded summaries. Under a finite live-carry bound, a long prefix succeeds while live carry stays in bound without rereading discarded input. A visit that needs capacity above the route-local live ceiling returns the owner's typed refusal and leaves committed state and reports unchanged. Active and settled activation counts, residual-class count, retained past-buffer positions and peak merge-scratch bytes are reported separately from TL FR-043 cumulative/peak usage and FSL FR-523 evidence counters as tracker count and prefix length grow. | Test |
+| FR-008-AC-2 | With one validated property and two bindings, `start` creates separate carried states, `advance` consumes exactly one admitted position, event-position `progress` without a row leaves the position unchanged, fixed-sample watermark `progress` advances only through authorized silent ticks atomically, and `finish` applies explicit host closure; all operations preserve activation, occurrence, capture and source identities, and equal residual text with unequal captures or trigger identity never aliases. Residual sharing requires equality of prepared subformula, remaining interval/count state, position/history, binding, capture, occurrence semantics and source identity. For equivalent residuals, the earliest activation is the shared-work representative and later identities/results remain addressable; equal-position or tied-timestamp activations retain FSL host order. | Test |
+| FR-008-AC-3 | The bridge carries only finite past buffers needed by active residuals and exact accumulators for unbounded summaries. Under a finite live-carry bound, a long prefix succeeds while live carry stays in bound without rereading discarded input. A visit that needs capacity above the route-local live ceiling returns the owner's typed refusal and leaves committed state and reports unchanged. | Test |
 | FR-008-AC-4 | For fixed-sample `eventually[0,3] holds(p)`, observe `p=false` at tick 0 and authorize a complete, closed-scope watermark through tick 3: the watermark may cover silent ticks 1–3, the bounded clause settles false without another real observation, and each silent tick counts as an admitted position without an `on each` activation. Separately, event-position progress without a row advances no position, and silence without a progress assertion advances neither position nor watermark. The bridge invents no row, activation or progress assertion. | Test |
 | FR-008-AC-5 | For a capture-free `Record` on origin with root bare `always holds(p)`, configured event-position clock and no interval/horizon, the bridge uses the special fold under FR-326-AC-8; changing subject, activation, root/direct operand, clock or profile retains the exact owner admission/refusal outcome and never selects that fold. | Test |
 | FR-008-AC-6 | After each accepted position, progress, finish, interruption and resume, active clauses without a clause-local limit match TL FR-044 batch outcomes on the exact prefix. A settled `Never` over `0, 1, 2, 1` retains report `B(3)` at step 4 while matching FR-643-AC-6's category/truth relationship to `B(4)`; any later breach status and final limit status preserve the clause's original violation report and are delivered separately. | Test |
-| FR-008-AC-7 | In a multi-clause session, a clause-local resource stop produces only that clause's typed incomplete settlement and permits unaffected clauses to continue; a session-wide refusal or cancellation changes no journal, TL state, prior report or counter. Deterministic replay reproduces the exact operation step, original cause/location and declaration-versus-instance scope, separately from FR-523 evidence ceilings. | Test |
+| FR-008-AC-7 | In a multi-clause session, a clause-local resource stop produces only that clause's typed incomplete settlement and permits unaffected clauses to continue; a session-wide refusal or cancellation changes no journal, TL state or prior report. Deterministic replay reproduces the original cause/location and declaration-versus-instance scope, separately from FR-523 evidence ceilings. | Test |
 | FR-008-AC-8 | Exercise exact fit and one over a route-local capacity bound, and an interrupted visit. Exact fit allows the eligible visit to commit. Refusal or interruption leaves the committed results, positions, valuations, captures and reports unchanged and retains the original typed cause. Retry or admitted resume starts from the prior committed prefix. | Test |
 | FR-008-AC-9 | For one event-position stream with `on each` `request = id` capturing `id` and formula `eventually[1,2] holds(ack = id)`: position 0 has request A and no ack, leaving A pending; position 1 has request B and ack B at B's offset zero, leaving A pending and B pending; position 2 has no request and ack A at A's inclusive offset two, settling A success while B remains pending because B's offset two is unobserved; explicit closure with no fourth observation settles B as a breach via false extension without a host read. At each prefix compare the production implementation, hand calculation and an independent reference separately for each activation's settlement order (A succeeds at position 2 before B breaches at closure), ordered first and later breach list, support positions, reason, retained identity and pending status; compare the FSL pending report separately from per-activation settlement. Checkpoint after position 1, resume, then compare the exact position-2-and-closure suffix, activation identities and rollback bytes with uninterrupted execution. Separately run the FR-643-AC-25 observed-position-root vector `true, false, false, refused input, false` in finite and progressed sessions; compare bridge production with the owner reference and require breaches at positions 1, 2, and 3, with progress and end adding no breach. Checkpoint the live session after the first breach and resume; preserve the first report and checkpoint bytes and require later breach positions/order to match uninterrupted execution. A refused/cancelled close rolls back atomically; retrying closure yields the same breach order, reports and retained identities. | Test |
 | FR-008-AC-10 | FSL checkpoint/resume preserves the bridge's TL state and settled reports while FSL retains `/5` emission, supported `/4` reading, invalid package/clause-list fork refusal and changed-helper/formula refusal under FR-643-AC-4/17. The resumed semantic suffix matches the previous producer, and a rolled-back operation leaves the committed prefix and reports intact. A semantic mismatch blocks promotion and never falls back to the previous producer or a weaker result. | Test |
 | FR-008-AC-11 | Existing window and timed controls, tied-stamp cases, missing/conflicting values and authenticated correction chains retain their FSL outcomes and atomic rollback behavior when the bridge carries discrete execution state. | Test |
-| FR-008-AC-12 | Scale evidence independently varies admitted prefix length and active/settled activation and residual-class populations, including long prefixes with fixed populations and rising populations at fixed prefix lengths. Measure `advance`, silent-watermark `progress`, closure and finish latency separately, plus preparation, checkpoint, rollback and resume cost; report retained carry, discarded-input reread count, active/settled tracker counts and peak merge scratch separately. Show finite live carry remains bounded as prefix length grows without rereading discarded positions. Where growth is authorized, exercise its route-local live ceiling: the first requested operation above the ceiling returns the owner's typed refusal and leaves committed state and reports unchanged. Verify the resumed semantic suffix and rollback atomicity before comparing performance. | Test |
+| FR-008-AC-12 | Across short and long input prefixes, `advance`, `progress`, closure, checkpoint, rollback and resume preserve the same specified outcomes and first witnesses for the admitted property class. A live-capacity refusal leaves the committed state and reports unchanged. The bridge returns semantic results and typed causes without operation-count, storage-byte, allocation, latency or cumulative-usage reports. | Test |
 | FR-008-AC-13 | Position cursor and progress state commit together: a fixed-sample watermark advances through its authorized silent ticks, event-position progress without a row leaves the cursor unchanged, and a refused/cancelled transition changes neither. Successful `finish` leaves the bridge's in-memory handle terminal; later `advance`/`progress` calls on that handle return typed refusal without changing final reports. FSL checkpoint/resume occurs only on a live pre-finish session and preserves its exact cursor. Equivalent residuals use the specified equivalence key and earliest activation representative while retaining all identities; tied positions/timestamps preserve original host order. | Test |
 
 ## Dependencies
@@ -201,8 +196,8 @@ evaluator, transaction journal or checkpoint format.
 `filament-mltl` owns the progression producer and TL owns the temporal
 semantics behind its public ports. The bridge consumes the execution-only type surface in
 [FR-006](ix://agent-ix/filament-mltl/FR-006) and builds on TL's prepared
-property, per-binding `ExecutionState`, typed host stop and usage
-contract in [FR-043](ix://agent-ix/tl-mltl/FR-043), and its single-anchor/batch parity contract in
+property, per-binding `ExecutionState` and typed host stop contract in
+[FR-043](ix://agent-ix/tl-mltl/FR-043), and its single-anchor/batch parity contract in
 [FR-044](ix://agent-ix/tl-mltl/FR-044). The first supported property-machine
 fragment shares the TL reduction with carry under
 [TL FR-114](ix://agent-ix/tl-mltl/FR-114). FSL retains monitor admission,

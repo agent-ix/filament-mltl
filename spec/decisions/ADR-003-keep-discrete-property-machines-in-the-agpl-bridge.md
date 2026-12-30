@@ -68,7 +68,7 @@ Any required TL public-port change releases before the bridge can consume
 it. The bridge releases before an FSL consumer switches. Qualification uses
 the unchanged canonical evidence and independently reconstructs it.
 QSL-5085 owns compact fair product exploration. QSL-5066 owns production
-adoption, generated-source provenance, disconnected-provider controls and
+adoption, generated-source behavior, disconnected-provider controls and
 retirement of replaced code. Generated backends use the supported TL
 property-machine operations. They may specialize layout and vector width
 while retaining TL temporal semantics.
