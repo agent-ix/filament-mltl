@@ -133,6 +133,8 @@ fn outside_consumer_evaluates_fairness_and_restores_exact_execution_types() {
                     position,
                     progressed: true,
                     counted_edge,
+                    loop_start: None,
+                    closes_loop: false,
                     active,
                 },
                 &mut host,
