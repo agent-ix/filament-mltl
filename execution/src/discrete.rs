@@ -5,7 +5,7 @@ pub use tl_mltl::discrete::{
     AdvanceInput, AdvanceResult, AtomCell, AtomCellIdentity, AtomCellKey, CarriedPosition,
     DiscreteEvaluation, DiscreteEvaluationBatch, DiscreteEvaluationError, DiscreteEvaluationLimits,
     DiscreteEvaluationPossibilities, DiscreteEvaluationReason, DiscreteEvaluationStop,
-    DiscreteEvaluationStopLimit, ExecutionBindingIdentity, ExecutionCarryHeader,
+    DiscreteEvaluationStopLimit, DistanceMode, ExecutionBindingIdentity, ExecutionCarryHeader,
     ExecutionCarryInput, ExecutionCloseError, ExecutionClosure, ExecutionEnd, ExecutionError,
     ExecutionHost, ExecutionLimits, ExecutionRegistryIdentity, ExecutionRestoreError,
     ExecutionRestoreHost, ExecutionRollbackError, ExecutionStream, ExecutionUndo, ExecutionUsage,

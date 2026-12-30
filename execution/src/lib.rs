@@ -57,7 +57,7 @@ pub mod property_machine {
             return Err(SelectionError::UnsupportedClass);
         }
         property
-            .inner
+            .0
             .residual_program()
             .ok_or(SelectionError::UnsupportedClass)
     }
