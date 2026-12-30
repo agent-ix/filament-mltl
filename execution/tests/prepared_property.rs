@@ -281,4 +281,54 @@ fn bridge_compiles_general_tl_temporal_program_without_host_reads() {
     assert!(program.rows().len() >= 6);
     assert_eq!(program.acceptance_obligations().len(), 0);
     assert_eq!(host.reads, 0);
+
+    let binding = property_machine::TemporalBindingContext {
+        stream: filament_mltl_execution::discrete::ExecutionStream {
+            extent,
+            origin: 0,
+            cutoff: None,
+            active: true,
+        },
+        distance: filament_mltl_execution::discrete::DistanceMode::Position,
+        activation: property_machine::TemporalActivationMode::Origin,
+    };
+    let temporal_limits = property_machine::TemporalLimits {
+        max_states: 8,
+        max_marks: 16,
+        max_work: 64,
+        max_past_positions: 4,
+    };
+    let initial = program
+        .initial(
+            binding,
+            property_machine::TemporalObservation {
+                position: 0,
+                progressed: true,
+                counted_edge: false,
+                active: true,
+                closure: property_machine::TemporalClosure::Open,
+                atoms: &[AtomCell::Known(true)],
+            },
+            temporal_limits,
+        )
+        .unwrap();
+    assert_eq!(initial.len(), 1);
+    let next_observation = property_machine::TemporalObservation {
+        position: 1,
+        progressed: true,
+        counted_edge: true,
+        active: false,
+        closure: property_machine::TemporalClosure::Open,
+        atoms: &[AtomCell::Known(true)],
+    };
+    let next = program
+        .advance(&initial[0].state, next_observation, temporal_limits)
+        .unwrap();
+    assert_eq!(next.len(), 2);
+    assert_eq!(
+        next,
+        program
+            .advance(&initial[0].state, next_observation, temporal_limits)
+            .unwrap()
+    );
 }
