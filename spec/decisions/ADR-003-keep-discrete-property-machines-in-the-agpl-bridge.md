@@ -5,7 +5,7 @@ type: ADR
 relationships:
   - target: ix://agent-ix/filament-mltl/ADR-001
     type: relates_to
-  - target: ix://agent-ix/tl-mltl/FR-114
+  - target: ix://agent-ix/filament-spec-language/FR-1097
     type: depends_on
   - target: ix://agent-ix/filament-mltl/FR-007
     type: realizes_requirement
@@ -17,8 +17,8 @@ relationships:
 This record specifies the [TL-459](https://linear.app/agent-ix/issue/TL-459)
 host boundary. It retains the AGPL host integration selected in TL-460 and
 assigns executable discrete semantics to the Apache-licensed TL layer.
-The upstream first-fragment machine interface and its qualification are
-specified by [TL FR-114](ix://agent-ix/tl-mltl/FR-114).
+The bridge integrates TL temporal state with the shared C5 product contract;
+the contract defines the common product identity and ordered emission boundary.
 
 ## Context
 

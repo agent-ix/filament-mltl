@@ -10,23 +10,20 @@ relationships:
 
 ## Description
 
-Compare the bridge binding of the TL property machine against independent profile
-equations, then compare the complete host product against independent
-enumeration before any consumer switches. The independent check uses the
-original checked subjects as its authority.
-[TL FR-114](ix://agent-ix/tl-mltl/FR-114) specifies the first supported
-fragment. The wider behavior and product controls apply only when TL and
-bridge admission both support the class.
+Compare the bridge's TL temporal component and shared C5 product transitions
+against independent profile equations, then compare the complete host product
+against independent enumeration before any consumer switches. The independent
+check uses the original checked subjects as its authority. Test vectors cover
+the supported formula, distance, activation, closure, and fairness classes;
+each vector is a sample of the general temporal product path.
 
 ## Test Procedure
 
-First run the admission gate. Select the origin-anchored positional unary
-bounded-future and open-safety cases admitted by TL FR-114. In this first
-fragment, try the counted, lasso, each, past and compound selectors
-separately. Require a typed unsupported-selector result before host reads
-or publication. Run the broader cases in steps 1–4 only for classes
-admitted by both TL and the bridge. Run independent semantic comparisons
-explicitly for qualification rather than enabling checking by default.
+First run the product admission gate. Verify that each tested property class
+and binding is admitted by both TL and C5, and that missing admissions return
+a typed refusal before host reads or publication. Run independent semantic
+comparisons explicitly for qualification rather than enabling checking by
+default.
 
 1. Enumerate short total words and nonempty stem/loop decompositions in
    the admitted profiles. Include zero lower bounds, nonzero lower guards,
@@ -88,7 +85,7 @@ explicitly for qualification rather than enabling checking by default.
    activation positions and distinct original product identities. Exercise
    repeated lookup and disjoint local numbering. Substitute a machine
    compiled from a separately admitted, structurally equal property, a
-   foreign state handle and an unsupported selector in separate
+   foreign state handle and an unsupported property/binding admission in separate
    attempts. Check the typed refusals and observe zero host reads and
    state publications for those attempts.
    Run each applicable limit just below, at and above exact fit. Inject

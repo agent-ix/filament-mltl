@@ -27,19 +27,19 @@ report, correspondence, or Contract-IR mapping APIs.
 
 ## Outputs
 
-- One execution-only import surface re-exporting the upstream TL graph,
+- One execution-only import surface exposing the upstream TL graph,
   prepared formula/subformula identities, immutable prepared plan,
   registry-scoped `PreparedProperty`, and per-binding carried execution-state
-  types, host callbacks, `HostStop`, and `ExecutionUsage` without redefining or
-  copying them.
+  types through a bridge-owned facade that preserves TL identities while
+  hiding opt-in property-machine operations from the default feature set.
 - Existing assessment, report, dispatch, and mapping APIs under their current
   default and feature behavior.
 
 ## Behavior
 
-The execution-only surface SHALL name and re-export the original TL types so
-that consumers do not compile distinct Rust types with the same public name.
-The reexports SHALL preserve one registry-scoped immutable `PreparedProperty`
+The execution-only surface SHALL expose one coherent bridge-owned facade over
+the original TL types so consumers do not compile distinct TL identities with
+the same public name. The facade SHALL preserve one registry-scoped immutable `PreparedProperty`
 and its identity mappings across eligible FSL bindings, while exposing each
 binding's `ExecutionState` separately. The bridge SHALL not collapse FSL
 occurrence/provenance identities into TL equivalence labels. It SHALL not add a

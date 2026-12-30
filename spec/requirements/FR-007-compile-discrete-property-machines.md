@@ -9,7 +9,7 @@ relationships:
     type: depends_on
   - target: ix://agent-ix/tl-mltl/FR-043
     type: depends_on
-  - target: ix://agent-ix/tl-mltl/FR-114
+  - target: ix://agent-ix/filament-spec-language/FR-1097
     type: depends_on
 ---
 # FR-007: Compile and advance discrete property machines
@@ -17,18 +17,20 @@ relationships:
 ## Description
 
 Where the `automata` feature is selected, `filament-mltl` SHALL bind the
-admitted discrete prepared property to Apache TL's property-machine
-interface. The bridge SHALL use TL operations for the supported classes'
-temporal transitions and property acceptance. The caller retains model
-transitions, product search, evidence and verdict settlement.
+admitted discrete prepared property to the shared C5 temporal product
+mechanism. TL SHALL supply temporal product state, ordered transition
+semantics and property acceptance through its owner surface; the bridge SHALL
+compose that state with the shared product row and preserve ordered initial
+and successor emission. The caller retains model transitions, product search,
+evidence and verdict settlement.
 
-The bridge SHALL select only a class admitted by both TL and bridge binding.
-For the first [TL FR-114](ix://agent-ix/tl-mltl/FR-114) fragment, this means
-positional, origin-anchored bounded unary future and the admitted open unary
-safety class. Counted and lasso modes, each activation, and past or compound
-formulas SHALL return a typed unsupported selector before any host read or
-publication. The wider equations, transitions and qualification below apply
-only after the corresponding class has both admissions.
+The bridge SHALL admit each property class, distance mode, activation mode,
+end mode and binding only when both TL and the shared C5 product contract
+define their complete state identity and transition behavior. A missing or
+unsupported admission SHALL return a typed refusal before host reads or
+publication. The equations and test vectors below define the semantic
+qualification set; they are examples for the general product mechanism, not a
+separate unary selector path.
 
 ## Inputs
 
@@ -245,9 +247,9 @@ into deadlock, rejection or incomplete successors.
 ## Dependencies
 
 [ADR-003](../decisions/ADR-003-keep-discrete-property-machines-in-the-agpl-bridge.md)
-records placement. [TL FR-114](ix://agent-ix/tl-mltl/FR-114) specifies the
-first supported fragment on [TL FR-043](ix://agent-ix/tl-mltl/FR-043).
-The remaining classes require upstream support and their own semantic
-qualification before a bridge consumer can select them. Adoption evidence and production
+records placement. The shared C5 product visitor contract in
+[FSL FR-1097](ix://agent-ix/filament-spec-language/FR-1097) supplies ordered
+product positions and emissions. TL FR-043 and FR-044 supply prepared
+properties and anchor evaluation. Adoption evidence and production
 route enforcement belong to QSL-5066. The matched qualification is
 [TC-001](../test-cases/TC-001-qualify-discrete-property-machines.md).
