@@ -329,7 +329,7 @@ fn bridge_compiles_general_tl_temporal_program_without_host_reads() {
                 counted_edge: false,
                 active: true,
                 closure: property_machine::TemporalClosure::Open,
-                atoms: &[AtomCell::Known(false)],
+                atoms: &[AtomCell::Known(true)],
             },
             temporal_limits,
         )
