@@ -1,18 +1,20 @@
 use filament_mltl_execution::discrete::{
     AdvanceInput, AdvanceResult, AtomCell, ExecutionBindingIdentity, ExecutionError, ExecutionHost,
     ExecutionLimits, ExecutionRegistryIdentity, ExecutionState, ExecutionStream, ExecutionUsage,
-    HostStop, PreparationLimits, PreparedPlan, StorageReservation,
+    HostStop, PreparationLimits, PreparedPlan, ResidualInstruction, StorageReservation,
 };
 use filament_mltl_execution::graph::{
     AtomSlotIdentity, DiscreteAtomSlot, DiscreteExtent, DiscreteGraphInput, DiscreteGraphLimits,
-    DiscreteNode, DiscreteNodeKind, PreparedFormulaIdentity, PreparedSubformulaIdentity,
-    DISCRETE_GRAPH_V1,
+    DiscreteInterval, DiscreteNode, DiscreteNodeKind, DiscreteProfile, PreparedFormulaIdentity,
+    PreparedSubformulaIdentity, DISCRETE_GRAPH_V1,
 };
+use filament_mltl_execution::property_machine::{self, SelectionError};
 use ix_trace_rs::trace;
 
 struct Host {
     cancelled: bool,
     value: bool,
+    reads: usize,
 }
 
 impl ExecutionHost for Host {
@@ -45,6 +47,7 @@ impl ExecutionHost for Host {
         _position: u64,
         _slot: AtomSlotIdentity,
     ) -> Result<AtomCell, HostStop<Self::Payload>> {
+        self.reads += 1;
         Ok(AtomCell::Known(self.value))
     }
 }
@@ -65,6 +68,7 @@ fn one_prepared_property_advances_and_retries_independent_bindings() {
     let mut host = Host {
         cancelled: false,
         value: true,
+        reads: 0,
     };
     let plan = PreparedPlan::prepare(
         DiscreteGraphInput {
@@ -165,4 +169,119 @@ fn infinite_trace_selection_exposes_the_upstream_provider() {
     assert_eq!(filament_mltl_execution::infinite::FEATURE, "infinite-trace");
     let _: filament_mltl_execution::infinite::EvaluationLimit =
         tl_mltl::infinite::EvaluationLimit::default();
+}
+
+#[trace("FR-007-AC-1")]
+#[test]
+fn bridge_selects_only_tl_admitted_residual_properties() {
+    let atom_slots = [DiscreteAtomSlot::new(AtomSlotIdentity::new(5))];
+    let extent = DiscreteExtent::Open { origin: 0 };
+    let future_nodes = [
+        DiscreteNode {
+            occurrence_index: 0,
+            subformula: PreparedSubformulaIdentity::new(20),
+            kind: DiscreteNodeKind::Atom { slot: 0 },
+        },
+        DiscreteNode {
+            occurrence_index: 1,
+            subformula: PreparedSubformulaIdentity::new(21),
+            kind: DiscreteNodeKind::Future {
+                interval: DiscreteInterval {
+                    start: 1,
+                    end: Some(2),
+                },
+                operand: 0,
+            },
+        },
+    ];
+    let mut host = Host {
+        cancelled: false,
+        value: true,
+        reads: 0,
+    };
+    let plan = PreparedPlan::prepare(
+        DiscreteGraphInput {
+            edition: DISCRETE_GRAPH_V1,
+            profile: DiscreteProfile::OnlinePrefixV1.as_str(),
+            extent,
+            root: 1,
+            prepared_formula: PreparedFormulaIdentity::new(20),
+            nodes: &future_nodes,
+            atom_slots: &atom_slots,
+        },
+        ExecutionRegistryIdentity::new(20),
+        PreparationLimits {
+            graph: DiscreteGraphLimits {
+                max_nodes: 2,
+                max_atom_slots: 1,
+                max_work: 64,
+            },
+            max_work: 64,
+            max_plan_bytes: 4096,
+        },
+        &mut host,
+    )
+    .unwrap();
+    let property = plan.property();
+    let program = property_machine::select(property).unwrap();
+
+    assert_eq!(program.property_key(), property.key());
+    assert_eq!(
+        program.instruction(),
+        ResidualInstruction::ExistsOverPositions {
+            atom: AtomSlotIdentity::new(5),
+            start: 1,
+            end: 2,
+        }
+    );
+    assert_eq!(host.reads, 0);
+
+    let compound_nodes = [
+        future_nodes[0],
+        DiscreteNode {
+            occurrence_index: 1,
+            subformula: PreparedSubformulaIdentity::new(22),
+            kind: DiscreteNodeKind::Not { operand: 0 },
+        },
+        DiscreteNode {
+            occurrence_index: 2,
+            subformula: PreparedSubformulaIdentity::new(23),
+            kind: DiscreteNodeKind::Future {
+                interval: DiscreteInterval {
+                    start: 1,
+                    end: Some(2),
+                },
+                operand: 1,
+            },
+        },
+    ];
+    let unsupported_plan = PreparedPlan::prepare(
+        DiscreteGraphInput {
+            edition: DISCRETE_GRAPH_V1,
+            profile: DiscreteProfile::OnlinePrefixV1.as_str(),
+            extent,
+            root: 2,
+            prepared_formula: PreparedFormulaIdentity::new(24),
+            nodes: &compound_nodes,
+            atom_slots: &atom_slots,
+        },
+        ExecutionRegistryIdentity::new(21),
+        PreparationLimits {
+            graph: DiscreteGraphLimits {
+                max_nodes: 3,
+                max_atom_slots: 1,
+                max_work: 64,
+            },
+            max_work: 64,
+            max_plan_bytes: 4096,
+        },
+        &mut host,
+    )
+    .unwrap();
+
+    assert!(matches!(
+        property_machine::select(unsupported_plan.property()),
+        Err(SelectionError::UnsupportedClass)
+    ));
+    assert_eq!(host.reads, 0);
 }
