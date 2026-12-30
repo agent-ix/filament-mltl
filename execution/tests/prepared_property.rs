@@ -430,18 +430,74 @@ fn bridge_compiles_general_tl_temporal_program_without_host_reads() {
         .advance(&counted_state[0].state, counted_edge, temporal_limits)
         .unwrap();
     assert!(!counted_next.is_empty());
-    let loop_observation = property_machine::TemporalObservation {
-        position: 1,
-        progressed: true,
-        counted_edge: true,
-        active: false,
-        closure: property_machine::TemporalClosure::Loop {
-            target: &initial[0].state,
+    let loop_nodes = [DiscreteNode {
+        occurrence_index: 0,
+        subformula: PreparedSubformulaIdentity::new(40),
+        kind: DiscreteNodeKind::True,
+    }];
+    let loop_plan = PreparedPlan::prepare(
+        DiscreteGraphInput {
+            edition: DISCRETE_GRAPH_V1,
+            profile: DiscreteProfile::InfiniteTraceV1.as_str(),
+            extent,
+            root: 0,
+            prepared_formula: PreparedFormulaIdentity::new(40),
+            nodes: &loop_nodes,
+            atom_slots: &[],
         },
-        atoms: &[AtomCell::Known(true)],
+        ExecutionRegistryIdentity::new(40),
+        PreparationLimits {
+            graph: DiscreteGraphLimits {
+                max_nodes: 1,
+                max_atom_slots: 0,
+                max_work: 64,
+            },
+            max_work: 64,
+            max_plan_bytes: 4096,
+        },
+        &mut host,
+    )
+    .unwrap();
+    let loop_program = property_machine::compile(loop_plan.property()).unwrap();
+    let loop_binding = property_machine::TemporalBindingContext {
+        stream: filament_mltl_execution::discrete::ExecutionStream {
+            extent,
+            origin: 0,
+            cutoff: None,
+            active: true,
+        },
+        distance: filament_mltl_execution::discrete::DistanceMode::Position,
+        activation: property_machine::TemporalActivationMode::Origin,
     };
-    let loop_next = program
-        .advance(&initial[0].state, loop_observation, temporal_limits)
+    let loop_initial = loop_program
+        .initial(
+            loop_binding,
+            property_machine::TemporalObservation {
+                position: 0,
+                progressed: true,
+                counted_edge: false,
+                active: true,
+                closure: property_machine::TemporalClosure::Open,
+                atoms: &[],
+            },
+            temporal_limits,
+        )
+        .unwrap();
+    let loop_next = loop_program
+        .advance(
+            &loop_initial[0].state,
+            property_machine::TemporalObservation {
+                position: 1,
+                progressed: true,
+                counted_edge: true,
+                active: false,
+                closure: property_machine::TemporalClosure::Loop {
+                    target: &loop_initial[0].state,
+                },
+                atoms: &[],
+            },
+            temporal_limits,
+        )
         .unwrap();
     assert!(!loop_next.is_empty());
 
