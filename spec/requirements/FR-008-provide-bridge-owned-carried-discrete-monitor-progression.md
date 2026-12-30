@@ -13,8 +13,6 @@ relationships:
     type: depends_on
   - target: ix://agent-ix/filament-mltl/FR-007
     type: references
-  - target: ix://agent-ix/tl-mltl/ADR-004
-    type: depends_on
   - target: ix://agent-ix/filament-spec-language/FR-643
     type: depends_on
   - target: ix://agent-ix/filament-spec-language/FR-504
@@ -204,23 +202,24 @@ evaluator, transaction journal or checkpoint format.
 
 ## Dependencies
 
-Under accepted option B in [TL ADR-004](ix://agent-ix/tl-mltl/ADR-004),
-`filament-mltl` owns the progression producer and TL reviews compatibility with
-its public ports. The bridge consumes the execution-only type surface in
+`filament-mltl` owns the progression producer and TL owns the temporal
+semantics behind its public ports. The bridge consumes the execution-only type surface in
 [FR-006](ix://agent-ix/filament-mltl/FR-006) and builds on TL's prepared
 property, per-binding `ExecutionState`, typed host stop and usage
 contract in [FR-043](ix://agent-ix/tl-mltl/FR-043), and its single-anchor/batch parity contract in
-[FR-044](ix://agent-ix/tl-mltl/FR-044). FSL retains monitor admission,
+[FR-044](ix://agent-ix/tl-mltl/FR-044). The first supported property-machine
+fragment shares the TL reduction with carry under
+[TL FR-114](ix://agent-ix/tl-mltl/FR-114). FSL retains monitor admission,
 fixed-sample/event-position progress authority in
 [FR-504](ix://agent-ix/filament-spec-language/FR-504), transaction,
 checkpoint/resume and settlement in
 [FR-643](ix://agent-ix/filament-spec-language/FR-643); profile eligibility,
-resource accounting and cross-evaluator parity remain governed by
+route-local capacity and semantic agreement remain governed by
 [FR-326](ix://agent-ix/filament-spec-language/FR-326),
 [FR-523](ix://agent-ix/filament-spec-language/FR-523) and
 [FR-932](ix://agent-ix/filament-spec-language/FR-932).
 
 The bridge may coexist with the property-machine producer in
 [FR-007](ix://agent-ix/filament-mltl/FR-007), but FR-007 is not a progression
-precondition. ADR-004 requires `progression` and `automata` to build separately
-and together.
+precondition. FR-008-AC-1 requires `progression` and `automata` to build
+separately and together.

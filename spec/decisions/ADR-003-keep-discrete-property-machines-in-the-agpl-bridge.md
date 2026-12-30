@@ -1,23 +1,24 @@
 ---
 id: ADR-003
-title: "Bind Apache TL property programs in the AGPL bridge"
+title: "Bind Apache TL property machines in the AGPL bridge"
 type: ADR
 relationships:
   - target: ix://agent-ix/filament-mltl/ADR-001
     type: relates_to
-  - target: ix://agent-ix/tl-mltl/ADR-004
+  - target: ix://agent-ix/tl-mltl/FR-114
     type: depends_on
   - target: ix://agent-ix/filament-mltl/FR-007
     type: realizes_requirement
 ---
-# ADR-003: Bind Apache TL property programs in the AGPL bridge
+# ADR-003: Bind Apache TL property machines in the AGPL bridge
 
 ## Status
 
 This record specifies the [TL-459](https://linear.app/agent-ix/issue/TL-459)
 host boundary. It retains the AGPL host integration selected in TL-460 and
 assigns executable discrete semantics to the Apache-licensed TL layer.
-The upstream versioned program interface and qualification are pending.
+The upstream first-fragment machine interface and its qualification are
+specified by [TL FR-114](ix://agent-ix/tl-mltl/FR-114).
 
 ## Context
 
@@ -30,17 +31,16 @@ own valuation, captures and product state.
 
 ## Decision
 
-Apache TL owns the versioned executable transition program, its
-interpreter, and executable lowering for supported backends. The program
-defines ordered atom reads, temporal state and clock operations,
-obligation creation and retirement, property acceptance and unknown
-propagation. QSL owns the non-default `automata` feature in the AGPL
+Apache TL owns the property-machine descriptions and the shared reduction
+for carrying and advancing supported property classes. TL determines the
+ordered atom reads, temporal state and distance operations, obligations,
+acceptance and unknown propagation. QSL owns the non-default `automata` feature in the AGPL
 bridge. It binds the original prepared property and host inputs to the
 released TL interface specified by the upstream work for TL-459. The
 equations in [FR-007](../requirements/FR-007-compile-discrete-property-machines.md)
 remain the compatibility reference for the bridge.
 
-The bridge obtains one immutable program from TL for compatible bindings
+The bridge obtains one immutable machine description from TL for compatible bindings
 and exposes the corresponding initial state, ordered successors,
 acceptance marks and structural views. Dynamic state belongs to one
 bound use. Equivalent subformula sharing needs admitted equivalence
@@ -68,10 +68,10 @@ Any required TL public-port change releases before the bridge can consume
 it. The bridge releases before an FSL consumer switches. Qualification uses
 the unchanged canonical evidence and independently reconstructs it.
 QSL-5085 owns compact fair product exploration. QSL-5066 owns production
-adoption, generated-source provenance, consumed-program receipts,
-disconnected-provider controls and retirement of replaced code. Generated
-backends consume the TL program or its executable lowering. They may
-specialize layout and vector width while retaining TL temporal semantics.
+adoption, generated-source provenance, disconnected-provider controls and
+retirement of replaced code. Generated backends use the supported TL
+property-machine operations. They may specialize layout and vector width
+while retaining TL temporal semantics.
 
 ## Alternatives Considered
 
