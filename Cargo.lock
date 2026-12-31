@@ -90,7 +90,7 @@ dependencies = [
 [[package]]
 name = "filament-exact"
 version = "0.3.1"
-source = "git+https://github.com/agent-ix/filament-exact?rev=b839812e0e981f74fa45662da68298b9e4b830c6#b839812e0e981f74fa45662da68298b9e4b830c6"
+source = "git+https://github.com/agent-ix/filament-exact?rev=26f924893746efc447c2a8ffc416e2df689c22d9#26f924893746efc447c2a8ffc416e2df689c22d9"
 dependencies = [
  "allocator-api2",
  "arrayvec",
@@ -134,10 +134,11 @@ dependencies = [
 [[package]]
 name = "filament-observation"
 version = "0.1.2"
-source = "git+https://github.com/agent-ix/filament-observation?rev=915ffa35de45ef3100dc97753839f76f45ff3469#915ffa35de45ef3100dc97753839f76f45ff3469"
+source = "git+https://github.com/agent-ix/filament-observation?rev=7f716298787a64f039a190f8f7147221b84cffc7#7f716298787a64f039a190f8f7147221b84cffc7"
 dependencies = [
  "filament-canonical",
  "filament-exact",
+ "ix-trace-rs",
  "serde",
  "serde_json",
  "sha2",
